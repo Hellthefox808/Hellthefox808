@@ -2536,6 +2536,8 @@ class Hyper4DEngine {
 
     this.mouseTiltX = 0;
     this.mouseTiltY = 0;
+    this.spinVelX = 0;
+    this.spinVelY = 0;
 
     this.geometries = {
       tesseract: this._buildTesseract(),
@@ -2734,6 +2736,8 @@ class Hyper4DEngine {
     };
     this.canvas.addEventListener('pointerdown', event => {
       try { this.canvas.setPointerCapture?.(event.pointerId); } catch {}
+      this.spinVelX = 0;
+      this.spinVelY = 0;
       drag = { x: event.clientX, y: event.clientY, id: event.pointerId };
     });
     this.canvas.addEventListener('pointerup', endDrag);
@@ -2741,8 +2745,12 @@ class Hyper4DEngine {
     this.canvas.addEventListener('lostpointercapture', () => { drag = null; });
     this.canvas.addEventListener('pointermove', event => {
       if (drag?.id !== event.pointerId) return;
-      this.mouseTiltY += (event.clientX - drag.x) * 0.012;
-      this.mouseTiltX -= (event.clientY - drag.y) * 0.012;
+      const dx = (event.clientX - drag.x) * 0.012;
+      const dy = -(event.clientY - drag.y) * 0.012;
+      this.mouseTiltY += dx;
+      this.mouseTiltX += dy;
+      this.spinVelY = dx * 28;
+      this.spinVelX = dy * 28;
       drag.x = event.clientX;
       drag.y = event.clientY;
       this.redraw?.();
@@ -2786,6 +2794,8 @@ class Hyper4DEngine {
     this.angles = { xz: 0.25, yz: 0.42, xw: 0, yw: 0, zw: 0 };
     this.mouseTiltX = 0;
     this.mouseTiltY = 0;
+    this.spinVelX = 0;
+    this.spinVelY = 0;
     this.redraw?.();
   }
 
@@ -2827,6 +2837,13 @@ class Hyper4DEngine {
 
     const dt = Math.min(0.05, Math.max(0, dtSec));
     const tau = Math.PI * 2;
+    if (dt > 0) {
+      this.mouseTiltX += this.spinVelX * dt;
+      this.mouseTiltY += this.spinVelY * dt;
+      const damp = Math.exp(-dt * 4.5);
+      this.spinVelX = Math.abs(this.spinVelX * damp) < 0.002 ? 0 : this.spinVelX * damp;
+      this.spinVelY = Math.abs(this.spinVelY * damp) < 0.002 ? 0 : this.spinVelY * damp;
+    }
     this.angles.xw = (this.angles.xw + dt * 0.55 * this.velXW) % tau;
     this.angles.yw = (this.angles.yw + dt * 0.42 * this.velYW) % tau;
     this.angles.zw = (this.angles.zw + dt * 0.30 * this.velZW) % tau;
@@ -2867,28 +2884,50 @@ class Hyper4DEngine {
       point.y = cy + point.y * radius / extent;
     }
 
+    // Back-to-front painter's sort so near edges layer cleanly over distant edges.
+    const sortedEdges = geom.edges.map(([a, b]) => {
+      const va = projected[a], vb = projected[b];
+      return { va, vb, zAvg: (va.z + vb.z) * 0.5, wNorm: Math.max(0, Math.min(1, ((va.w + vb.w) * 0.5 + sphere) / (2 * sphere))) };
+    }).sort((e1, e2) => e1.zAvg - e2.zAvg);
+
     ctx.save();
     ctx.lineCap = 'round';
-    for (let i = 0; i < geom.edges.length; i++) {
-      const [a, b] = geom.edges[i];
-      const va = projected[a], vb = projected[b];
-      const wNorm = Math.max(0, Math.min(1, ((va.w + vb.w) * 0.5 + sphere) / (2 * sphere)));
-      const zAlpha = Math.max(0.17, Math.min(1, 0.64 + (va.z + vb.z) * 0.21));
-      ctx.strokeStyle = this._lerpHueColor(wNorm);
+    for (let i = 0; i < sortedEdges.length; i++) {
+      const { va, vb, zAvg, wNorm } = sortedEdges[i];
+      const color = this._lerpHueColor(wNorm);
+      const zAlpha = Math.max(0.16, Math.min(1, 0.62 + zAvg * 0.42));
+      ctx.strokeStyle = color;
+      if (wNorm > 0.58) {
+        // Lightweight bloom pass for near-W edges (avoids costly shadowBlur).
+        ctx.globalAlpha = zAlpha * 0.16;
+        ctx.lineWidth = 3.2 + wNorm * 2.2;
+        ctx.beginPath();
+        ctx.moveTo(va.x, va.y);
+        ctx.lineTo(vb.x, vb.y);
+        ctx.stroke();
+      }
       ctx.globalAlpha = zAlpha;
-      ctx.lineWidth = 0.7 + wNorm * 1.1;
+      ctx.lineWidth = 0.75 + wNorm * 1.15;
       ctx.beginPath();
       ctx.moveTo(va.x, va.y);
       ctx.lineTo(vb.x, vb.y);
       ctx.stroke();
     }
 
-    // Subtle vertex singularities
-    for (let i = 0; i < projected.length; i++) {
-      const v = projected[i];
+    // Painter-sorted vertex singularities with subtle halo on near-W nodes.
+    const sortedVerts = projected.slice().sort((a, b) => a.z - b.z);
+    for (let i = 0; i < sortedVerts.length; i++) {
+      const v = sortedVerts[i];
       const wNorm = Math.max(0, Math.min(1, (v.w + sphere) / (2 * sphere)));
-      ctx.fillStyle = this._lerpHueColor(wNorm);
-      ctx.globalAlpha = 0.7 + wNorm * 0.3;
+      const color = this._lerpHueColor(wNorm);
+      ctx.fillStyle = color;
+      if (wNorm > 0.6) {
+        ctx.globalAlpha = 0.18 * wNorm;
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, 3.2 + wNorm * 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 0.72 + wNorm * 0.28;
       ctx.beginPath();
       ctx.arc(v.x, v.y, 1.1 + wNorm * 1.4, 0, Math.PI * 2);
       ctx.fill();
@@ -3064,6 +3103,8 @@ class MotionApp {
       inspector.syncUI();
       storylineTheater.btnPlay.disabled = paused;
       if (paused) {
+        hyper4D.spinVelX = 0;
+        hyper4D.spinVelY = 0;
         storylineTheater.stopAutoPlay();
         storylineTheater.renderAct(storylineTheater.currentAct, false);
         engine.shockwaves.length = 0;

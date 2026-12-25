@@ -2,11 +2,14 @@
 <title>Pulse</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  circle { animation: orbit 4s linear infinite; transform-origin: 20px 20px }
-  @keyframes orbit { to { transform: rotate(360deg) } }
+  .ring { animation: orbit 6s linear infinite; transform-origin: 20px 20px; }
+  .wave { stroke-dasharray: 48; animation: trace 2.4s ease-in-out infinite; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes trace { 0% { stroke-dashoffset: 48; opacity: .5; } 50% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -48; opacity: .5; } }
 }
 </style>
 <rect width="40" height="40" rx="12" fill="#071725"/>
-<circle cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="2" stroke-dasharray="24 12 7 13.55" fill="none"/>
-<path d="M7 21H14L18 11 23 29 27 21H33" stroke="#87eeff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle class="ring" cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="1.8" stroke-dasharray="22 10 8 16.55" fill="none" opacity=".9"/>
+<path d="M7 21H14L18 11 23 29 27 21H33" stroke="#00D9FF" stroke-opacity=".28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path class="wave" d="M7 21H14L18 11 23 29 27 21H33" stroke="#00D9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>

@@ -2,11 +2,17 @@
 <title>Collaboration</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  circle { animation: orbit 4s linear infinite; transform-origin: 20px 20px }
-  @keyframes orbit { to { transform: rotate(360deg) } }
+  .ring { animation: orbit 6s linear infinite; transform-origin: 20px 20px; }
+  .left { animation: nudgeL 2.4s ease-in-out infinite; }
+  .right { animation: nudgeR 2.4s ease-in-out infinite; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes nudgeL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-1.4px); } }
+  @keyframes nudgeR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.4px); } }
 }
 </style>
 <rect width="40" height="40" rx="12" fill="#071725"/>
-<circle cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="2" stroke-dasharray="24 12 7 13.55" fill="none"/>
-<path d="M8 20H32M14 14 8 20 14 26M26 14 32 20 26 26" stroke="#87eeff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle class="ring" cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="1.8" stroke-dasharray="22 10 8 16.55" fill="none" opacity=".9"/>
+<path d="M10 20H30" stroke="#b5a2ff" stroke-width="1.8" stroke-linecap="round"/>
+<path class="left" d="M14 14 8 20 14 26" stroke="#00FF88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path class="right" d="M26 14 32 20 26 26" stroke="#00D9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>

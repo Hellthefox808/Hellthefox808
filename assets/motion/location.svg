@@ -2,11 +2,13 @@
 <title>Location</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  circle { animation: orbit 4s linear infinite; transform-origin: 20px 20px }
-  @keyframes orbit { to { transform: rotate(360deg) } }
+  .ring { animation: orbit 6s linear infinite; transform-origin: 20px 20px; }
+  .pin { animation: bob 2.6s ease-in-out infinite; transform-origin: 20px 20px; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8px); } }
 }
 </style>
 <rect width="40" height="40" rx="12" fill="#071725"/>
-<circle cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="2" stroke-dasharray="24 12 7 13.55" fill="none"/>
-<path d="M20 31Q5 16 14 11A9 9 0 0 1 26 11Q35 16 20 31ZM17 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0" stroke="#87eeff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle class="ring" cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="1.8" stroke-dasharray="22 10 8 16.55" fill="none" opacity=".9"/>
+<path class="pin" d="M20 31Q5 16 14 11A9 9 0 0 1 26 11Q35 16 20 31ZM17 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0" stroke="#00D9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>

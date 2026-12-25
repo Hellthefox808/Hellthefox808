@@ -23,7 +23,7 @@ class MotionTests(unittest.TestCase):
     def test_loops_are_closed_and_move(self):
         for name in HEIGHTS:
             root = ET.fromstring(scene(name, animated=True))
-            paths = root.findall(".//{*}animate")
+            paths = root.findall(".//{*}animate[@attributeName='d']")
             self.assertTrue(paths, name)
             for animation in paths:
                 frames = animation.get("values").split(";")
@@ -31,6 +31,9 @@ class MotionTests(unittest.TestCase):
                 self.assertGreater(len(set(frames)), 1)
                 commands = {re.sub("[^A-Za-z]", "", frame) for frame in frames}
                 self.assertEqual(len(commands), 1)
+            for pulse in root.findall(".//{*}animate[@attributeName='cy']"):
+                vals = [float(v) for v in pulse.get("values").split(";")]
+                self.assertGreater(len(set(vals)), 1)
 
     def test_readme_motion_and_fallbacks(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

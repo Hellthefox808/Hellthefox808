@@ -11,6 +11,15 @@ GREEN, CYAN, LILAC, WHITE = "#00FF88", "#00D9FF", "#b5a2ff", "#f5f7fa"
 DURATION = 4
 FPS = 18
 
+DESCRIPTIONS = {
+    "hero": "Ravi Ranjan Singh, software engineer in Ranchi, with a rotating 4D tesseract projection.",
+    "expertise": "Product interfaces, APIs and data, applied AI, and cloud delivery with a twisted torus.",
+    "architecture": "Offline capture, queueing, and reconnect retries illustrated with layered offset planes.",
+    "projects": "Selected projects across cadet tools, disaster coordination, education, emissions, and travel.",
+    "storyline": "Learning milestones across NCC, BSNL, Sarala Birla University, and PravRaha.",
+    "footer": "Ravi Ranjan Singh signature banner with a smooth wave animation.",
+}
+
 PANELS = {
     "expertise": ("01   /   ENGINEERING", "What I build", [
         ("Product interfaces", "React  /  Next.js  /  TypeScript"),
@@ -84,7 +93,7 @@ def shape_paths(name, phase):
         yield "".join(f"M{pt}h0.1" for pt in points)
     elif name == "architecture":
         for i in range(4):
-            lift = 12 * sin(tau * phase - i * 0.75)
+            lift = 11 * sin(tau * phase - i * 0.78)
             yield f"M0,{lift+68*i-174:.1f}l165,72 -165,72 -165,-72Z"
     elif name == "footer":
         for row in range(13):
@@ -119,29 +128,73 @@ def shape_paths(name, phase):
             yield "M" + coords[0] + "C" + " ".join(coords[1:]) + "Z"
 
 
+def animated_d(frames, index):
+    values = ";".join(frame[index] for frame in frames)
+    return f'<animate attributeName="d" dur="{DURATION}s" values="{values}" repeatCount="indefinite"/>'
+
+
 def sculpture(name, phase, animated):
-    samples = 36 if name == "hero" else 16
+    samples = 48 if name == "hero" else 24
     frames = [list(shape_paths(name, phase))]
     if animated:
         frames.extend(list(shape_paths(name, i / samples)) for i in range(1, samples))
         frames.append(frames[0])
     parts = []
+    # Soft atmospheric back-bloom without slow Gaussian blur filters.
+    if name == "projects":
+        parts.append('<circle r="158" fill="url(#coreGlow)" stroke="#00D9FF" stroke-opacity=".18" stroke-width="8"/>')
+        parts.append('<circle r="154" fill="none" stroke="url(#light)" stroke-opacity=".42" stroke-width="1.2"/>')
+    elif name in ("hero", "expertise", "storyline", "architecture"):
+        radius = {"hero": 146, "expertise": 168, "storyline": 176, "architecture": 182}[name]
+        parts.append(f'<circle r="{radius}" fill="url(#coreGlow)"/>')
+    if name == "architecture":
+        # Vertical sync conduit tying Capture -> Queue -> Reconnect visually.
+        parts.append('<line x1="0" y1="-152" x2="0" y2="152" stroke="#00D9FF" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="4 5"/>')
+        for idx, offset in enumerate((0.0, 0.33, 0.66)):
+            y_pos = 148 - 296 * ((phase + offset) % 1.0)
+            col = (GREEN, CYAN, LILAC)[idx]
+            pulse = (f'<animate attributeName="cy" dur="{DURATION}s" values="148;-148" begin="{-offset*DURATION:.2f}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="opacity" dur="{DURATION}s" values="0;0.92;0.92;0" keyTimes="0;0.14;0.86;1" begin="{-offset*DURATION:.2f}s" repeatCount="indefinite"/>'
+                     if animated else "")
+            parts.append(f'<circle cx="0" cy="{y_pos:.1f}" r="3.6" fill="{col}" opacity=".9">{pulse}</circle>')
     for i, path in enumerate(frames[0]):
-        color, fill, width = "url(#light)", "none", 1.8
+        color, fill, width, opacity = "url(#light)", "none", 1.8, 1.0
         if name == "hero":
             color = (CYAN, LILAC, CYAN, GREEN, CYAN, GREEN, WHITE, WHITE)[i]
             fill = "url(#glass)" if path.endswith("Z") else "none"
-            width = 7 if i == 7 else 2.3
+            width = 7 if i == 7 else 2.2
+            # Layered bloom stroke underneath crisp wireframe edges (no blur filter cost).
+            if i < 7:
+                glow_anim = animated_d(frames, i) if animated else ""
+                parts.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="6.5" '
+                             f'stroke-opacity=".14" stroke-linejoin="round" stroke-linecap="round">{glow_anim}</path>')
         elif name == "architecture":
             fill = "url(#glass)"
+            opacity = 0.84 + 0.05 * i
+            glow_anim = animated_d(frames, i) if animated else ""
+            parts.append(f'<path d="{path}" fill="none" stroke="url(#light)" stroke-width="5.5" '
+                         f'stroke-opacity=".13" stroke-linejoin="round">{glow_anim}</path>')
         elif name == "footer":
             color = "url(#waveLight)"
-        animation = ""
-        if animated:
-            values = ";".join(frame[i] for frame in frames)
-            animation = f'<animate attributeName="d" dur="{DURATION}s" values="{values}" repeatCount="indefinite"/>'
-        parts.append(f'<path d="{path}" fill="{fill}" stroke="{color}" stroke-width="{width}" '
-                     f'stroke-linejoin="round" stroke-linecap="round">{animation}</path>')
+            dist = abs(i - 6) / 6.0
+            opacity = 0.96 - dist * 0.62
+            width = 2.1 - dist * 0.7
+            if i == 6:
+                glow_anim = animated_d(frames, i) if animated else ""
+                parts.append(f'<path d="{path}" fill="none" stroke="url(#waveLight)" stroke-width="7.5" '
+                             f'stroke-opacity=".16" stroke-linecap="round">{glow_anim}</path>')
+        elif name == "storyline":
+            opacity = 0.48 + 0.50 * (0.5 + 0.5 * sin(tau * i / len(frames[0])))
+            width = 1.65
+        elif name == "expertise":
+            opacity = 0.58 + 0.36 * (0.5 + 0.5 * cos(tau * i / len(frames[0])))
+            width = 1.65
+        elif name == "projects":
+            opacity = 0.82
+            width = 1.75
+        animation = animated_d(frames, i) if animated else ""
+        parts.append(f'<path d="{path}" fill="{fill}" stroke="{color}" stroke-width="{width:.2f}" '
+                     f'stroke-opacity="{opacity:.2f}" stroke-linejoin="round" stroke-linecap="round">{animation}</path>')
     return "\n".join(parts)
 
 
@@ -150,15 +203,10 @@ def scene(name, phase=0, animated=False):
     heading = {"hero": "Ravi Ranjan Singh", "footer": "It's all about to create."}.get(name)
     if not heading:
         heading = PANELS[name][1]
-    descriptions = {
-        "hero": "Ravi Ranjan Singh, software engineer in Ranchi, with a rotating 4D tesseract projection.",
-        "expertise": "Product interfaces, APIs and data, applied AI, and cloud delivery with a twisted torus.",
-        "architecture": "Offline capture, queueing, and reconnect retries illustrated with layered offset planes.",
-        "projects": "Selected projects across cadet tools, disaster coordination, education, emissions, and travel.",
-        "storyline": "Learning milestones across NCC, BSNL, Sarala Birla University, and PravRaha.",
-        "footer": "Ravi Ranjan Singh signature banner with a smooth wave animation.",
-    }
-    desc = descriptions[name]
+    desc = DESCRIPTIONS[name]
+    wave_grad = (f'\n  <linearGradient id="waveLight" x1="0" x2="1" y1=".5" y2=".5">'
+                 f'\n    <stop stop-color="{GREEN}"/><stop offset=".5" stop-color="{CYAN}"/>'
+                 f'<stop offset="1" stop-color="{LILAC}"/>\n  </linearGradient>') if name == "footer" else ""
     parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{h}" viewBox="0 0 1200 {h}" role="img" aria-labelledby="{name}Title {name}Desc">
 <title id="{name}Title">{escape(heading)}</title>
 <desc id="{name}Desc">{escape(desc)}</desc>
@@ -166,23 +214,28 @@ def scene(name, phase=0, animated=False):
   <radialGradient id="sky" cx="78%" cy="45%" r="71%">
     <stop stop-color="#123452"/><stop offset=".43" stop-color="#091928"/><stop offset="1" stop-color="#05080B"/>
   </radialGradient>
+  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+    <stop stop-color="#00D9FF" stop-opacity=".17"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#05080B" stop-opacity="0"/>
+  </radialGradient>
   <linearGradient id="light" x1="0" x2="1" y1="0" y2=".7">
     <stop stop-color="{GREEN}"/><stop offset=".52" stop-color="{CYAN}"/><stop offset="1" stop-color="{LILAC}"/>
-  </linearGradient>{f'{chr(10)}  <linearGradient id="waveLight" x1="0" x2="1" y1=".5" y2=".5">{chr(10)}    <stop stop-color="{GREEN}"/><stop offset=".5" stop-color="{CYAN}"/><stop offset="1" stop-color="{LILAC}"/>{chr(10)}  </linearGradient>' if name == 'footer' else ''}
+  </linearGradient>{wave_grad}
   <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
-    <stop stop-color="#69ffe5" stop-opacity=".36"/><stop offset=".57" stop-color="#0a3555" stop-opacity=".3"/>
-    <stop offset="1" stop-color="#8B5CF6" stop-opacity=".55"/>
+    <stop stop-color="#69ffe5" stop-opacity=".36"/><stop offset=".57" stop-color="#0a3555" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#8B5CF6" stop-opacity=".54"/>
   </linearGradient>
   <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
     <circle cx="1" cy="1" r="1" fill="#acc4e1" opacity=".14"/>
   </pattern>
 </defs>
 <rect width="1200" height="{h}" rx="22" fill="url(#sky)"/>
-<rect width="1200" height="{h}" rx="22" fill="url(#grid)"/>''']
+<rect width="1200" height="{h}" rx="22" fill="url(#grid)"/>
+<rect x="0.75" y="0.75" width="1198.5" height="{h-1.5:.1f}" rx="21.25" fill="none" stroke="url(#light)" stroke-opacity=".22" stroke-width="1.2"/>''']
     rng = Random(808)
     for _ in range(80):
-        x, y = rng.randrange(645, 1180), rng.randrange(18, h-18)
-        parts.append(f'<circle cx="{x}" cy="{y}" r="{rng.choice([1,1,1.5,2])}" fill="#a7e9ff" opacity=".46"/>')
+        x, y = rng.randrange(645, 1180), rng.randrange(18, h - 18)
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{rng.choice([1, 1, 1.5, 2])}" fill="#a7e9ff" opacity=".46"/>')
     if name == "hero":
         parts.extend([
             label(58, 75, "RANCHI, INDIA    /    @HELLTHEFOX808", 17, GREEN, 600, True),
@@ -204,14 +257,16 @@ def scene(name, phase=0, animated=False):
                           label(117, y + 31, text, 23, "#b9ccde")])
     parts.append(f'<g transform="translate(922 {h//2 + (12 if name == "hero" else 0)})">')
     if name != "footer":
-        for angle in (-19, 24):
-            parts.append(f'<g transform="rotate({angle})"><ellipse rx="230" ry="89" fill="none" stroke="#92deff" stroke-opacity=".37"/>')
+        for idx, angle in enumerate((-19, 24)):
+            parts.append(f'<g transform="rotate({angle})"><ellipse rx="230" ry="89" fill="none" stroke="#92deff" stroke-opacity=".32"/>')
             start = angle * 2
-            degrees = start + phase * 360
+            degrees = start + phase * 360 * (1 if idx == 0 else -1)
+            end = start + (360 if idx == 0 else -360)
             parts.append(f'<g transform="scale(230 89)"><g transform="rotate({degrees})">')
             if animated:
-                parts.append(f'<animateTransform attributeName="transform" type="rotate" from="{start}" to="{start+360}" dur="{DURATION}s" repeatCount="indefinite"/>')
-            parts.append('<circle cx="1" r=".033" fill="#adffee"/></g></g></g>')
+                parts.append(f'<animateTransform attributeName="transform" type="rotate" from="{start}" to="{end}" dur="{DURATION}s" repeatCount="indefinite"/>')
+            parts.append('<circle cx="1" r=".056" fill="#00E5FF" opacity=".24"/>'
+                         '<circle cx="1" r=".028" fill="#adffee"/></g></g></g>')
     parts.extend([sculpture(name, phase, animated), "</g>", "</svg>"])
     return "\n".join(parts) + "\n"
 

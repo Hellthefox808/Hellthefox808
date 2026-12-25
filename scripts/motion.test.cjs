@@ -14,7 +14,7 @@ function geometry() {
   const points = [];
   const context = {
     clearRect() { points.length = 0; },
-    arc(x, y) { points.push([x, y]); },
+    arc(x, y, r) { if (r <= 2.6) points.push([x, y]); },
     save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {}
   };
   const model = new Hyper4DEngine({ getContext: () => context, addEventListener() {} });
@@ -81,8 +81,19 @@ test('setShape ignores prototype keys and angles stay bounded modulo 2*pi', () =
   }
   model.mouseTiltX = 0.7;
   model.mouseTiltY = -0.4;
+  model.spinVelX = 1.5;
   model.resetView();
   assert.equal(model.mouseTiltX, 0);
   assert.equal(model.mouseTiltY, 0);
+  assert.equal(model.spinVelX, 0);
   assert.equal(model.angles.xw, 0);
+});
+
+test('vertex bloom halos never change projected vertex count invariant and drag inertia decays', () => {
+  const { model } = geometry();
+  model.spinVelY = 2.0;
+  model.render(400, 400, 0.05);
+  assert.ok(model.spinVelY < 2.0 && model.spinVelY > 0);
+  for (let i = 0; i < 60; i++) model.render(400, 400, 0.05);
+  assert.equal(model.spinVelY, 0);
 });

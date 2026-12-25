@@ -2217,19 +2217,38 @@ html, body {
 }
 :focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
 button:disabled { opacity: .55; cursor: default; }
-#modelStage {
-  width: min(100%, 940px);
-  background: radial-gradient(ellipse, #12345299, #05080bc9 72%);
-  border: 1px solid var(--border-glow-cyan);
-  border-radius: 20px;
-  padding: 22px 14px 6px;
-}
 .model-caption {
   font: 14px var(--font-sans);
   color: var(--text-secondary);
   text-align: center;
 }
 .model-caption strong { font-size: 20px; color: var(--accent-cyan); }
+.w-depth-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 11px var(--font-mono);
+  color: var(--text-faint);
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: rgba(5, 8, 11, 0.55);
+}
+.w-depth-bar {
+  display: inline-block;
+  width: 52px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6 0%, #00d9ff 50%, #00ff88 100%);
+}
+#modelStage {
+  width: min(100%, 940px);
+  background: radial-gradient(ellipse at 50% 42%, #123452aa, #07121cd9 52%, #05080be0 78%);
+  border: 1px solid var(--border-glow-cyan);
+  border-radius: 20px;
+  padding: 22px 14px 10px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(173, 255, 238, 0.16);
+}
 #modelCanvas {
   display: block;
   width: 100%;
@@ -2279,7 +2298,17 @@ button:disabled { opacity: .55; cursor: default; }
   .hud-btn-toggle-controls { min-height: 40px; padding: 4px; justify-content: center; }
   .hud-btn-toggle-controls .btn-text { font-size: clamp(9px, 2.6vw, 12px); letter-spacing: 0; }
   .asset-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tab-btn { padding: 10px 6px; white-space: normal; }
+  .tab-btn {
+    padding: 10px 6px;
+    white-space: normal;
+  }
+  .hud-header {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .hud-telemetry-cluster {
+    gap: 5px;
+  }
   .tab-size, .tab-index { display: none; }
   .card-viewport { min-height: 110px; }
   .card-footer { overflow-wrap: anywhere; }

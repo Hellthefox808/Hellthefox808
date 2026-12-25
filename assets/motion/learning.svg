@@ -2,11 +2,16 @@
 <title>Learning</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  circle { animation: orbit 4s linear infinite; transform-origin: 20px 20px }
-  @keyframes orbit { to { transform: rotate(360deg) } }
+  .ring { animation: orbit 6s linear infinite; transform-origin: 20px 20px; }
+  .cap { animation: nod 3.2s ease-in-out infinite; transform-origin: 20px 20px; }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes nod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
 }
 </style>
 <rect width="40" height="40" rx="12" fill="#071725"/>
-<circle cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="2" stroke-dasharray="24 12 7 13.55" fill="none"/>
-<path d="M6 17 20 10 34 17 20 24ZM12 21V26Q20 32 28 26V21" stroke="#87eeff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle class="ring" cx="20" cy="20" r="18" stroke="#00FF88" stroke-width="1.8" stroke-dasharray="22 10 8 16.55" fill="none" opacity=".9"/>
+<g class="cap" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M6 17 20 10 34 17 20 24Z" stroke="#00D9FF" stroke-width="2" fill="#00D9FF" fill-opacity=".1"/>
+  <path d="M12 21V26Q20 32 28 26V21" stroke="#b5a2ff" stroke-width="2"/>
+</g>
 </svg>
