@@ -77,3 +77,68 @@ class ActivityTests(unittest.TestCase):
             for call in write.call_args_list:
                 self.assertNotEqual(call.args[0], "activity-graph.svg")
                 ET.fromstring(call.args[1])
+
+    def test_events_sync_analytics_fallback_and_preserve_dotdot_repos(self):
+        event = dict(type="PushEvent", created_at="2026-12-20T12:00:00Z",
+                     repo={"name": "Hellthefox808/agri-tech-2..0"}, payload={})
+        traversal = dict(type="PushEvent", created_at="2026-12-20T12:00:00Z",
+                         repo={"name": "../evil"}, payload={})
+        table = activity.generate_markdown_table([event, traversal])
+        self.assertIn("agri-tech-2..0", table)
+        self.assertNotIn("../evil", table)
+
+        data = ({"public_repos": 1}, [{"language": "Python"}], [event])
+        with (patch.object(analytics, "fetch_live_data", return_value=data),
+              patch.object(analytics, "write_and_sync") as write,
+              patch.object(analytics, "sync_analytics_fallback") as sync_fb):
+            self.assertEqual(analytics.main(), 0)
+            self.assertEqual(write.call_count, 4)
+            sync_fb.assert_called_once()
+            ET.fromstring(sync_fb.call_args.args[0])
+
+
+class SceneGeometryTests(unittest.TestCase):
+    def test_scenes_stay_within_canvas_across_loop(self):
+        from scenes import shape_paths
+
+        for name, h in HEIGHTS.items():
+            tx, ty = 922, h // 2 + (12 if name == "hero" else 0)
+            for i in range(72):
+                for path in shape_paths(name, i / 72):
+                    if "h0.1" in path:
+                        continue
+                    if name == "architecture":
+                        m = re.match(r"M([-\d.]+),([-\d.]+)l([-\d.]+),([-\d.]+) ([-\d.]+),([-\d.]+) ([-\d.]+),([-\d.]+)Z", path)
+                        cx, cy = float(m.group(1)), float(m.group(2))
+                        pts = [(cx, cy)]
+                        for k in (3, 5, 7):
+                            cx += float(m.group(k)); cy += float(m.group(k + 1))
+                            pts.append((cx, cy))
+                    elif name == "footer":
+                        m = re.match(r"M([-\d.]+),([-\d.]+)q([-\d.]+),([-\d.]+) ([-\d.]+),([-\d.]+)t([-\d.]+),([-\d.]+)", path)
+                        x0, y0 = float(m.group(1)), float(m.group(2))
+                        cx1, cy1 = x0 + float(m.group(3)), y0 + float(m.group(4))
+                        x1, y1 = x0 + float(m.group(5)), y0 + float(m.group(6))
+                        cx2, cy2 = 2 * x1 - cx1, 2 * y1 - cy1
+                        x2, y2 = x1 + float(m.group(7)), y1 + float(m.group(8))
+                        pts = []
+                        for s in range(21):
+                            t = s / 20
+                            u = 1 - t
+                            pts.append((u * u * x0 + 2 * u * t * cx1 + t * t * x1, u * u * y0 + 2 * u * t * cy1 + t * t * y1))
+                            pts.append((u * u * x1 + 2 * u * t * cx2 + t * t * x2, u * u * y1 + 2 * u * t * cy2 + t * t * y2))
+                    else:
+                        nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", path)]
+                        pts = list(zip(nums[0::2], nums[1::2]))
+                    for x, y in pts:
+                        self.assertGreaterEqual(tx + x, 0, f"{name} frame {i}")
+                        self.assertLessEqual(tx + x, 1200, f"{name} frame {i}")
+                        self.assertGreaterEqual(ty + y, 0, f"{name} frame {i}")
+                        self.assertLessEqual(ty + y, h, f"{name} frame {i}")
+
+    def test_emblem_svgs_respect_reduced_motion(self):
+        emblems = ("location", "stack", "pulse", "leadership", "learning", "research", "collaboration")
+        for name in emblems:
+            svg = (ROOT / "assets" / "motion" / f"{name}.svg").read_text(encoding="utf-8")
+            self.assertIn("prefers-reduced-motion: no-preference", svg, name)
+            ET.fromstring(svg)

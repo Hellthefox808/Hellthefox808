@@ -309,11 +309,11 @@ def build_activity_graph_svg(events: list, updated_str: str) -> str:
 
 def build_trophies_svg(stats: dict) -> str:
     items = [
-        ("REPOSITORIES", f"{stats['public_repos']} PUBLIC", "VERIFIED CODEBASE", "#00FF88", "TIER I"),
-        ("STARS", f"{stats['total_stars']} STARS", "COMMUNITY SIGNAL", "#00D9FF", "TIER II"),
-        ("REVOPS", "SHIVI-AI", "SALES PIPELINE", "#B9A3FF", "PROJECT"),
-        ("COURSEWORK", "AWS + CISCO", "CLOUD AND NETWORKS", "#00DFA5", "STUDY"),
-        ("LEADERSHIP", "NCC UO", "BEST CADET (2019)", "#FFB84D", "HONOURS"),
+        ("REPOSITORIES", f"{stats['public_repos']} PUBLIC", "PUBLIC CODEBASE", "#00FF88", "GITHUB"),
+        ("STARS", f"{stats['total_stars']} STARS", "ACROSS REPOS", "#00D9FF", "PUBLIC"),
+        ("REVOPS", "SHIVI-AI", "SAMPLE SALES DATA", "#B9A3FF", "PROJECT"),
+        ("COURSEWORK", "AWS + CISCO", "CLOUD &amp; NETWORKS", "#00DFA5", "STUDY"),
+        ("LEADERSHIP", "UNDER OFFICER", "PREV. SERGEANT · 19 JHR", "#FFB84D", "2019 SCHOOL"),
         ("HACKATHON", "NIT DELHI", "SEMI-FINALIST", "#C4B5FD", "NATIONAL"),
     ]
     cards = []
@@ -361,11 +361,19 @@ def write_and_sync(filename: str, svg_text: str):
     print(f"[OK] {filename}: {len(svg_text)} bytes (validated & synced)")
 
 
+def sync_analytics_fallback(svg_text: str):
+    ET.fromstring(svg_text)
+    for base in (ROOT / "assets", ROOT / "motion-preview" / "assets"):
+        dst = base / "analytics-fallback.svg"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(svg_text, encoding="utf-8")
+
+
 def main() -> int:
     user, repos, events = fetch_live_data()
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
-    if user and repos and len(repos) == user.get("public_repos"):
+    if user and repos and isinstance(user.get("public_repos"), int) and len(repos) == user["public_repos"]:
         public_repos = int(user.get("public_repos", len(repos)))
         total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
         followers = int(user.get("followers", 0))
@@ -394,7 +402,9 @@ def main() -> int:
     write_and_sync("github-stats.svg", build_github_stats_svg(stats))
     write_and_sync("top-langs.svg", build_top_langs_svg(lang_counts, updated_str))
     if events is not None:
-        write_and_sync("activity-graph.svg", build_activity_graph_svg(events, updated_str))
+        graph_svg = build_activity_graph_svg(events, updated_str)
+        write_and_sync("activity-graph.svg", graph_svg)
+        sync_analytics_fallback(graph_svg)
     write_and_sync("github-trophies.svg", build_trophies_svg(stats))
     return 0
 

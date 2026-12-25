@@ -146,6 +146,9 @@ def generate_markdown_table(events: list) -> str:
         etype = event.get("type", "")
         if etype not in EVENT_MAP or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo_name):
             continue
+        owner, repo = repo_name.split("/", 1)
+        if owner in (".", "..") or repo in (".", ".."):
+            continue
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", event.get("created_at", "")):
             continue
         key = (repo_name, etype)

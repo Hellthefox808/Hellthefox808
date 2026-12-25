@@ -14,8 +14,8 @@ The profile ecosystem is engineered not as a static document, but as a high-assu
 │ Target Candidate     │ Ravi Ranjan Singh (@Hellthefox808)                                        │
 │ Core Creed           │ "Build systems, not just interfaces. Validate decisions through evidence."│
 │ Aesthetic Spec       │ Cyber-Engineering Dark Theme (#05080B / #00FF88 / #00D9FF / #8B5CF6)       │
-│ Evidence Grounding   │ 100% Grounded in 35+ Verified Repositories & Primary Institutional Records│
-│ Testing Standards    │ 4-Tier Automated Verification Harness (scripts/verify.py)                 │
+│ Evidence Grounding   │ Grounded in 45 Public Repositories & Primary Owner/Project Records        │
+│ Testing Standards    │ 4-Tier Verification Harness (scripts/verify.py) + Python & Node Tests     │
 │ Swarm Orchestrator   │ ANTARES-10K Hierarchical Swarm Protocol (DIV 0 - DIV 9)                   │
 └──────────────────────┴───────────────────────────────────────────────────────────────────────────┘
 ```
@@ -115,7 +115,7 @@ For the execution of this GitHub Profile Engineering repository, the orchestrato
 3. **`AG-0-04-1` [Documentation Architect & Governance Specialist]**:
    - Authors repository governance charters, developer setup manuals, design system tokens, content verification ledgers, and deployment guides.
 4. **`AG-1-10-1` [AI & Agentic Systems Specialist]**:
-   - Formulates architectural breakdowns for PravRaha/ShiVi-AI, autonomous agent runtimes, Model Context Protocol (MCP) integrations, and pgvector pipelines.
+   - Distinguishes offline disaster coordination (`ShiVi-D`), offline multilingual education (`BhashaSetu AI`), and RevOps pipeline analytics (`ShiVi-AI` / PravRaha).
 5. **`AG-9-98-8` [Adversarial QA & Verification Auditor]**:
    - Authors and executes the 4-tier opaque-box test harness (`scripts/verify.py`), enforcing 100% pass criteria across 64 rigorous test invariants.
 
@@ -176,7 +176,7 @@ The repository and verification harnesses support dual-mode execution to ensure 
 
 ### 4.2 Cloud-Connected Online Integration Mode (`[ONLINE MODE]`)
 - Activated during remote CI/CD deployment or live telemetry synchronization.
-- Validates remote HTTPS endpoints (GitHub Shields, Komarev profile views, Vercel stats card mirrors, Demolab streak tracker).
+- Validates remote HTTPS endpoints (GitHub Actions status badge, LinkedIn, Credly/AWS learning links, and `raw.githubusercontent.com` contribution snake).
 - Tests remote Git push integration to GitHub Special Repository (`Hellthefox808/Hellthefox808`).
 
 ### 4.3 Deterministic Hybrid Mode (`[HYBRID MODE]`)

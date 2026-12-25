@@ -32,7 +32,7 @@ I’m interested in what happens after someone presses **Submit**. Can they tell
   <img src="./assets/animated/architecture-motion.gif" alt="ShiVi-D records reports locally, queues them and retries delivery after reconnection" width="100%" />
 </picture>
 
-In [ShiVi-D’s sync code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mobile/lib/core/sync/sync_repository.dart), a field report can wait on the device until the network returns. In [NCC CRM’s cache](https://github.com/Hellthefox808/NCC-CRM-V1.0/blob/main/backend/lib/cache.server.ts), a different constraint matters. The in-memory layer caps entries at `MAX_MEMORY_ITEMS = 5000`.
+In [ShiVi-D’s sync code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mobile/lib/core/sync/sync_repository.dart), I queue field reports on the device first so a dropped link delays delivery instead of losing the report—the trade-off is handling retries and eventual conflicts on reconnect. In [NCC CRM’s cache](https://github.com/Hellthefox808/NCC-CRM-V1.0/blob/main/backend/lib/cache.server.ts), I cap the in-memory layer at `MAX_MEMORY_ITEMS = 5000` to keep memory bounded even if evicted entries cost extra database reads.
 
 ## 04 // Featured Projects
 
@@ -43,18 +43,18 @@ In [ShiVi-D’s sync code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mo
 </picture>
 
 - **[NCC CRM](https://github.com/Hellthefox808/NCC-CRM-V1.0)** — Review cadet applications, track approvals and take attendance. [Code](https://github.com/Hellthefox808/NCC-CRM-V1.0/blob/main/src/routes/api/v1/enrollments.ts)
-- **[ShiVi-D](https://github.com/Hellthefox808/ShiVi-D)** — Save incident reports offline and retry delivery when a connection returns. [Code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mobile/lib/core/sync/sync_repository.dart)
+- **[ShiVi-D](https://github.com/Hellthefox808/ShiVi-D)** — Offline disaster coordination: save incident reports locally and retry delivery when a connection returns. [Code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mobile/lib/core/sync/sync_repository.dart)
 - **[BhashaSetu AI](https://github.com/Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform)** — Prepare multilingual lessons with offline language packs. [Code](https://github.com/Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform/blob/main/services/web-backend/src/offline-packs/offline-packs.service.ts)
-- **[NTEIS](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system)** — Estimate transport emissions with synthetic data in an academic prototype. [Code](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system/blob/main/nteis-app/backend/app/services/emission_engine.py)
-- **[PravRaha](https://github.com/Hellthefox808/ShiVi-AI)** — Use sample sales data to find stalled deals and examine pipeline velocity. [Code](https://github.com/Hellthefox808/ShiVi-AI/blob/main/services/revops/src/index.ts)
+- **[NTEIS](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system)** — Estimate transport emissions with synthetic data in an academic prototype (no government deployment). [Code](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system/blob/main/nteis-app/backend/app/services/emission_engine.py)
+- **[PravRaha (ShiVi-AI)](https://github.com/Hellthefox808/ShiVi-AI)** — B2B RevOps pipeline tool using sample sales data to flag stalled deals and examine velocity (separate from ShiVi-D). [Code](https://github.com/Hellthefox808/ShiVi-AI/blob/main/services/revops/src/index.ts)
 - **[Travel Nest](https://github.com/Hellthefox808/Travel-v1.1.2-Buget)** — Calculate a stay’s total cost, including fees and taxes, before checkout. [Code](https://github.com/Hellthefox808/Travel-v1.1.2-Buget/blob/main/services/pricingService.js)
 - **[AgriGuard](https://github.com/Hellthefox808/agri-tech-2..0)** — Trace harvest batches, grades and farm origins. [Code](https://github.com/Hellthefox808/agri-tech-2..0/blob/main/src/controllers/batchController.ts)
 - **[Expense Tracker](https://github.com/Hellthefox808/Expense-tracker)** — Filter transactions and compare spending by category. [Code](https://github.com/Hellthefox808/Expense-tracker/blob/main/controllers/expenseController.js)
 
 <details>
-<summary>Testing notes for PravRaha</summary>
+<summary>Testing notes for PravRaha (ShiVi-AI)</summary>
 
-The [ShiVi-AI README](https://github.com/Hellthefox808/ShiVi-AI#readme) reports 471 passing Vitest tests. That figure belongs to the RevOps project. The badge above tracks this profile’s own checks.
+The [ShiVi-AI README](https://github.com/Hellthefox808/ShiVi-AI#readme) reports 471 passing Vitest tests across 167 suites on sample RevOps data. That project-reported figure is separate from the profile checks badge above, and ShiVi-AI (RevOps) is separate from ShiVi-D (offline disaster coordination).
 
 </details>
 
@@ -112,7 +112,7 @@ The [ShiVi-AI README](https://github.com/Hellthefox808/ShiVi-AI#readme) reports 
 
 <img src="./assets/motion/leadership.svg" alt="Leadership" width="28" align="absmiddle" /> **Under Officer · 19 Jharkhand Battalion NCC**. I previously served as Sergeant. I mentor junior cadets and coordinate training and parades.
 
-Best Cadet and NCC scholarship (2019) · Taekwondo black belt · Team SHIVI@808, Build with Bharat 2.0 national semi-finalist at NIT Delhi
+Best Cadet and NCC scholarship (2019 school award) · Taekwondo black belt (1st Dan) · Team SHIVI@808, Build with Bharat 2.0 national semi-finalist at NIT Delhi
 
 ## 09 // Certifications & Learning
 

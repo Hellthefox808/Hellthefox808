@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Motion Lab — Ravi Ranjan Singh</title>
   <meta name="description" content="Standalone 4D Interactive Motion Engine and Cyber-Engineering Asset Inspector for Ravi Ranjan Singh's GitHub Profile Suite">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%2305080B'/%3E%3Cpolygon points='12 3 3 8 12 13 21 8' stroke='%2300FF88' stroke-width='2'/%3E%3Cpolyline points='3 16 12 21 21 16' stroke='%2300E5FF' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,7 +36,7 @@
 
       <div class="hud-status-center">
         <span class="status-pulse-dot" aria-hidden="true"></span>
-        <span class="status-label">SYS_STATE: <strong class="text-emerald">ACTIVE_SIMULATION</strong></span>
+        <span class="status-label">LIVE</span>
       </div>
 
       <div class="hud-telemetry-cluster">
@@ -555,8 +556,8 @@
       <div class="terminal-header">
         <div class="terminal-title">
           <span class="terminal-icon">&gt;_</span>
-          <span>ANTIGRAVITY // CYBER COMMAND CONSOLE</span>
-          <span class="badge-terminal">NODE: RR-0808</span>
+          <span>MOTION LAB // COMMAND CONSOLE</span>
+          <span class="badge-terminal">RR-0808</span>
         </div>
         <div class="terminal-actions">
           <button class="btn-term-action" id="btnTermClear" title="Clear Terminal Output">CLEAR</button>
@@ -613,24 +614,24 @@
           <div class="storyline-progress-bar" id="storylineProgressBar">
             <div class="storyline-progress-fill" id="storylineProgressFill"></div>
           </div>
-          <div class="storyline-act-tabs">
-            <button class="act-step-btn active" id="actTab1" data-act="0">
+          <div class="storyline-act-tabs" role="tablist" aria-label="Storyline acts">
+            <button class="act-step-btn active" id="actTab1" data-act="0" role="tab" aria-selected="true" aria-controls="storylineActPanel">
               <span class="act-step-num">01</span>
               <span class="act-step-label">DISCIPLINE</span>
             </button>
-            <button class="act-step-btn" id="actTab2" data-act="1">
+            <button class="act-step-btn" id="actTab2" data-act="1" role="tab" aria-selected="false" aria-controls="storylineActPanel" tabindex="-1">
               <span class="act-step-num">02</span>
               <span class="act-step-label">CARRIER</span>
             </button>
-            <button class="act-step-btn" id="actTab3" data-act="2">
+            <button class="act-step-btn" id="actTab3" data-act="2" role="tab" aria-selected="false" aria-controls="storylineActPanel" tabindex="-1">
               <span class="act-step-num">03</span>
               <span class="act-step-label">TEAMWORK</span>
             </button>
-            <button class="act-step-btn" id="actTab4" data-act="3">
+            <button class="act-step-btn" id="actTab4" data-act="3" role="tab" aria-selected="false" aria-controls="storylineActPanel" tabindex="-1">
               <span class="act-step-num">04</span>
               <span class="act-step-label">AI TOOLS</span>
             </button>
-            <button class="act-step-btn" id="actTab5" data-act="4">
+            <button class="act-step-btn" id="actTab5" data-act="4" role="tab" aria-selected="false" aria-controls="storylineActPanel" tabindex="-1">
               <span class="act-step-num">05</span>
               <span class="act-step-label">OFFLINE</span>
             </button>
@@ -638,7 +639,7 @@
         </div>
 
         <!-- Storyline Body Stage -->
-        <div class="storyline-body">
+        <div class="storyline-body" id="storylineActPanel" role="tabpanel">
           <div class="storyline-act-meta">
             <span class="story-badge" id="storylineActBadge">ACT 01 // DISCIPLINE</span>
             <span class="story-index" id="storylineActIndex">PHASE 1 OF 5</span>
@@ -678,54 +679,54 @@
         </div>
 
         <!-- Layer Selection Bar (6 Layers) -->
-        <div class="arch-layer-track">
-          <button class="arch-layer-btn active" id="archLayer0" data-layer="0">
+        <div class="arch-layer-track" role="tablist" aria-label="Architecture layers">
+          <button class="arch-layer-btn active" id="archLayer0" data-layer="0" role="tab" aria-selected="true" aria-controls="archLayerPanel">
             <span class="arch-layer-idx">L1</span>
             <span class="arch-layer-tag">EXPERIENCE</span>
           </button>
-          <button class="arch-layer-btn" id="archLayer1" data-layer="1">
+          <button class="arch-layer-btn" id="archLayer1" data-layer="1" role="tab" aria-selected="false" aria-controls="archLayerPanel" tabindex="-1">
             <span class="arch-layer-idx">L2</span>
             <span class="arch-layer-tag">GATEWAY</span>
           </button>
-          <button class="arch-layer-btn" id="archLayer2" data-layer="2">
+          <button class="arch-layer-btn" id="archLayer2" data-layer="2" role="tab" aria-selected="false" aria-controls="archLayerPanel" tabindex="-1">
             <span class="arch-layer-idx">L3</span>
             <span class="arch-layer-tag">SERVICES</span>
           </button>
-          <button class="arch-layer-btn" id="archLayer3" data-layer="3">
+          <button class="arch-layer-btn" id="archLayer3" data-layer="3" role="tab" aria-selected="false" aria-controls="archLayerPanel" tabindex="-1">
             <span class="arch-layer-idx">L4</span>
             <span class="arch-layer-tag">AI TOOLS</span>
           </button>
-          <button class="arch-layer-btn" id="archLayer4" data-layer="4">
+          <button class="arch-layer-btn" id="archLayer4" data-layer="4" role="tab" aria-selected="false" aria-controls="archLayerPanel" tabindex="-1">
             <span class="arch-layer-idx">L5</span>
             <span class="arch-layer-tag">STORAGE</span>
           </button>
-          <button class="arch-layer-btn" id="archLayer5" data-layer="5">
+          <button class="arch-layer-btn" id="archLayer5" data-layer="5" role="tab" aria-selected="false" aria-controls="archLayerPanel" tabindex="-1">
             <span class="arch-layer-idx">L6</span>
             <span class="arch-layer-tag">DEVOPS</span>
           </button>
         </div>
 
         <!-- Body Content -->
-        <div class="architecture-body">
+        <div class="architecture-body" id="archLayerPanel" role="tabpanel">
           <div class="arch-meta-row">
-            <span class="arch-badge" id="archLayerBadge">LAYER 01 // EXPERIENCE LAYER</span>
-            <span class="arch-stat-pill" id="archLatencyPill">RENDERING</span>
-            <span class="arch-stat-pill text-cyan" id="archProtocolPill">PROTOCOL: SSE / RSC</span>
+            <span class="arch-badge" id="archLayerBadge">01 / INTERFACE</span>
+            <span class="arch-stat-pill" id="archLatencyPill">UI</span>
+            <span class="arch-stat-pill text-cyan" id="archProtocolPill">HTTP</span>
           </div>
-          <h2 class="arch-heading" id="archLayerTitle">Next.js 15 App Router &amp; React Server Components</h2>
-          <p class="arch-desc" id="archLayerDesc">Loading architecture telemetry...</p>
+          <h2 class="arch-heading" id="archLayerTitle">Show what happened to a submission</h2>
+          <p class="arch-desc" id="archLayerDesc">Separate pending, saved locally and delivered states so a user knows when a retry is needed.</p>
           <div class="arch-spec-grid">
             <div class="arch-spec-card">
               <div class="spec-label">CORE TECHNOLOGIES</div>
-              <div class="spec-value" id="archSpecTech">React 19, Next.js 15, TypeScript 5, Tailwind CSS, Zod</div>
+              <div class="spec-value" id="archSpecTech">React, TypeScript</div>
             </div>
             <div class="arch-spec-card">
               <div class="spec-label">SECURITY &amp; INTEGRITY</div>
-              <div class="spec-value text-emerald" id="archSpecSec">Strict Boundary Schema Validation &amp; CSP Nonces</div>
+              <div class="spec-value text-emerald" id="archSpecSec">Validate on the server as well as in the form.</div>
             </div>
             <div class="arch-spec-card">
               <div class="spec-label">WHAT TO TEST</div>
-              <div class="spec-value text-cyan" id="archSpecGuar">Loading, error and retry states</div>
+              <div class="spec-value text-cyan" id="archSpecGuar">The connection drops while a report is being sent.</div>
             </div>
           </div>
         </div>

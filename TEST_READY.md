@@ -10,7 +10,7 @@
 
 ## 1. Test Suite Summary & Readiness Declaration
 
-The comprehensive opaque-box E2E automated test harness in `scripts/verify.py` has been fully implemented, calibrated, and verified. It implements the complete **4-Tier E2E Testing Taxonomy** across 60 distinct test assertions covering XML/SVG validity, GFM rendering quirks, 12-section architecture, asset parity, Linux case-sensitivity simulation, WCAG contrast compliance, and forensic evidence synchronization.
+The comprehensive opaque-box E2E automated test harness in `scripts/verify.py` implements the **4-Tier E2E Testing Taxonomy** across 64 checks (paired with Python unit tests in `scripts/test_profile.py` and Node geometry tests in `scripts/motion.test.cjs`). It covers XML/SVG validity, GFM rendering quirks, 12-section architecture, bidirectional asset mirror parity, Linux case-sensitivity simulation, WCAG contrast compliance, and evidence synchronization.
 
 The test harness is verified operational and immediately executable across all operating systems without any package installations.
 
@@ -53,13 +53,7 @@ python scripts/verify.py --all --json-report test_report.json
 
 ---
 
-## 4. Benchmark Baseline Execution Results
+## 4. Additional Regression Suites
 
-Initial verification baseline run against the in-progress repository:
-- **Total Tests:** 60
-- **Passed:** 47
-- **Failed:** 11 (accords precisely with in-progress milestones M1 visual assets, M4 docs, M2 section sequence)
-- **Skipped:** 2 (prerequisite-conditioned tests: aspect ratio check awaiting PNG generation, docs heading check awaiting docs creation)
-- **Execution Duration:** 0.04s
-
-The test harness provides immediate, machine-verifiable gates for orchestrator milestones M1 through M5.
+- `python3 -m unittest discover -s scripts` — validates generated vector scenes, loop closure, canvas bounds, reduced-motion emblems, safe activity formatting, and fallback preservation during outages.
+- `node --check motion-preview/motion.js && node --test scripts/motion.test.cjs` — validates all five 4D geometries, both projections, paused rotation, prototype-key rejection, and bounded angle wrapping.

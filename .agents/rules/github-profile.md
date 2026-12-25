@@ -83,7 +83,8 @@ Every major visual banner must be provided across 4 synchronized tiers to guaran
 - Hero Banner (`hero.svg`): 1200 × 380 (Aspect Ratio: 3.158)
 - Architecture Diagram (`architecture.svg`): 1200 × 480 (Aspect Ratio: 2.500)
 - Areas of Expertise (`expertise.svg`): 1200 × 540 (Aspect Ratio: 2.222)
-- Featured Projects (`projects.svg`): 1200 × 580 (Aspect Ratio: 2.069)
+- Projects Diagram (`projects.svg`): 1200 × 580 (Aspect Ratio: 2.069)
+- Storyline Diagram (`storyline.svg`): 1200 × 520 (Aspect Ratio: 2.308)
 - Engineering Footer (`footer.svg`): 1200 × 220 (Aspect Ratio: 5.455)
 - Telemetry Divider (`divider.svg`): 1200 × 24 (Aspect Ratio: 50.000)
 
@@ -95,21 +96,23 @@ Every major visual banner must be provided across 4 synchronized tiers to guaran
 All claims, statistics, role titles, and academic milestones must be strictly grounded in verified records. Zero fabricated metrics are permitted.
 
 ### 5.2 Canonical Repository Invariants
-All featured projects must trace to genuine, verified repositories under `https://github.com/Hellthefox808`:
-1. `Hellthefox808/ShiVi-D`: AI-Native B2B RevOps & Multi-Agent Control Plane (**471** passing Vitest assertions across 167 suites).
-2. `Hellthefox808/NCC-CRM-V1.0`: High-Assurance Cadet Lifecycle Command Centre for **19 Jharkhand** Battalion NCC (Bounded LRU Cache `MAX_MEMORY_ITEMS = 5000`, salted scrypt, UIDAI Verhoeff $D_5$ algorithm).
-3. `Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform`: BhashaSetu AI offline-first tribal education platform.
-4. `Hellthefox808/agri-tech-2..0`: AIoT precision agriculture telemetry guardian.
-5. `Hellthefox808/Travel-v1.1.2-Buget`: Travel Nest budgeting and expense forecasting engine.
-6. `Hellthefox808/Expense-tracker`: Glassmorphic financial telemetry dashboard.
+All featured projects must trace to genuine, verified public repositories under `https://github.com/Hellthefox808`:
+1. `Hellthefox808/NCC-CRM-V1.0`: Cadet enrollment, approval and attendance portal for **19 Jharkhand** Battalion NCC (bounded in-memory cache `MAX_MEMORY_ITEMS = 5000` in `backend/lib/cache.server.ts`).
+2. `Hellthefox808/ShiVi-D`: Offline-first disaster coordination and incident reporting platform (`mobile/lib/core/sync/sync_repository.dart`) — distinct from `ShiVi-AI` (RevOps).
+3. `Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform`: BhashaSetu AI offline-first multilingual education platform (`services/web-backend/src/offline-packs/offline-packs.service.ts`).
+4. `Hellthefox808/National-transportation-environmental-intelligence-system`: NTEIS academic prototype estimating transport emissions with synthetic data (`nteis-app/backend/app/services/emission_engine.py`); no government deployment implied.
+5. `Hellthefox808/ShiVi-AI`: PravRaha B2B RevOps pipeline tool using sample sales data (`services/revops/src/index.ts`; project README reports **471** passing Vitest assertions across 167 suites, independent of profile CI).
+6. `Hellthefox808/Travel-v1.1.2-Buget`: Travel Nest stay pricing, fees and tax calculation (`services/pricingService.js`).
+7. `Hellthefox808/agri-tech-2..0`: AgriGuard harvest batch, grade and farm-origin traceability (`src/controllers/batchController.ts`).
+8. `Hellthefox808/Expense-tracker`: Transaction filtering and spending breakdown by category (`controllers/expenseController.js`).
 
 ### 5.3 Verified Academic & Leadership Credentials
-- **Degree**: Bachelor of Technology (B.Tech) in Computer Science & Engineering (2023–2027), Sarala Birla University (SBU), Ranchi.
+- **Degree**: Bachelor of Technology (B.Tech) in Computer Science & Engineering (2023–2027), Sarala Birla University (SBU), Ranchi, specialising in Data Science and Cloud Computing.
 - **Foundational Education**: Army Public School (APS) (2011–2021) and L. A. Garden High School (2021–2023).
-- **Military Leadership**: National Cadet Corps (NCC) — **19 Jharkhand** Battalion NCC, holding the rank of **Sergeant** (SGT).
-- **Military Distinction**: **Best Cadet Award (2019)** — 19 Jharkhand Battalion NCC, and NCC Meritorious Cadet Scholarship.
+- **Military Leadership**: National Cadet Corps (NCC) — **19 Jharkhand** Battalion NCC, currently holding the role of **Under Officer** (previously **Sergeant**).
+- **School-Era Award**: **Best Cadet Award and NCC scholarship (2019 school award)**.
 - **Athletic Rank**: **Black Belt (1st Dan) in Taekwondo** and competitive Judo experience.
-- **Industry Certifications**: Verified Cisco Networking Academy & AWS credentials (CCNA Trilogy: ITN, SRWE, ENSA; Cisco Security; AWS AI Governance; Python Essentials; Data Science).
+- **Coursework & Training**: AWS AI governance and Cisco Networking Academy coursework (CCNA ITN, SRWE, ENSA; Security; Modern AI; Python; Data Science).
 
 ---
 

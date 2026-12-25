@@ -43,12 +43,15 @@ jobs:
       - name: Run E2E Quality Verification Gate
         run: python scripts/verify.py --all
 
+      - name: Check generated scenes and offline updates
+        run: python -m unittest discover -s scripts
+
       - name: Commit and Push Activity Telemetry
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain README.md assets/static/ motion-preview/assets/static/)" ]; then
-            git add README.md assets/static/*.svg motion-preview/assets/static/*.svg
+          if [ -n "$(git status --porcelain README.md assets/analytics-fallback.svg motion-preview/assets/analytics-fallback.svg assets/static/ motion-preview/assets/static/)" ]; then
+            git add README.md assets/analytics-fallback.svg motion-preview/assets/analytics-fallback.svg assets/static/*.svg motion-preview/assets/static/*.svg
             git commit -m "chore(telemetry): update dynamic github activity and analytics SVGs [skip ci]"
             git pull --rebase origin main
             git push origin main

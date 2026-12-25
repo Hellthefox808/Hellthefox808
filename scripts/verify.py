@@ -281,11 +281,20 @@ class VerificationHarness:
                     local_tag = el.tag.split("}")[-1] if "}" in el.tag else el.tag
                     if local_tag in ("script", "foreignObject"):
                         violations.append(f"{p.name}: found forbidden <{local_tag}> tag")
+                    for attr, val in el.attrib.items():
+                        attr_name = attr.split("}")[-1].lower() if "}" in attr else attr.lower()
+                        val_norm = val.strip().lower()
+                        if attr_name.startswith("on"):
+                            violations.append(f"{p.name}: found inline event attribute '{attr_name}'")
+                        elif attr_name == "href" and (
+                            val_norm.startswith("javascript:") or val_norm.startswith(("http://", "https://"))
+                        ):
+                            violations.append(f"{p.name}: found unsafe external/script href '{val}'")
             except Exception as e:
                 violations.append(f"{p.name}: {str(e)}")
         if violations:
             return "FAIL", f"Found {len(violations)} security violations in SVGs", violations
-        return "PASS", f"Zero <script> and zero <foreignObject> tags found across all {len(svgs)} SVGs", []
+        return "PASS", f"Zero scripts, foreignObject tags, event handlers, or external hrefs across all {len(svgs)} SVGs", []
 
     def _get_readme_content(self) -> str:
         readme = self.root / "README.md"
@@ -1015,11 +1024,7 @@ class VerificationHarness:
         urls = re.findall(r'https?://([a-zA-Z0-9.-]+)', content)
         known_domains = {
             "github.com", "raw.githubusercontent.com", "linkedin.com", "www.linkedin.com",
-            "img.shields.io", "komarev.com", "skillicons.dev", "streak-stats.demolab.com",
-            "github-readme-stats-sigma-five.vercel.app", "github-stats-extended.vercel.app",
-            "cisco.com", "www.cisco.com",
-            "github-readme-activity-graph.vercel.app", "github-profile-trophy.vercel.app",
-            "readme-typing-svg.demolab.com", "skillbuilder.aws", "credly.com"
+            "img.shields.io", "skillbuilder.aws", "credly.com"
         }
         unknown = [d for d in set(urls) if d not in known_domains]
         if unknown:
@@ -1213,17 +1218,18 @@ class VerificationHarness:
         if not preview_dir.exists():
             return "FAIL", "motion-preview/assets directory missing", []
         drifts = []
-        for src in assets_dir.rglob("*"):
-            if src.is_file():
-                rel = src.relative_to(assets_dir)
-                dst = preview_dir / rel
-                if not dst.exists():
-                    drifts.append(f"Missing in motion-preview/assets: {rel}")
-                elif src.read_bytes() != dst.read_bytes():
-                    drifts.append(f"Content mismatch for {rel}")
+        src_files = {p.relative_to(assets_dir) for p in assets_dir.rglob("*") if p.is_file()}
+        dst_files = {p.relative_to(preview_dir) for p in preview_dir.rglob("*") if p.is_file()}
+        for rel in sorted(src_files - dst_files):
+            drifts.append(f"Missing in motion-preview/assets: {rel}")
+        for rel in sorted(dst_files - src_files):
+            drifts.append(f"Extra file in motion-preview/assets: {rel}")
+        for rel in sorted(src_files & dst_files):
+            if (assets_dir / rel).read_bytes() != (preview_dir / rel).read_bytes():
+                drifts.append(f"Content mismatch for {rel}")
         if drifts:
             return "FAIL", f"{len(drifts)} asset sync mismatches between assets/ and motion-preview/assets/", drifts
-        return "PASS", "assets/ and motion-preview/assets/ are 100% synchronized", []
+        return "PASS", f"assets/ and motion-preview/assets/ match byte-for-byte ({len(src_files)} files)", []
 
     def _test_self_hosted_analytics_svgs(self):
         expected = ["github-stats.svg", "top-langs.svg", "activity-graph.svg", "github-trophies.svg"]

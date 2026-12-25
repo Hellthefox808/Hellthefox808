@@ -88,23 +88,26 @@ def shape_paths(name, phase):
             yield f"M0,{lift+68*i-174:.1f}l165,72 -165,72 -165,-72Z"
     elif name == "footer":
         for row in range(13):
-            y = 15 + row * 7
-            height = 53 * sin(tau * phase + row * 0.16)
-            yield f"M-252,{y}q108,{height:.1f} 240,-28t250,-30"
+            y = -6 + row * 6.5
+            height = 36 * sin(tau * phase + row * 0.24)
+            yield f"M-252,{y:.1f}q108,{height:.1f} 240,-16t250,-14"
     else:
         # Stacked cross-sections of a twisted ring, a globe and a spiral.
-        count = 24
+        count = 12 if name == "projects" else 24
         for i in range(count):
-            angle = tau * i / count
             if name == "expertise":
+                angle = tau * i / count
                 x, y = 106 * cos(angle), 87 * sin(angle)
                 tilt = angle + 0.4 * sin(tau * phase + 3 * angle)
                 rx, ry = 62, 37
             elif name == "projects":
+                # Offset indices prevent front/back meridians from collapsing into pairs.
+                meridian = (i + 0.27) * tau / (2 * count)
                 x, y = 0, 0
                 tilt = -0.36
-                rx, ry = 154 * cos(angle / 2 + 0.5 * sin(tau * phase)), 154
+                rx, ry = 154 * cos(meridian + 0.32 * sin(tau * phase)), 154
             else:
+                angle = tau * i / count
                 x, y = 56 * sin(angle + phase * tau), i * 12 - 138
                 tilt = 0.2 * cos(2 * angle + tau * phase)
                 rx, ry = 94, 27
@@ -131,6 +134,8 @@ def sculpture(name, phase, animated):
             width = 7 if i == 7 else 2.3
         elif name == "architecture":
             fill = "url(#glass)"
+        elif name == "footer":
+            color = "url(#waveLight)"
         animation = ""
         if animated:
             values = ";".join(frame[i] for frame in frames)
@@ -153,7 +158,7 @@ def scene(name, phase=0, animated=False):
   </radialGradient>
   <linearGradient id="light" x1="0" x2="1" y1="0" y2=".7">
     <stop stop-color="{GREEN}"/><stop offset=".52" stop-color="{CYAN}"/><stop offset="1" stop-color="{LILAC}"/>
-  </linearGradient>
+  </linearGradient>{f'{chr(10)}  <linearGradient id="waveLight" x1="0" x2="1" y1=".5" y2=".5">{chr(10)}    <stop stop-color="{GREEN}"/><stop offset=".5" stop-color="{CYAN}"/><stop offset="1" stop-color="{LILAC}"/>{chr(10)}  </linearGradient>' if name == 'footer' else ''}
   <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
     <stop stop-color="#69ffe5" stop-opacity=".36"/><stop offset=".57" stop-color="#0a3555" stop-opacity=".3"/>
     <stop offset="1" stop-color="#8B5CF6" stop-opacity=".55"/>

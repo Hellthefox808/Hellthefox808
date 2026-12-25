@@ -597,16 +597,18 @@ class AssetInspector {
     img.addEventListener('load', () => {
       img.style.display = 'block';
       fallback.style.display = 'none';
+      fallback.classList.remove('is-error');
     });
     img.addEventListener('error', () => {
       // Try the repository copy once if the standalone preview is incomplete.
-      const path = img.getAttribute('src');
+      const path = img.getAttribute('src') || '';
       if (path.startsWith('assets/')) {
         img.src = '../' + path;
         return;
       }
       img.style.display = 'none';
       fallback.style.display = 'flex';
+      fallback.classList.add('is-error');
       fallbackTitle.textContent = 'Image unavailable';
       fallbackMeta.textContent = `Could not load ${path}. Select another format.`;
     });
@@ -660,6 +662,7 @@ class AssetInspector {
     if (this.dom.telemetryTarget) this.dom.telemetryTarget.textContent = `${asset.name.toUpperCase()} (${format.toUpperCase()})`;
 
     this.dom.img.alt = `${asset.name} — ${asset.title}`;
+    this.dom.fallback.classList.remove('is-error');
     this.dom.img.src = cleanPath;
   }
 }
@@ -915,7 +918,7 @@ class ControlsManager {
   applyPreset(presetName) {
     const presets = {
       balanced: {
-        count: 160,
+        count: window.innerWidth < 768 ? 50 : 110,
         link: 115,
         repulsion: 120,
         speed: 1.0,
@@ -1428,6 +1431,14 @@ class StorylineTheaterManager {
     this.actTabs.forEach((tab, idx) => {
       if (tab) {
         tab.addEventListener('click', () => this.goToAct(idx));
+        tab.addEventListener('keydown', (event) => {
+          const dest = { ArrowLeft: (idx + this.acts.length - 1) % this.acts.length, ArrowRight: (idx + 1) % this.acts.length, Home: 0, End: this.acts.length - 1 }[event.key];
+          if (dest === undefined) return;
+          event.preventDefault();
+          event.stopPropagation();
+          this.goToAct(dest);
+          this.actTabs[dest]?.focus();
+        });
       }
     });
 
@@ -1556,15 +1567,19 @@ class StorylineTheaterManager {
       }
     }
 
-    // Metrics pills
+    // Metrics pills (textContent avoids HTML interpolation)
     if (this.actMetrics) {
-      this.actMetrics.innerHTML = '';
+      this.actMetrics.textContent = '';
       act.metrics.forEach((m) => {
         const pill = document.createElement('span');
         pill.className = 'story-metric-pill';
         pill.style.borderColor = `${act.color}55`;
         pill.style.color = act.color;
-        pill.innerHTML = `<span class="dot" style="background: ${act.color}"></span>${m}`;
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = act.color;
+        pill.appendChild(dot);
+        pill.appendChild(document.createTextNode(m));
         this.actMetrics.appendChild(pill);
       });
     }
@@ -1580,8 +1595,11 @@ class StorylineTheaterManager {
     // Update active tab buttons
     this.actTabs.forEach((tab, i) => {
       if (tab) {
-        tab.classList.toggle('active', i === index);
-        if (i === index) {
+        const active = i === index;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active) {
           tab.style.borderColor = act.color;
           tab.style.background = `${act.color}22`;
         } else {
@@ -1707,6 +1725,14 @@ class ArchitectureExplorerManager {
     this.layerButtons.forEach((btn, idx) => {
       if (btn) {
         btn.addEventListener('click', () => this.goToLayer(idx));
+        btn.addEventListener('keydown', (event) => {
+          const dest = { ArrowLeft: (idx + this.layers.length - 1) % this.layers.length, ArrowRight: (idx + 1) % this.layers.length, Home: 0, End: this.layers.length - 1 }[event.key];
+          if (dest === undefined) return;
+          event.preventDefault();
+          event.stopPropagation();
+          this.goToLayer(dest);
+          this.layerButtons[dest]?.focus();
+        });
       }
     });
 
@@ -1770,8 +1796,11 @@ class ArchitectureExplorerManager {
 
     this.layerButtons.forEach((btn, idx) => {
       if (!btn) return;
-      btn.classList.toggle('active', idx === index);
-      if (idx === index) {
+      const active = idx === index;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+      btn.tabIndex = active ? 0 : -1;
+      if (active) {
         btn.style.borderColor = layer.color;
         btn.style.background = `${layer.color}22`;
       } else {
@@ -1926,10 +1955,10 @@ class CyberTerminal {
   printBanner() {
     const banner = [
       '<span class="term-line-system">====================================================================</span>',
-      '<span class="term-line-success">  ANTIGRAVITY // CYBER COMMAND TELEMETRY CONSOLE [v4.2 PRO]</span>',
-      '<span class="term-line-accent">  Operator: Ravi Ranjan Singh // Node: RR-0808 // Sarala Birla Univ.</span>',
+      '<span class="term-line-success">  MOTION LAB // COMMAND CONSOLE</span>',
+      '<span class="term-line-accent">  Ravi Ranjan Singh (@Hellthefox808) · Sarala Birla University</span>',
       '<span class="term-line-system">====================================================================</span>',
-      'Type <span class="term-line-success">\'help\'</span> for system directives or click quick pills below.'
+      'Type <span class="term-line-success">\'help\'</span> for commands or select a quick action below.'
     ].join('\n');
     this.print(banner);
   }
@@ -1984,7 +2013,7 @@ class CyberTerminal {
         this.print([
           '<span class="term-line-accent">[LIVE TELEMETRY SNAPSHOT]</span>',
           `  Framerate:       <span class="term-line-success">${fps} FPS</span>`,
-          `  Active Nodes:    <span class="term-line-success">${this.engine?.particles?.length || 160}</span>`,
+          `  Active Nodes:    <span class="term-line-success">${this.engine?.particles?.length ?? 0}</span>`,
           `  Active Conduits: <span class="term-line-success">${this.engine?.activeLinksCount || 0}</span>`,
           `  Active Theme:    <span class="term-line-success">${theme}</span>`,
           `  Procedural Synth:<span class="term-line-success">${audioState}</span>`,
@@ -1996,14 +2025,14 @@ class CyberTerminal {
       case 'projects':
         this.print([
           '<span class="term-line-accent">[PUBLIC PROJECTS]</span>',
-          '  ShiVi-AI          Sales pipeline analysis with sample data',
-          '  ShiVi-D           Offline incident reporting',
-          '  NCC CRM           Cadet applications and attendance',
-          '  BhashaSetu AI     Multilingual lessons and offline packs',
-          '  AgriGuard         Harvest batch traceability',
-          '  Travel Nest       Vacation rentals and booking costs',
-          '  Expense Tracker   Spending by category',
-          '  NTEIS             Transport emissions prototype',
+          '  NCC CRM           Cadet applications, approvals and attendance',
+          '  ShiVi-D           Offline disaster coordination and sync retries',
+          '  BhashaSetu AI     Multilingual lessons and offline language packs',
+          '  NTEIS             Transport emissions prototype (synthetic data)',
+          '  PravRaha/ShiVi-AI RevOps pipeline analysis (sample sales data)',
+          '  Travel Nest       Stay pricing, fees and taxes before checkout',
+          '  AgriGuard         Harvest batch, grade and origin tracking',
+          '  Expense Tracker   Filtering and spending by category',
           '  Profile: <a href="https://github.com/Hellthefox808" target="_blank" rel="noopener noreferrer" style="color: #00E5FF">https://github.com/Hellthefox808</a>'
         ].join('\n'));
         break;
@@ -2019,12 +2048,11 @@ class CyberTerminal {
 
       case 'skills':
         this.print([
-          '<span class="term-line-accent">[TECHNICAL CAPABILITY SPECTRUM]</span>',
-          '  • <span class="term-line-success">AI &amp; Agents:</span> Multi-Agent Swarms, RAG, pgvector, LangChain, LlamaIndex, MCP',
-          '  • <span class="term-line-success">Languages:</span> TypeScript, JavaScript (ES6+), Python 3.11+, SQL, HTML5/CSS3',
-          '  • <span class="term-line-success">Full-Stack:</span> React 19, Next.js 15, Node.js, Express, FastAPI, Tailwind CSS',
-          '  • <span class="term-line-success">Data/Infra:</span> PostgreSQL, MongoDB, Redis, AWS (ECS, S3, IAM), Docker, Linux SysAdmin',
-          '  • <span class="term-line-success">Testing/QA:</span> Vitest, Jest, Playwright, CI/CD GitHub Actions'
+          '<span class="term-line-accent">[TECHNOLOGY STACK]</span>',
+          '  • <span class="term-line-success">Languages:</span> TypeScript, Python, SQL',
+          '  • <span class="term-line-success">Web &amp; APIs:</span> React, Next.js, Node.js, FastAPI',
+          '  • <span class="term-line-success">Data &amp; Infra:</span> PostgreSQL, Prisma, Redis, SQLite, Docker, GitHub Actions, AWS',
+          '  • <span class="term-line-success">AI &amp; Eval:</span> Retrieval-augmented generation, model tool calls, pandas, scikit-learn'
         ].join('\n'));
         break;
 
@@ -2104,15 +2132,14 @@ class CyberTerminal {
 
       case 'whoami':
         this.print([
-          '<span class="term-line-accent">[OPERATOR DOSSIER]</span>',
-          '  Name:       Ravi Ranjan Singh',
-          '  Handle:     Hellthefox808',
-          '  Identity:   Full-Stack AI Systems Architect &amp; Software Engineer',
-          '  Institution:Sarala Birla University, Ranchi (B.Tech CSE)',
-          '  Leadership: NCC Under Officer (19 Jharkhand Bn) · Best Cadet Award (2019)',
-          '  Martial:    Taekwondo Black Belt (1st Dan) · Competitive Judo',
-          '  Honors:     National Semi-Finalist (Build with Bharat 2.0 @ NIT Delhi)',
-          '  Motto:      "Think deeply. Architect deliberately. Ship with evidence."'
+          '<span class="term-line-accent">[PROFILE SUMMARY]</span>',
+          '  Name:       Ravi Ranjan Singh (@Hellthefox808)',
+          '  Location:   Ranchi, India',
+          '  Focus:      Software engineering, applied AI and cloud systems',
+          '  Degree:     B.Tech CSE, Sarala Birla University (2023–2027), Data Science &amp; Cloud',
+          '  NCC:        Under Officer (previously Sergeant), 19 Jharkhand Battalion NCC',
+          '  Awards:     Best Cadet &amp; NCC scholarship (2019 school award) · Taekwondo black belt (1st Dan)',
+          '  Hackathon:  Team SHIVI@808, Build with Bharat 2.0 national semi-finalist (NIT Delhi)'
         ].join('\n'));
         break;
 
@@ -2255,11 +2282,13 @@ class GlobalKeyboardManager {
       const activeEl = document.activeElement;
       const dialog = document.querySelector('[role="dialog"].open');
       if (dialog && e.key === 'Tab') {
-        const buttons = Array.from(dialog.querySelectorAll('button:not(:disabled)'));
-        const edge = e.shiftKey ? buttons[0] : buttons.at(-1);
-        if (activeEl === edge) {
-          e.preventDefault();
-          (e.shiftKey ? buttons.at(-1) : buttons[0]).focus();
+        const buttons = Array.from(dialog.querySelectorAll('button:not(:disabled)')).filter(b => b.tabIndex >= 0);
+        if (buttons.length > 0) {
+          const edge = e.shiftKey ? buttons[0] : buttons.at(-1);
+          if (!dialog.contains(activeEl) || activeEl === edge) {
+            e.preventDefault();
+            (e.shiftKey ? buttons.at(-1) : buttons[0]).focus();
+          }
         }
         return;
       }
@@ -2631,10 +2660,21 @@ class Hyper4DEngine {
     }
 
     let drag = null;
+    const endDrag = event => {
+      if (drag?.id !== event.pointerId) return;
+      try {
+        if (this.canvas.hasPointerCapture?.(event.pointerId)) {
+          this.canvas.releasePointerCapture(event.pointerId);
+        }
+      } catch {}
+      drag = null;
+    };
     this.canvas.addEventListener('pointerdown', event => {
-      this.canvas.setPointerCapture(event.pointerId);
+      try { this.canvas.setPointerCapture?.(event.pointerId); } catch {}
       drag = { x: event.clientX, y: event.clientY, id: event.pointerId };
     });
+    this.canvas.addEventListener('pointerup', endDrag);
+    this.canvas.addEventListener('pointercancel', endDrag);
     this.canvas.addEventListener('lostpointercapture', () => { drag = null; });
     this.canvas.addEventListener('pointermove', event => {
       if (drag?.id !== event.pointerId) return;
@@ -2716,10 +2756,11 @@ class Hyper4DEngine {
     if (!geom) return;
 
     const dt = Math.min(0.05, Math.max(0, dtSec));
-    this.angles.xw += dt * 0.55 * this.velXW;
-    this.angles.yw += dt * 0.42 * this.velYW;
-    this.angles.zw += dt * 0.30 * this.velZW;
-    this.angles.xz += dt * 0.16;
+    const tau = Math.PI * 2;
+    this.angles.xw = (this.angles.xw + dt * 0.55 * this.velXW) % tau;
+    this.angles.yw = (this.angles.yw + dt * 0.42 * this.velYW) % tau;
+    this.angles.zw = (this.angles.zw + dt * 0.30 * this.velZW) % tau;
+    this.angles.xz = (this.angles.xz + dt * 0.16) % tau;
 
     const ctx = this.ctx;
     ctx.clearRect(0, 0, width, height);
@@ -2876,6 +2917,7 @@ class MotionApp {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = modelCanvas.clientWidth;
       height = modelCanvas.clientHeight;
+      if (width <= 0 || height <= 0) return;
       modelCanvas.width = Math.round(width * ratio);
       modelCanvas.height = Math.round(height * ratio);
       hyper4D.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);

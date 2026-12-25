@@ -82,9 +82,9 @@ The following data flow diagram illustrates the end-to-end ingestion, transforma
 |   +-------------------------------+             +-----------------------------------+   |
 |   | GitHub Web Profile (Camo CDN) |             | Local 4D Motion Preview Engine    |   |
 |   | - Dynamic Activity Feed       |             | - High-DPI Spatial Canvas 2D      |   |
-|   | - Contribution Snake (<pict>) |             | - CyberAudio Synthesizer (Synth)  |   |
-|   | - Shields.io Telemetry Badges |             | - CyberTerminal CLI Console       |   |
-|   | - Local SVG Fallback Cards    |             | - Hot-Swappable Theme Matrix      |   |
+|   | - Contribution Snake (<pict>) |             | - Audio Synth (opt-in)            |   |
+|   | - Shields.io Status Badge     |             | - CyberTerminal CLI Console       |   |
+|   | - Self-Hosted Analytics SVGs  |             | - Hot-Swappable Theme Matrix      |   |
 |   +-------------------------------+             +-----------------------------------+   |
 +-----------------------------------------------------------------------------------------+
 ```
@@ -187,7 +187,10 @@ Every pull request and commit must satisfy the authoritative 64-test verificatio
 | Tier 4 | Real-World Scenarios | CDN Independence, Whitespace Hygiene, WCAG AAA, Hyper4DEngine Integrity | 6 Tests | 100% Pass Required |
 | **Total** | **All 4 Tiers** | **Comprehensive System Gate** | **64 Tests** | **100% Pass (0 Failures)** |
 
-Verification Command:
+Verification Commands:
 ```bash
-python scripts/verify.py --all
+python3 scripts/verify.py --all
+python3 -m unittest discover -s scripts
+node --check motion-preview/motion.js
+node --test scripts/motion.test.cjs
 ```

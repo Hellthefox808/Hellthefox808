@@ -66,3 +66,17 @@ test('zero elapsed time freezes the model while still allowing manual rotation',
   model.render(400, 400, 0);
   assert.notDeepEqual(points, snapshot);
 });
+
+test('setShape ignores prototype keys and angles stay bounded modulo 2*pi', () => {
+  const { model } = geometry();
+  model.setShape('__proto__');
+  model.setShape('constructor');
+  model.setShape('toString');
+  assert.equal(model.shape, 'tesseract');
+  for (let i = 0; i < 600; i++) {
+    model.render(400, 400, 0.05);
+  }
+  for (const key of ['xw', 'yw', 'zw', 'xz']) {
+    assert.ok(model.angles[key] >= 0 && model.angles[key] < Math.PI * 2, key);
+  }
+});

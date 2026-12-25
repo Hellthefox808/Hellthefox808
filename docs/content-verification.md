@@ -2,16 +2,16 @@
 
 Software engineering, applied AI and cloud systems. Ranchi, India.
 B.Tech CSE, Data Science and Cloud Computing, Sarala Birla University (2023–2027).
-Under Officer, previously Sergeant, 19 Jharkhand Battalion NCC. Best Cadet and NCC scholarship (2019).
+Under Officer, previously Sergeant, 19 Jharkhand Battalion NCC. Best Cadet and NCC scholarship (2019 school award).
 [GitHub](https://github.com/Hellthefox808) · [LinkedIn](https://www.linkedin.com/in/ravi-ranjan-singh-0808ii/) · [Email](mailto:raviranjansingh601520@gmail.com)
 
 ## Public projects
 
 - **[NCC CRM](https://github.com/Hellthefox808/NCC-CRM-V1.0)** — Review cadet applications, track approvals and take attendance. [Code](https://github.com/Hellthefox808/NCC-CRM-V1.0/blob/main/src/routes/api/v1/enrollments.ts)
-- **[ShiVi-D](https://github.com/Hellthefox808/ShiVi-D)** — Save incident reports offline and retry delivery when a connection returns. [Code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mobile/lib/core/sync/sync_repository.dart)
+- **[ShiVi-D](https://github.com/Hellthefox808/ShiVi-D)** — Offline disaster coordination: save incident reports locally and retry delivery when a connection returns. [Code](https://github.com/Hellthefox808/ShiVi-D/blob/main/mobile/lib/core/sync/sync_repository.dart)
 - **[BhashaSetu AI](https://github.com/Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform)** — Prepare multilingual lessons with offline language packs. [Code](https://github.com/Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform/blob/main/services/web-backend/src/offline-packs/offline-packs.service.ts)
-- **[NTEIS](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system)** — Estimate transport emissions with synthetic data in an academic prototype. [Code](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system/blob/main/nteis-app/backend/app/services/emission_engine.py)
-- **[PravRaha](https://github.com/Hellthefox808/ShiVi-AI)** — Use sample sales data to find stalled deals and examine pipeline velocity. [Code](https://github.com/Hellthefox808/ShiVi-AI/blob/main/services/revops/src/index.ts)
+- **[NTEIS](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system)** — Estimate transport emissions with synthetic data in an academic prototype (no government deployment). [Code](https://github.com/Hellthefox808/National-transportation-environmental-intelligence-system/blob/main/nteis-app/backend/app/services/emission_engine.py)
+- **[PravRaha (ShiVi-AI)](https://github.com/Hellthefox808/ShiVi-AI)** — B2B RevOps pipeline tool using sample sales data to flag stalled deals and examine velocity (separate from ShiVi-D). [Code](https://github.com/Hellthefox808/ShiVi-AI/blob/main/services/revops/src/index.ts)
 - **[Travel Nest](https://github.com/Hellthefox808/Travel-v1.1.2-Buget)** — Calculate a stay’s total cost, including fees and taxes, before checkout. [Code](https://github.com/Hellthefox808/Travel-v1.1.2-Buget/blob/main/services/pricingService.js)
 - **[AgriGuard](https://github.com/Hellthefox808/agri-tech-2..0)** — Trace harvest batches, grades and farm origins. [Code](https://github.com/Hellthefox808/agri-tech-2..0/blob/main/src/controllers/batchController.ts)
 - **[Expense Tracker](https://github.com/Hellthefox808/Expense-tracker)** — Filter transactions and compare spending by category. [Code](https://github.com/Hellthefox808/Expense-tracker/blob/main/controllers/expenseController.js)
@@ -19,8 +19,8 @@ Under Officer, previously Sergeant, 19 Jharkhand Battalion NCC. Best Cadet and N
 ## Evidence and scope
 
 The [NCC CRM cache](https://github.com/Hellthefox808/NCC-CRM-V1.0/blob/main/backend/lib/cache.server.ts) declares `MAX_MEMORY_ITEMS = 5000`.
-The [ShiVi-AI README](https://github.com/Hellthefox808/ShiVi-AI#readme) reports 471 Vitest tests passing. This is a project-reported snapshot, independent of profile CI. ShiVi-D is the offline disaster response project.
-NTEIS uses synthetic data. No government deployment is implied.
+The [ShiVi-AI README](https://github.com/Hellthefox808/ShiVi-AI#readme) reports 471 Vitest tests passing across 167 suites. This is a project-reported snapshot on sample RevOps data, independent of profile CI. ShiVi-D is the offline disaster coordination project, separate from ShiVi-AI (RevOps).
+NTEIS uses synthetic data (`emission_engine.py`). No government deployment is implied.
 
 ## Learning
 
@@ -28,6 +28,6 @@ NTEIS uses synthetic data. No government deployment is implied.
 
 ## Verification notes
 
-Repository descriptions were checked against public source on 26 December 2026. Each Code link identifies an implementation example. Personal history, roles and coursework come from the profile owner. Training links are provided for reference. They do not establish independent verification of an award.
+Repository descriptions and representative Code links were re-checked against public GitHub API source on 26 December 2026 (`NCC-CRM-V1.0`, `ShiVi-D`, `ShiVi-AI-Offline-First-Multilingual-Education-Platform`, `National-transportation-environmental-intelligence-system`, `ShiVi-AI`, `Travel-v1.1.2-Buget`, `agri-tech-2..0`, `Expense-tracker`). Each Code link identifies an implementation example. Personal history, roles (NCC Under Officer, earlier Sergeant rank, 2019 school Best Cadet award and scholarship) and coursework come from the profile owner. Training links are provided for reference. They do not establish independent verification of an award.
 
 When editing projects, update the profile, machine-readable index, this record and preview together. Keep event samples separate from test results. Never invent activity when GitHub is unavailable.

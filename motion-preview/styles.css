@@ -302,11 +302,14 @@ html, body {
 
 /* Audio Spectrum Bars */
 .audio-spectrum-bars {
-  display: inline-flex;
+  display: none;
   align-items: flex-end;
   gap: 2px;
   height: 12px;
   margin-left: 2px;
+}
+.audio-spectrum-bars.playing {
+  display: inline-flex;
 }
 
 .audio-spectrum-bars .bar {
@@ -2224,9 +2227,23 @@ button:disabled { opacity: .55; cursor: default; }
   touch-action: none;
 }
 #modelCanvas:active { cursor: grabbing; }
+.card-fallback.is-error .fallback-icon {
+  animation: none;
+}
+
+.card-fallback.is-error .fallback-indicator {
+  display: none;
+}
+
 .paused *, .paused *::before, .paused *::after {
   animation: none !important;
   transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 .paused .card-3d-wrapper { transform: none !important; }
 .paused .card-glare { opacity: 0; }

@@ -131,8 +131,8 @@ The verification harness implements a **4-Tier Testing Taxonomy** comprising 60 
 | `T3.1.1` | Asset Parity | Core 4-Way Multi-Tier Asset Parity | Verifies that each of the 5 core banners (`hero`, `expertise`, `architecture`, `projects`, `footer`) exists in 4 distinct formats: standalone SVG, motion SVG, animated GIF, and static PNG. |
 | `T3.2.1` | Aspect Ratio | ViewBox vs Static PNG Header Aspect Ratio | Parses SVG `viewBox` and reads binary PNG IHDR chunk dimensions (bytes 16-24) to assert aspect ratio match within 5% tolerance. |
 | `T3.3.1` | Analytics Fallback | Live Stats Card & Static SVG Fallback Cohesion | Verifies that GitHub analytics telemetry includes static fallback cards or `assets/analytics-fallback.svg` for offline resilience. |
-| `T3.4.1` | Content Cross-Check | Canonical Project URLs Parity with docs | Verifies all 6 canonical repositories (`ShiVi-D`, `NCC-CRM-V1.0`, `ShiVi-AI-Offline-First-Multilingual-Education-Platform`, `agri-tech-2..0`, `Travel-v1.1.2-Buget`, `Expense-tracker`) are synchronized between `README.md` and `docs/content-verification.md`. |
-| `T3.5.1` | Credential Cross-Check | Key Metrics & Credentials Synchronization | Verifies quantitative metrics (`471` assertions, `MAX_MEMORY_ITEMS = 5000`, `19 Jharkhand Bn NCC`, `Sergeant`, `Best Cadet (2019)`) match between `README.md` and `docs/content-verification.md`. |
+| `T3.4.1` | Content Cross-Check | Canonical Project URLs Parity with docs | Verifies all 8 canonical repositories (`ShiVi-D`, `ShiVi-AI`, `National-transportation-environmental-intelligence-system`, `NCC-CRM-V1.0`, `ShiVi-AI-Offline-First-Multilingual-Education-Platform`, `agri-tech-2..0`, `Travel-v1.1.2-Buget`, `Expense-tracker`) are synchronized between `README.md`, `llms.txt`, and `docs/content-verification.md`. |
+| `T3.5.1` | Credential Cross-Check | Key Metrics & Credentials Synchronization | Verifies quantitative metrics (`471` project-reported assertions, `MAX_MEMORY_ITEMS = 5000`, `19 Jharkhand`, `Under Officer`, `Sergeant`, `2019` school award) match between `README.md`, `llms.txt`, and `docs/content-verification.md`. |
 
 ---
 
