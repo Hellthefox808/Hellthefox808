@@ -230,9 +230,14 @@ class ParticleEngine {
   }
 
   retheme(colors) {
-    this.currentPalette = colors;
+    if (!colors || colors.length === 0) return;
+    const defaults = ['#00FF88', '#00E5FF', '#8B5CF6', '#10B981', '#FFFFFF'];
+    const padded = colors.length >= 5
+      ? colors.slice(0, 5)
+      : [...colors, ...defaults.slice(colors.length, 5)];
+    this.currentPalette = padded;
     for (let i = 0; i < this.particles.length; i++) {
-      this.particles[i].setPalette(colors);
+      this.particles[i].setPalette(padded);
     }
   }
 
@@ -819,6 +824,18 @@ class HUDTelemetry {
       }
     }
   }
+
+  static showToast(message) {
+    const toast = document.getElementById('cyberToast');
+    const toastMessage = document.getElementById('toastMessage');
+    if (!toast) return;
+    if (toastMessage) toastMessage.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(HUDTelemetry._toastTimer);
+    HUDTelemetry._toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2400);
+  }
 }
 
 /**
@@ -1124,13 +1141,7 @@ class ControlsManager {
   }
 
   showToast(message) {
-    if (!this.toast) return;
-    if (this.toastMessage) this.toastMessage.textContent = message;
-    this.toast.classList.add('show');
-    clearTimeout(this.toastTimeout);
-    this.toastTimeout = setTimeout(() => {
-      this.toast.classList.remove('show');
-    }, 2400);
+    HUDTelemetry.showToast(message);
   }
 }
 
@@ -2111,6 +2122,8 @@ class CyberTerminal {
           '  <span class="term-line-success">act [1-5]</span>    - Jump directly to specific mission chronology act',
           '  <span class="term-line-success">architecture</span>- Launch 6-layer distributed systems architecture explorer',
           '  <span class="term-line-success">layer [1-6]</span>  - Jump directly to specific architectural control plane layer',
+          '  <span class="term-line-success">4d [shape]</span>  - Switch 4D manifold (tesseract, orthoplex, 24cell, clifford, hopf, off)',
+          '  <span class="term-line-success">proj [mode]</span> - Switch 4D->3D projection (stereo, persp)',
           '  <span class="term-line-success">theme [key]</span> - Set/cycle theme (matrix, synthwave, cyberpunk, abyssal)',
           '  <span class="term-line-success">audio [cmd]</span> - Synthesizer audio control (on, off, toggle)',
           '  <span class="term-line-success">shockwave</span>   - Trigger kinetic quantum impulse particle blast',
@@ -2139,26 +2152,26 @@ class CyberTerminal {
 
       case 'projects':
         this.print([
-          '<span class="term-line-accent">[FEATURED PRODUCTION ARTIFACTS]</span>',
-          '  1. <span class="term-line-success">Automated-ad-campaign-copywriter</span>: Multi-agent Gemini marketing pipeline',
-          '  2. <span class="term-line-success">AI-SALE-PITCH--Customizer</span>: Persona-conditioned RAG pitch generation',
-          '  3. <span class="term-line-success">AI-Powered-Sales-Funnel-Analyzer</span>: Predictive churn &amp; conversion scoring',
-          '  4. <span class="term-line-success">RAG-Evaluation-Engine</span>: Multi-agent RAG hallucination audit bench',
-          '  5. <span class="term-line-success">Autonomous-Code-Agent-Bench</span>: Self-healing Python/TypeScript test runner',
-          '  6. <span class="term-line-success">Expense-tracker</span>: Production financial ledger with Chart.js analytics',
-          '  Target repo: <a href="https://github.com/Hellthefox808" target="_blank" style="color: #00E5FF">https://github.com/Hellthefox808</a>'
+          '<span class="term-line-accent">[FEATURED VERIFIED REPOSITORIES]</span>',
+          '  1. <span class="term-line-success">ShiVi-D</span>: PravRaha / ShiVi AI RevOps Control Plane (38 agents, 471 tests)',
+          '  2. <span class="term-line-success">NCC-CRM-V1.0</span>: 19 Jharkhand Bn NCC Command Centre (LRU 5k, scrypt, Verhoeff D5)',
+          '  3. <span class="term-line-success">BhashaSetu AI</span>: Offline-first tribal language RAG (Santhali, Ho, Mundari)',
+          '  4. <span class="term-line-success">agri-tech-2..0</span>: AIoT Agri-Health Guardian (sensor telemetry + Scikit-Learn)',
+          '  5. <span class="term-line-success">Travel-v1.1.2-Buget</span>: Travel Nest budget optimization &amp; forecasting engine',
+          '  6. <span class="term-line-success">Expense-tracker</span>: Glassmorphic financial telemetry dashboard (MongoDB + Chart.js)',
+          '  Profile: <a href="https://github.com/Hellthefox808" target="_blank" rel="noopener noreferrer" style="color: #00E5FF">https://github.com/Hellthefox808</a>'
         ].join('\n'));
         break;
 
       case 'experience':
         this.print([
-          '<span class="term-line-accent">[PROFESSIONAL EXPERIENCE]</span>',
+          '<span class="term-line-accent">[VERIFIED PROFESSIONAL EXPERIENCE]</span>',
           '  • <span class="term-line-success">PravRaha</span> (Full Stack AI B2B SaaS Developer Intern | Jun–Aug 2026)',
-          '    Next.js 15 App Router · TypeScript · pgvector · Multi-agent swarms',
-          '  • <span class="term-line-success">BSNL LTD</span> (Enterprise Telecom &amp; Network Engineering Intern | Jun–Jul 2025)',
-          '    Carrier-grade MPLS · BGP/OSPF · Fiber FTTH optical infrastructure',
-          '  • <span class="term-line-success">Cognifyz Technologies</span> (Full Stack Web Developer Apprentice | Feb–Apr 2025)',
-          '    Microservices · Async event-driven APIs · Responsive interfaces'
+          '    React 19 · Next.js 15 · TypeScript · pgvector · Multi-agent swarms',
+          '  • <span class="term-line-success">BSNL LTD</span> (Telecommunications Engineering Apprentice | May–Aug 2026)',
+          '    Carrier optical networks · GPON / FTTH · OTDR diagnostics · WDM',
+          '  • <span class="term-line-success">Cognifyz Technologies</span> (Data Science Intern | Jun–Jul 2026)',
+          '    Statistical EDA · Geospatial Folium heatmaps · Scikit-Learn / Pandas / NumPy'
         ].join('\n'));
         break;
 
@@ -2171,6 +2184,40 @@ class CyberTerminal {
           '  • <span class="term-line-success">Data/Infra:</span> PostgreSQL, MongoDB, Redis, AWS (ECS, S3, IAM), Docker, Linux SysAdmin',
           '  • <span class="term-line-success">Testing/QA:</span> Vitest, Jest, Playwright, CI/CD GitHub Actions'
         ].join('\n'));
+        break;
+
+      case '4d':
+        if (window.hyper4D) {
+          const validShapes = ['tesseract', 'orthoplex', '24cell', 'clifford', 'hopf', 'off'];
+          if (!arg) {
+            const next = window.hyper4D.cycleShape();
+            this.print(`<span class="term-line-success">4D Manifold cycled to: ${next.toUpperCase()}</span>`);
+          } else if (arg === 'off') {
+            window.hyper4D.enabled = false;
+            window.hyper4D.syncUI();
+            this.print('<span class="term-line-warning">4D Manifold projection disabled.</span>');
+          } else if (validShapes.includes(arg)) {
+            window.hyper4D.enabled = true;
+            window.hyper4D.setShape(arg);
+            this.print(`<span class="term-line-success">4D Manifold active: ${arg.toUpperCase()}</span>`);
+          } else {
+            this.print('<span class="term-line-warning">Usage: 4d [tesseract|orthoplex|24cell|clifford|hopf|off]</span>');
+          }
+        }
+        break;
+
+      case 'proj':
+        if (window.hyper4D) {
+          const mode = arg === 'persp' ? 'perspective' : (arg === 'stereo' ? 'stereographic' : '');
+          if (mode) {
+            window.hyper4D.projection = mode;
+            window.hyper4D.syncUI();
+            this.print(`<span class="term-line-success">4D->3D projection set to: ${mode.toUpperCase()}</span>`);
+          } else {
+            const next = window.hyper4D.toggleProjection();
+            this.print(`<span class="term-line-success">4D->3D projection toggled to: ${next.toUpperCase()}</span>`);
+          }
+        }
         break;
 
       case 'theme':
@@ -2389,6 +2436,15 @@ class GlobalKeyboardManager {
           if (this.themeManager) this.themeManager.cycle();
           break;
 
+        case 'd':
+        case 'D':
+          e.preventDefault();
+          if (window.hyper4D) {
+            const nextShape = window.hyper4D.cycleShape();
+            HUDTelemetry.showToast(`4D Manifold: ${nextShape.toUpperCase()} [D]`);
+          }
+          break;
+
         case 's':
         case 'S':
           e.preventDefault();
@@ -2498,6 +2554,352 @@ class GlobalKeyboardManager {
 
 /**
  * ----------------------------------------------------------------------------
+ * 11.5 TRUE 4D POLYTOPE & MANIFOLD PROJECTION ENGINE
+ * Supports: Tesseract (8-cell), Orthoplex (16-cell), 24-Cell, Clifford Torus,
+ * and Hopf Fibration using 6-plane SO(4) rotation + stereographic/perspective
+ * 4D->3D->2D projection and W-depth holographic coloring.
+ * ----------------------------------------------------------------------------
+ */
+class Hyper4DEngine {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.enabled = true;
+    this.shape = 'tesseract';
+    this.projection = 'stereographic';
+    this.shapes = ['tesseract', 'orthoplex', '24cell', 'clifford', 'hopf'];
+    this.shapeLabels = {
+      tesseract: '4D: TESS',
+      orthoplex: '4D: 16-C',
+      '24cell': '4D: 24-C',
+      clifford: '4D: TORUS',
+      hopf: '4D: HOPF'
+    };
+
+    // Independent 4D rotation angles & angular velocities
+    this.angles = { xy: 0.15, xz: 0.25, yz: 0.42, xw: 0, yw: 0, zw: 0 };
+    this.velXW = 0.6;
+    this.velYW = 0.4;
+    this.velZW = 0.2;
+
+    this.mouseTiltX = 0;
+    this.mouseTiltY = 0;
+
+    this.geometries = {
+      tesseract: this._buildTesseract(),
+      orthoplex: this._buildOrthoplex(),
+      '24cell': this._build24Cell(),
+      clifford: this._buildCliffordTorus(),
+      hopf: this._buildHopfFibration()
+    };
+
+    this._bindUI();
+    this.syncUI();
+  }
+
+  _buildTesseract() {
+    const verts = [];
+    for (let i = 0; i < 16; i++) {
+      verts.push([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1, (i & 8) ? 1 : -1]);
+    }
+    const edges = [];
+    for (let i = 0; i < 16; i++) {
+      for (let j = i + 1; j < 16; j++) {
+        const x = i ^ j;
+        if (x === 1 || x === 2 || x === 4 || x === 8) edges.push([i, j]);
+      }
+    }
+    return { verts, edges, scale: 1.0 };
+  }
+
+  _buildOrthoplex() {
+    const verts = [];
+    for (let ax = 0; ax < 4; ax++) {
+      for (const s of [-1.45, 1.45]) {
+        const v = [0, 0, 0, 0];
+        v[ax] = s;
+        verts.push(v);
+      }
+    }
+    const edges = [];
+    for (let i = 0; i < verts.length; i++) {
+      for (let j = i + 1; j < verts.length; j++) {
+        // Connect all pairs except antipodal opposite vertices
+        if ((i ^ 1) !== j) edges.push([i, j]);
+      }
+    }
+    return { verts, edges, scale: 1.0 };
+  }
+
+  _build24Cell() {
+    // 24 vertices: all permutations of (±1, ±1, 0, 0)
+    const verts = [];
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        for (const s1 of [-1, 1]) {
+          for (const s2 of [-1, 1]) {
+            const v = [0, 0, 0, 0];
+            v[i] = s1;
+            v[j] = s2;
+            verts.push(v);
+          }
+        }
+      }
+    }
+    const edges = [];
+    for (let i = 0; i < verts.length; i++) {
+      for (let j = i + 1; j < verts.length; j++) {
+        let d2 = 0;
+        for (let k = 0; k < 4; k++) {
+          const d = verts[i][k] - verts[j][k];
+          d2 += d * d;
+        }
+        if (Math.abs(d2 - 2.0) < 0.01) edges.push([i, j]);
+      }
+    }
+    return { verts, edges, scale: 1.0 };
+  }
+
+  _buildCliffordTorus() {
+    const verts = [];
+    const edges = [];
+    const nu = 16, nv = 12;
+    const inv = 1.0 / Math.sqrt(2);
+    for (let i = 0; i < nu; i++) {
+      const u = (i / nu) * Math.PI * 2;
+      for (let j = 0; j < nv; j++) {
+        const v = (j / nv) * Math.PI * 2;
+        verts.push([
+          inv * Math.cos(u) * 1.4,
+          inv * Math.sin(u) * 1.4,
+          inv * Math.cos(v) * 1.4,
+          inv * Math.sin(v) * 1.4
+        ]);
+        const idx = i * nv + j;
+        edges.push([idx, i * nv + ((j + 1) % nv)]);
+        edges.push([idx, ((i + 1) % nu) * nv + j]);
+      }
+    }
+    return { verts, edges, scale: 0.95 };
+  }
+
+  _buildHopfFibration() {
+    const verts = [];
+    const edges = [];
+    const fibers = 12;
+    const segs = 28;
+    const basePts = [];
+    // Sample base points along two latitude bands on S^2
+    for (let i = 0; i < fibers; i++) {
+      const theta = i < 6 ? 0.82 : 1.52;
+      const phi = ((i % 6) / 6) * Math.PI * 2 + (i < 6 ? 0 : 0.52);
+      basePts.push([
+        Math.sin(theta) * Math.cos(phi),
+        Math.sin(theta) * Math.sin(phi),
+        Math.cos(theta)
+      ]);
+    }
+    for (let f = 0; f < basePts.length; f++) {
+      const [bx, by, bz] = basePts[f];
+      const baseIdx = verts.length;
+      const alpha = Math.sqrt(Math.max(0.001, (1 + bz) / 2));
+      const beta = Math.sqrt(Math.max(0.001, (1 - bz) / 2));
+      const phiAngle = Math.atan2(by, bx);
+      for (let s = 0; s < segs; s++) {
+        const psi = (s / segs) * Math.PI * 2;
+        const a = psi;
+        const b = psi - phiAngle;
+        verts.push([
+          alpha * Math.cos(a) * 1.45,
+          alpha * Math.sin(a) * 1.45,
+          beta * Math.cos(b) * 1.45,
+          beta * Math.sin(b) * 1.45
+        ]);
+        edges.push([baseIdx + s, baseIdx + ((s + 1) % segs)]);
+      }
+    }
+    return { verts, edges, scale: 0.95 };
+  }
+
+  _bindUI() {
+    const btnCycle = document.getElementById('btnToggle4D');
+    if (btnCycle) {
+      btnCycle.addEventListener('click', () => {
+        const next = this.cycleShape();
+        HUDTelemetry.showToast(`4D Manifold: ${next.toUpperCase()}`);
+      });
+    }
+
+    const row = document.getElementById('hyper4DShapesRow');
+    if (row) {
+      row.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-shape]');
+        if (!btn) return;
+        this.enabled = true;
+        this.setShape(btn.dataset.shape);
+        HUDTelemetry.showToast(`4D Manifold: ${btn.dataset.shape.toUpperCase()}`);
+      });
+    }
+
+    const bindVel = (id, lblId, key) => {
+      const el = document.getElementById(id);
+      const lbl = document.getElementById(lblId);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const v = parseFloat(el.value);
+        this[key] = v;
+        if (lbl) lbl.textContent = `${v.toFixed(1)}x`;
+      });
+    };
+    bindVel('slider4DXW', 'val4DXW', 'velXW');
+    bindVel('slider4DYW', 'val4DYW', 'velYW');
+    bindVel('slider4DZW', 'val4DZW', 'velZW');
+
+    const chkEnable = document.getElementById('chkEnable4D');
+    if (chkEnable) {
+      chkEnable.addEventListener('change', (e) => {
+        this.enabled = e.target.checked;
+        this.syncUI();
+      });
+    }
+    const chkStereo = document.getElementById('chk4DStereo');
+    if (chkStereo) {
+      chkStereo.addEventListener('change', (e) => {
+        this.projection = e.target.checked ? 'stereographic' : 'perspective';
+        this.syncUI();
+      });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      const hw = window.innerWidth * 0.5 || 1;
+      const hh = window.innerHeight * 0.5 || 1;
+      this.mouseTiltY = ((e.clientX - hw) / hw) * 0.35;
+      this.mouseTiltX = ((e.clientY - hh) / hh) * 0.25;
+    }, { passive: true });
+  }
+
+  setShape(shape) {
+    if (!this.geometries[shape]) return;
+    this.shape = shape;
+    this.syncUI();
+  }
+
+  cycleShape() {
+    this.enabled = true;
+    const idx = this.shapes.indexOf(this.shape);
+    this.shape = this.shapes[(idx + 1) % this.shapes.length];
+    this.syncUI();
+    return this.shape;
+  }
+
+  toggleProjection() {
+    this.projection = this.projection === 'stereographic' ? 'perspective' : 'stereographic';
+    this.syncUI();
+    return this.projection;
+  }
+
+  syncUI() {
+    const lbl = document.getElementById('lbl4DShape');
+    if (lbl) lbl.textContent = this.enabled ? (this.shapeLabels[this.shape] || '4D: ON') : '4D: OFF';
+    const chkEnable = document.getElementById('chkEnable4D');
+    if (chkEnable) chkEnable.checked = this.enabled;
+    const chkStereo = document.getElementById('chk4DStereo');
+    if (chkStereo) chkStereo.checked = this.projection === 'stereographic';
+    const row = document.getElementById('hyper4DShapesRow');
+    if (row) {
+      row.querySelectorAll('button[data-shape]').forEach(btn => {
+        btn.classList.toggle('active', this.enabled && btn.dataset.shape === this.shape);
+      });
+    }
+  }
+
+  _lerpHueColor(wNorm) {
+    // #8B5CF6 (far W) -> #00D9FF (mid W) -> #00FF88 (near W)
+    if (wNorm < 0.5) {
+      const k = wNorm * 2;
+      const r = Math.round(139 - 139 * k);
+      const g = Math.round(92 + (217 - 92) * k);
+      const b = Math.round(246 + (255 - 246) * k);
+      return `rgb(${r},${g},${b})`;
+    }
+    const k = (wNorm - 0.5) * 2;
+    const g = Math.round(217 + (255 - 217) * k);
+    const b = Math.round(255 + (136 - 255) * k);
+    return `rgb(0,${g},${b})`;
+  }
+
+  render(width, height, dtSec) {
+    if (!this.enabled) return;
+    const geom = this.geometries[this.shape];
+    if (!geom) return;
+
+    const dt = Math.min(0.05, dtSec || 0.016);
+    this.angles.xw += dt * 0.55 * this.velXW;
+    this.angles.yw += dt * 0.42 * this.velYW;
+    this.angles.zw += dt * 0.30 * this.velZW;
+    this.angles.xz += dt * 0.16;
+
+    const ctx = this.ctx;
+    // Anchor gently behind right & center horizon for atmospheric 4D depth
+    const cx = width * 0.5;
+    const cy = height * 0.5;
+    const radius = Math.min(width, height) * 0.33 * geom.scale;
+
+    const cxw = Math.cos(this.angles.xw), sxw = Math.sin(this.angles.xw);
+    const cyw = Math.cos(this.angles.yw), syw = Math.sin(this.angles.yw);
+    const czw = Math.cos(this.angles.zw), szw = Math.sin(this.angles.zw);
+    const cxz = Math.cos(this.angles.xz + this.mouseTiltY), sxz = Math.sin(this.angles.xz + this.mouseTiltY);
+    const cyz = Math.cos(this.angles.yz + this.mouseTiltX), syz = Math.sin(this.angles.yz + this.mouseTiltX);
+
+    const projected = geom.verts.map(v => {
+      let [x, y, z, w] = v;
+      let u1, u2;
+      u1 = x * cxw - w * sxw; u2 = x * sxw + w * cxw; x = u1; w = u2;
+      u1 = y * cyw - w * syw; u2 = y * syw + w * cyw; y = u1; w = u2;
+      u1 = z * czw - w * szw; u2 = z * szw + w * czw; z = u1; w = u2;
+      u1 = x * cxz - z * sxz; u2 = x * sxz + z * cxz; x = u1; z = u2;
+      u1 = y * cyz - z * syz; u2 = y * syz + z * cyz; y = u1; z = u2;
+
+      const d4 = this.projection === 'stereographic' ? 2.85 : 3.6;
+      const p4 = (this.projection === 'stereographic' ? 1.35 : 2.15) / Math.max(0.45, d4 - w);
+      const x3 = x * p4, y3 = y * p4, z3 = z * p4;
+      const d3 = 4.5;
+      const p3 = radius * 2.2 / Math.max(0.8, d3 - z3);
+      return { x: cx + x3 * p3, y: cy + y3 * p3, z: z3, w };
+    });
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < geom.edges.length; i++) {
+      const [a, b] = geom.edges[i];
+      const va = projected[a], vb = projected[b];
+      const wNorm = Math.max(0, Math.min(1, ((va.w + vb.w) * 0.5 + 1.5) / 3.0));
+      const zAlpha = Math.max(0.05, Math.min(0.42, 0.12 + wNorm * 0.24));
+      ctx.strokeStyle = this._lerpHueColor(wNorm);
+      ctx.globalAlpha = zAlpha;
+      ctx.lineWidth = 0.7 + wNorm * 1.1;
+      ctx.beginPath();
+      ctx.moveTo(va.x, va.y);
+      ctx.lineTo(vb.x, vb.y);
+      ctx.stroke();
+    }
+
+    // Subtle vertex singularities
+    for (let i = 0; i < projected.length; i++) {
+      const v = projected[i];
+      const wNorm = Math.max(0, Math.min(1, (v.w + 1.5) / 3.0));
+      ctx.fillStyle = this._lerpHueColor(wNorm);
+      ctx.globalAlpha = 0.16 + wNorm * 0.34;
+      ctx.beginPath();
+      ctx.arc(v.x, v.y, 1.1 + wNorm * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/**
+ * ----------------------------------------------------------------------------
  * 12. APPLICATION BOOTSTRAPPER
  * Orchestrates unified animation frame loop and lifecycle initialization
  * ----------------------------------------------------------------------------
@@ -2515,6 +2917,8 @@ class MotionApp {
 
     // Instantiate Core Subsystems
     const engine = new ParticleEngine(canvas);
+    const hyper4D = new Hyper4DEngine(canvas);
+    window.hyper4D = hyper4D;
     const parallax = new ParallaxController(cardWrapper, cardGlare);
     const inspector = new AssetInspector();
     const telemetry = new HUDTelemetry();
@@ -2565,13 +2969,20 @@ class MotionApp {
 
     // Master Animation Loop with Tab Visibility Optimization
     let animId = null;
+    let prevTime = performance.now();
     function frame(time) {
       if (document.hidden) {
         animId = null;
         return;
       }
+      const dtSec = (time - prevTime) / 1000;
+      prevTime = time;
+
       // 1. Update and draw canvas particles
       engine.updateAndRender();
+
+      // 1b. Overlay live 4D polytope / manifold holographic projection
+      hyper4D.render(engine.width, engine.height, dtSec);
 
       // 2. Compute 3D parallax transformation
       const rotation = parallax.update();

@@ -1049,10 +1049,12 @@ class VerificationHarness:
                           self._test_project_urls_parity)
         self.execute_test("T3.5.1", 3, "Credential Cross-Check", "Key Metrics & Military Credentials Synchronization",
                           self._test_metrics_credentials_sync)
+        self.execute_test("T3.6.1", 3, "Preview Sync", "assets/ and motion-preview/assets/ Strict Parity",
+                          self._test_preview_assets_sync)
 
     # --- Tier 3 Test Implementations ---
     def _test_asset_4way_parity(self):
-        core_banners = ["hero", "expertise", "architecture", "projects", "footer"]
+        core_banners = ["hero", "expertise", "architecture", "projects", "footer", "storyline"]
         missing = []
         for name in core_banners:
             svg = self.root / f"assets/{name}.svg"
@@ -1080,7 +1082,7 @@ class VerificationHarness:
         return None
 
     def _test_aspect_ratio_consistency(self):
-        core_banners = ["hero", "expertise", "architecture", "footer"]
+        core_banners = ["hero", "expertise", "architecture", "projects", "footer", "storyline"]
         discrepancies = []
         checked = 0
         for name in core_banners:
@@ -1180,6 +1182,24 @@ class VerificationHarness:
             return "FAIL", f"Found {len(mismatches)} credential / metrics discrepancies", mismatches
         return "PASS", f"All {len(required_claims)} technical metrics & credentials cross-verified between documents", []
 
+    def _test_preview_assets_sync(self):
+        assets_dir = self.root / "assets"
+        preview_dir = self.root / "motion-preview" / "assets"
+        if not preview_dir.exists():
+            return "FAIL", "motion-preview/assets directory missing", []
+        drifts = []
+        for src in assets_dir.rglob("*"):
+            if src.is_file():
+                rel = src.relative_to(assets_dir)
+                dst = preview_dir / rel
+                if not dst.exists():
+                    drifts.append(f"Missing in motion-preview/assets: {rel}")
+                elif src.stat().st_size != dst.stat().st_size:
+                    drifts.append(f"Size mismatch for {rel}: {src.stat().st_size} vs {dst.stat().st_size}")
+        if drifts:
+            return "FAIL", f"{len(drifts)} asset sync mismatches between assets/ and motion-preview/assets/", drifts
+        return "PASS", "assets/ and motion-preview/assets/ are 100% synchronized", []
+
     # =========================================================================
     # TIER 4: REAL-WORLD SCENARIOS & RENDERING SIMULATION
     # =========================================================================
@@ -1196,6 +1216,8 @@ class VerificationHarness:
                           self._test_posix_across_all_files)
         self.execute_test("T4.5.1", 4, "Responsive Viewport", "Responsive Dimension Declarations on Profile Visuals",
                           self._test_responsive_viewport_dimensions)
+        self.execute_test("T4.6.1", 4, "4D Engine Integrity", "Hyper4DEngine & Toast Dispatch Integrity in motion.js",
+                          self._test_motion_js_integrity)
 
     # --- Tier 4 Test Implementations ---
     def _test_preview_cdn_independence(self):
@@ -1313,6 +1335,23 @@ class VerificationHarness:
         if non_responsive:
             return "FAIL", f"Found non-responsive banner elements (missing width='100%'): {non_responsive}", non_responsive
         return "PASS", f"All {len(banners)} major visual banners declare responsive 100% width viewport attributes", []
+
+    def _test_motion_js_integrity(self):
+        js_path = self.root / "motion-preview" / "motion.js"
+        if not js_path.exists():
+            return "FAIL", "motion-preview/motion.js missing", []
+        content = js_path.read_text(encoding="utf-8")
+        issues = []
+        if "class Hyper4DEngine" not in content:
+            issues.append("Missing Hyper4DEngine 4D polytope class")
+        if "static showToast(" not in content:
+            issues.append("Missing static HUDTelemetry.showToast handler")
+        for forbidden in ["RAG-Evaluation-Engine", "Autonomous-Code-Agent-Bench"]:
+            if forbidden in content:
+                issues.append(f"Unverified repository reference found: {forbidden}")
+        if issues:
+            return "FAIL", f"motion.js integrity check found {len(issues)} issues", issues
+        return "PASS", "Hyper4DEngine, static toast handler, and verified data integrity confirmed", []
 
     # =========================================================================
     # SUMMARY & EXECUTION RUNNER

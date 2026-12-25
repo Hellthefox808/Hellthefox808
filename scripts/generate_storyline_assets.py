@@ -28,12 +28,14 @@ def build_storyline_svg(animated: bool = False) -> str:
     anim_conduit = '<animate attributeName="stroke-dashoffset" values="0;-40" dur="2s" repeatCount="indefinite" />' if animated else ''
     anim_packet = '''
       <circle cx="160" cy="210" r="3.5" fill="#00FF88">
-        <animate attributeName="cx" values="160;385;610;835;1030;160" dur="6s" repeatCount="indefinite" />
-        <animate attributeName="fill" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00FF88" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="160;385;610;835;1030;1030;160" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;1;1;1;1;0;0" keyTimes="0;0.06;0.2;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="fill" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00DFA5;#00FF88" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
       </circle>
       <circle cx="160" cy="210" r="7" fill="none" stroke="#00FF88" stroke-width="1.5" opacity="0.6">
-        <animate attributeName="cx" values="160;385;610;835;1030;160" dur="6s" repeatCount="indefinite" />
-        <animate attributeName="stroke" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00FF88" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="160;385;610;835;1030;1030;160" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.75;0.75;0.75;0.75;0;0" keyTimes="0;0.06;0.2;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="stroke" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00DFA5;#00FF88" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
         <animate attributeName="r" values="5;11;5" dur="1.2s" repeatCount="indefinite" />
       </circle>
     ''' if animated else ''
@@ -164,7 +166,7 @@ def build_storyline_svg(animated: bool = False) -> str:
   <!-- ===================================================================== -->
   <g transform="translate(50, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#00FF88" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#00FF88" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#00FF88" stroke-width="2">
       {anim_glow_1}
     </circle>
@@ -211,7 +213,7 @@ def build_storyline_svg(animated: bool = False) -> str:
   <!-- ===================================================================== -->
   <g transform="translate(275, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#00D9FF" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#00D9FF" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#00D9FF" stroke-width="2" />
     <circle cx="110" cy="50" r="3.5" fill="#00D9FF" />
 
@@ -254,7 +256,7 @@ def build_storyline_svg(animated: bool = False) -> str:
   <!-- ===================================================================== -->
   <g transform="translate(500, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#FFB84D" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#FFB84D" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#FFB84D" stroke-width="2" />
     <circle cx="110" cy="50" r="3.5" fill="#FFB84D" />
 
@@ -297,7 +299,7 @@ def build_storyline_svg(animated: bool = False) -> str:
   <!-- ===================================================================== -->
   <g transform="translate(725, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#8B5CF6" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#8B5CF6" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#8B5CF6" stroke-width="2" />
     <circle cx="110" cy="50" r="3.5" fill="#8B5CF6" />
 
@@ -340,7 +342,7 @@ def build_storyline_svg(animated: bool = False) -> str:
   <!-- ===================================================================== -->
   <g transform="translate(950, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="80" y1="50" x2="80" y2="50" stroke="#00DFA5" stroke-width="2" />
+    <line x1="80" y1="50" x2="80" y2="68" stroke="#00DFA5" stroke-width="2" />
     <circle cx="80" cy="50" r="8" fill="#05080B" stroke="#00DFA5" stroke-width="2" />
     <circle cx="80" cy="50" r="3.5" fill="#00DFA5" />
 
@@ -388,107 +390,19 @@ def build_storyline_svg(animated: bool = False) -> str:
 
 
 def main():
-    print("[1/4] Generating standalone SVG: assets/storyline.svg")
+    print("[1/2] Generating standalone SVG: assets/storyline.svg")
     static_svg = build_storyline_svg(animated=False)
-    # Test XML well-formedness
     ET.fromstring(static_svg)
     (ASSETS_DIR / "storyline.svg").write_text(static_svg, encoding="utf-8")
 
-    print("[2/4] Generating motion SVG: assets/motion/storyline-motion.svg")
+    print("[2/2] Generating motion SVG: assets/motion/storyline-motion.svg")
     motion_svg = build_storyline_svg(animated=True)
     ET.fromstring(motion_svg)
     (MOTION_DIR / "storyline-motion.svg").write_text(motion_svg, encoding="utf-8")
 
-    print("[3/4] Generating high-resolution static PNG fallback: assets/static/storyline.png")
-    # Generate high quality PIL image representation
-    img = Image.new("RGBA", (1200, 520), color=(5, 8, 11, 255))
-    draw = ImageDraw.Draw(img)
-
-    # Grid dots
-    for x in range(0, 1200, 40):
-        for y in range(0, 520, 40):
-            draw.point((x, y), fill=(0, 255, 136, 40))
-
-    # Frame
-    draw.rectangle([1, 1, 1198, 518], outline=(48, 54, 61, 160), width=1)
-    draw.line([(0, 0), (1200, 0)], fill=(0, 255, 136, 255), width=3)
-
-    # Conduit
-    draw.line([(160, 210), (1040, 210)], fill=(48, 54, 61, 255), width=3)
-
-    # 5 Act cards outline
-    acts = [
-        (50, 220, (0, 255, 136), "ACT 01 // DISCIPLINE", "Military Forge", "19 Jharkhand Bn NCC"),
-        (275, 220, (0, 217, 255), "ACT 02 // CARRIER", "Physical Telephony", "BSNL Exchange"),
-        (500, 220, (255, 184, 77), "ACT 03 // CRUCIBLE", "National Arena", "NIT Delhi SIH"),
-        (725, 220, (139, 92, 246), "ACT 04 // SWARMS", "Distributed AI", "PravRaha ShiVi"),
-        (950, 200, (0, 223, 165), "ACT 05 // HORIZONS", "Sovereign Edge", "BhashaSetu & ANTARES"),
-    ]
-
-    for x, w, color, tag, title, sub in acts:
-        # Card
-        draw.rectangle([x, 228, x + w, 468], fill=(10, 22, 28, 230), outline=color, width=1)
-        draw.rectangle([x, 228, x + w, 232], fill=color)
-        # Node on conduit
-        cx = x + w // 2
-        draw.line([(cx, 210), (cx, 228)], fill=color, width=2)
-        draw.ellipse([cx - 7, 210 - 7, cx + 7, 210 + 7], fill=(5, 8, 11), outline=color, width=2)
-        draw.ellipse([cx - 3, 210 - 3, cx + 3, 210 + 3], fill=color)
-
-    # Telemetry bar
-    draw.line([(40, 480), (1160, 480)], fill=(48, 54, 61, 120), width=1)
-    img.save(STATIC_DIR / "storyline.png", "PNG")
-
-    print("[4/4] Generating optimized animated GIF loop: assets/animated/storyline-motion.gif")
-    frames = []
-    num_frames = 24
-    for frame_idx in range(num_frames):
-        f = img.copy()
-        f_draw = ImageDraw.Draw(f)
-
-        # Animate traveling packet across conduit
-        prog = frame_idx / num_frames
-        px = int(160 + (1040 - 160) * prog)
-        py = 210
-
-        # Determine packet color based on progress
-        if prog < 0.25:
-            pcol = (0, 255, 136)
-        elif prog < 0.5:
-            pcol = (0, 217, 255)
-        elif prog < 0.75:
-            pcol = (255, 184, 77)
-        else:
-            pcol = (139, 92, 246)
-
-        # Pulse halo
-        r_halo = int(6 + 4 * (frame_idx % 6) / 5)
-        f_draw.ellipse([px - r_halo, py - r_halo, px + r_halo, py + r_halo], outline=pcol, width=1)
-        f_draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=pcol)
-
-        # Pulse active node
-        active_act_idx = min(int(prog * 5), 4)
-        ax, aw, acol, _, _, _ = acts[active_act_idx]
-        acx = ax + aw // 2
-        f_draw.ellipse([acx - 10, 210 - 10, acx + 10, 210 + 10], outline=acol, width=2)
-
-        frames.append(f.convert("P", palette=Image.ADAPTIVE))
-
-    # Save animated GIF loop
-    gif_path = ANIM_DIR / "storyline-motion.gif"
-    frames[0].save(
-        gif_path,
-        save_all=True,
-        append_images=frames[1:],
-        duration=65,  # ~15 FPS
-        loop=0,
-        optimize=True
-    )
-
     print(f"  [OK] Created {ASSETS_DIR / 'storyline.svg'} ({len(static_svg)} bytes)")
     print(f"  [OK] Created {MOTION_DIR / 'storyline-motion.svg'} ({len(motion_svg)} bytes)")
-    print(f"  [OK] Created {STATIC_DIR / 'storyline.png'} ({os.path.getsize(STATIC_DIR / 'storyline.png')} bytes)")
-    print(f"  [OK] Created {gif_path} ({os.path.getsize(gif_path)} bytes)")
+    print("  [INFO] Run scripts/render_static.py and scripts/render_gifs.py for high-DPI PNG & GIF output.")
 
 
 if __name__ == "__main__":

@@ -71,9 +71,12 @@
     </circle>
     <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">PRAVRAHA / SHIVI · AI REVOPS CONTROL PLANE</text>
     <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Autonomous B2B Revenue Operations &amp; Control Plane</text>
-    <text x="22" y="72" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11.5">38 specialized agents, 100 domain engines, zero-trust perimeter, pgvector semantic search, and Model Context Protocol (MCP) tool execution.</text>
-    <text x="22" y="94" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">471 Passing Vitest Assertions · 167 Suites · 100% Edge Ready</text>
-    <g transform="translate(22, 106)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
+    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
+      38 specialized agents, 100 domain engines, zero-trust perimeter, pgvector
+      <tspan x="22" dy="14">semantic search &amp; Model Context Protocol (MCP) tool execution.</tspan>
+    </text>
+    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">471 Passing Vitest Assertions · 167 Suites · 100% Edge Ready</text>
+    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
       <text>Python • FastAPI • Next.js • TypeScript • pgvector • Redis • MCP</text>
     </g>
   </g>
@@ -89,14 +92,17 @@
     </circle>
     <text x="36" y="28" fill="#00D9FF" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">19 JHARKHAND BN NCC COMMAND CENTRE</text>
     <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">High-Assurance Cadet Lifecycle &amp; Dispatch Platform</text>
-    <text x="22" y="72" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11.5">Nginx load balancer failover, 5,000-item bounded LRU cache with single-flight stampede deduplication, scrypt hashing, and UIDAI Verhoeff validation.</text>
-    <text x="22" y="94" fill="#00D9FF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">Constant-Time Scrypt Verification • Verhoeff D5 Checksum</text>
-    <g transform="translate(22, 106)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00D9FF">
+    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
+      Nginx failover, 5,000-item bounded LRU cache with single-flight stampede
+      <tspan x="22" dy="14">deduplication, salted scrypt hashing &amp; UIDAI Verhoeff validation.</tspan>
+    </text>
+    <text x="22" y="101" fill="#00D9FF" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Constant-Time Scrypt Verification • Verhoeff D5 Checksum</text>
+    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00D9FF">
       <text>TypeScript • Node.js • Supabase / PostgreSQL • Redis L2 • Docker • Nginx</text>
     </g>
   </g>
 
-  <!-- CARD 3: BHASHASAETU AI -->
+  <!-- CARD 3: BHASHASETU AI -->
   <g transform="translate(50, 255)">
     <rect width="530" height="135" rx="10" fill="url(#cardBg1)" stroke="#00FF88" stroke-width="1.2">
       <animate attributeName="stroke-opacity" values="0.7;1.0;0.7" dur="4s" repeatCount="indefinite" />
@@ -104,11 +110,14 @@
     <circle cx="22" cy="24" r="6" fill="#00FF88">
       <animate attributeName="r" values="5;7;5" dur="2.5s" repeatCount="indefinite" />
     </circle>
-    <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">BHASHASAETU AI · MULTILINGUAL EDUCATION</text>
+    <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">BHASHASETU AI · MULTILINGUAL EDUCATION</text>
     <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Offline-First Mother Tongue-Based Learning Platform</text>
-    <text x="22" y="72" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11.5">Connects Hindi teachers with tribal languages (Santhali, Ho, Mundari). Local-first vector retrieval, voice synthesis, and deterministic SQLite-to-PostgreSQL sync.</text>
-    <text x="22" y="94" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">Zero-Connectivity Edge Operation • Speech DSP Pipelines</text>
-    <g transform="translate(22, 106)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
+    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
+      Bridges Hindi educators with tribal languages (Santhali, Ho, Mundari) via
+      <tspan x="22" dy="14">local-first RAG, speech DSP &amp; SQLite-to-PostgreSQL delta sync.</tspan>
+    </text>
+    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Zero-Connectivity Edge Operation • Speech DSP Pipelines</text>
+    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
       <text>Python • Offline RAG • SQLite • PostgreSQL • Speech DSP • Web Audio</text>
     </g>
   </g>
@@ -123,9 +132,12 @@
     </circle>
     <text x="36" y="28" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">AIOT AGRI-HEALTH GUARDIAN · AGRI-TECH 2.0</text>
     <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Intelligent Agriculture Telemetry &amp; Crop Advisory</text>
-    <text x="22" y="72" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11.5">Real-time IoT soil sensor ingestion (pH, moisture, temperature). Edge heuristics detect crop stress and disease risks early with automated farmer advisories.</text>
-    <text x="22" y="94" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">Sensor Telemetry Ingestion • Scikit-Learn Anomaly Detection</text>
-    <g transform="translate(22, 106)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00DFA5">
+    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
+      Real-time IoT soil sensor ingestion (pH, moisture, temperature) with edge
+      <tspan x="22" dy="14">ML heuristics detecting crop stress and issuing farmer advisories.</tspan>
+    </text>
+    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Sensor Telemetry Ingestion • Scikit-Learn Anomaly Detection</text>
+    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00DFA5">
       <text>TypeScript • Python • IoT Telemetry • Scikit-Learn • REST APIs • Reactive UI</text>
     </g>
   </g>
@@ -140,14 +152,17 @@
     </circle>
     <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">TRAVEL NEST · BUDGET OPTIMIZATION ENGINE</text>
     <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Multi-Destination Travel &amp; Expense Forecasting</text>
-    <text x="22" y="72" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11.5">Dynamic travel itinerary management system featuring intelligent expense forecasting, currency conversions, and modular REST API services.</text>
-    <text x="22" y="94" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">Heuristic Budget Allocation • Sub-50ms Response Times</text>
-    <g transform="translate(22, 106)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
+    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
+      Dynamic travel itinerary platform with intelligent expense forecasting,
+      <tspan x="22" dy="14">currency conversions &amp; decoupled modular REST API services.</tspan>
+    </text>
+    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Heuristic Budget Allocation • Sub-50ms Response Times</text>
+    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
       <text>JavaScript • Node.js • Express • REST APIs • Responsive UI Architecture</text>
     </g>
   </g>
 
-  <!-- CARD 6: GLASSMORHPIC EXPENSE TRACKER -->
+  <!-- CARD 6: GLASSMORPHIC EXPENSE TRACKER -->
   <g transform="translate(620, 405)">
     <rect width="530" height="135" rx="10" fill="url(#cardBg2)" stroke="#9875FF" stroke-width="1.2">
       <animate attributeName="stroke-opacity" values="0.7;1.0;0.7" dur="4.5s" repeatCount="indefinite" />
@@ -157,9 +172,12 @@
     </circle>
     <text x="36" y="28" fill="#C3B2FF" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">EXPENSE TRACKER · FINANCIAL TELEMETRY</text>
     <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Glassmorphic Financial Management Dashboard</text>
-    <text x="22" y="72" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11.5">Full-stack financial dashboard with interactive Chart.js analytics, transactional MongoDB persistence, category breakdowns, and session authentication.</text>
-    <text x="22" y="94" fill="#C3B2FF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">Transactional Integrity • Real-Time Spending Analytics</text>
-    <g transform="translate(22, 106)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#C3B2FF">
+    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
+      Full-stack financial dashboard with interactive Chart.js analytics,
+      <tspan x="22" dy="14">transactional MongoDB persistence, categories &amp; session auth.</tspan>
+    </text>
+    <text x="22" y="101" fill="#C3B2FF" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Transactional Integrity • Real-Time Spending Analytics</text>
+    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#C3B2FF">
       <text>Node.js • Express.js • MongoDB / Mongoose • Chart.js • EJS Templates</text>
     </g>
   </g>

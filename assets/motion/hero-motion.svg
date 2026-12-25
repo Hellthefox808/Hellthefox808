@@ -177,81 +177,103 @@
       <circle cx="1030" cy="270" r="1.3" fill="#00D9FF"><animate attributeName="cx" values="1030; 1045; 1030" dur="6.2s" repeatCount="indefinite" /></circle>
     </g>
 
-    <!-- Concentric 3D Oblique Orbital Rings (Rotated in Spatial Perspective) -->
+    <!-- Concentric 3D Oblique Orbital Rings (True Elliptical Path Motion) -->
     <g transform="translate(885, 195)">
       <!-- Outer Orbit Ring 1 (Tilted -28 deg) -->
       <g transform="rotate(-28)">
-        <ellipse cx="0" cy="0" rx="145" ry="52" fill="none" stroke="#00FF88" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="10 8">
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite" />
-        </ellipse>
-        <!-- Orbiting Satellite Data Node -->
+        <path id="orbitPath1" d="M 145,0 A 145,52 0 1,1 -145,0 A 145,52 0 1,1 145,0" fill="none" stroke="#00FF88" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="10 8">
+          <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="4s" repeatCount="indefinite" />
+        </path>
+        <!-- Orbiting Satellite Data Node following true ellipse path -->
         <g>
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite" />
-          <circle cx="145" cy="0" r="3" fill="#00FF88" filter="url(#coreGlow)" />
-          <circle cx="145" cy="0" r="6" fill="none" stroke="#00FF88" stroke-width="0.5" stroke-opacity="0.6">
-            <animate attributeName="r" values="4; 8; 4" dur="2s" repeatCount="indefinite" />
+          <animateMotion dur="9s" repeatCount="indefinite">
+            <mpath href="#orbitPath1" />
+          </animateMotion>
+          <circle cx="0" cy="0" r="3.2" fill="#00FF88" filter="url(#coreGlow)" />
+          <circle cx="0" cy="0" r="6" fill="none" stroke="#00FF88" stroke-width="0.7" stroke-opacity="0.7">
+            <animate attributeName="r" values="4.5; 9.5; 4.5" dur="1.8s" repeatCount="indefinite" />
+            <animate attributeName="stroke-opacity" values="0.8; 0.15; 0.8" dur="1.8s" repeatCount="indefinite" />
           </circle>
         </g>
       </g>
 
       <!-- Mid Orbit Ring 2 (Tilted +36 deg) -->
       <g transform="rotate(36)">
-        <ellipse cx="0" cy="0" rx="125" ry="44" fill="none" stroke="#00D9FF" stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="8 6">
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite" />
-        </ellipse>
-        <!-- Orbiting Satellite Data Node -->
+        <path id="orbitPath2" d="M -125,0 A 125,44 0 1,0 125,0 A 125,44 0 1,0 -125,0" fill="none" stroke="#00D9FF" stroke-width="0.9" stroke-opacity="0.4" stroke-dasharray="8 6">
+          <animate attributeName="stroke-dashoffset" from="0" to="28" dur="3.5s" repeatCount="indefinite" />
+        </path>
         <g>
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite" />
-          <circle cx="-125" cy="0" r="2.8" fill="#00D9FF" filter="url(#coreGlow)" />
+          <animateMotion dur="7s" repeatCount="indefinite">
+            <mpath href="#orbitPath2" />
+          </animateMotion>
+          <circle cx="0" cy="0" r="3" fill="#00D9FF" filter="url(#coreGlow)" />
+          <circle cx="0" cy="0" r="6" fill="none" stroke="#00D9FF" stroke-width="0.6" stroke-opacity="0.6">
+            <animate attributeName="r" values="4; 8; 4" dur="1.6s" repeatCount="indefinite" />
+          </circle>
         </g>
       </g>
 
       <!-- Inner High-Velocity Orbit Ring 3 (Horizontal Equator) -->
-      <ellipse cx="0" cy="0" rx="95" ry="32" fill="none" stroke="#8B5CF6" stroke-width="0.9" stroke-opacity="0.4" stroke-dasharray="6 4">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite" />
-      </ellipse>
+      <path id="orbitPath3" d="M 95,0 A 95,32 0 1,1 -95,0 A 95,32 0 1,1 95,0" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.48" stroke-dasharray="6 4">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2.5s" repeatCount="indefinite" />
+      </path>
       <g>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite" />
-        <circle cx="0" cy="32" r="2.5" fill="#8B5CF6" filter="url(#coreGlow)" />
+        <animateMotion dur="5s" repeatCount="indefinite">
+          <mpath href="#orbitPath3" />
+        </animateMotion>
+        <circle cx="0" cy="0" r="2.7" fill="#C4B5FD" filter="url(#coreGlow)" />
       </g>
 
-      <!-- 3D TESSERACT HYPERCUBE STRUCTURE (Continuous Subtle Heave & Spatial Breathing) -->
+      <!-- 4D TESSERACT HYPERCUBE STRUCTURE (Declarative Perspective Depth Breathing) -->
       <g id="hypercubeCore">
         <animateTransform attributeName="transform" type="translate" values="0, -5; 0, 5; 0, -5" dur="6s" repeatCount="indefinite" />
 
-        <!-- Translucent Spatial Polygonal Faces -->
-        <polygon points="0,-52 46,-26 0,0 -46,-26" fill="url(#faceGradTop)" stroke="#00FF88" stroke-width="0.8" stroke-opacity="0.6" />
-        <polygon points="46,-26 46,26 0,52 0,0" fill="url(#faceGradRight)" stroke="#00D9FF" stroke-width="0.8" stroke-opacity="0.6" />
-        <polygon points="-46,-26 0,0 0,52 -46,26" fill="url(#faceGradLeft)" stroke="#00FF88" stroke-width="0.8" stroke-opacity="0.4" />
+        <!-- Outer Cube 4D Perspective Shell -->
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1.0; 0.88; 1.0" dur="6s" repeatCount="indefinite" />
+          <polygon points="0,-54 47,-27 0,0 -47,-27" fill="url(#faceGradTop)" stroke="#00FF88" stroke-width="0.9" stroke-opacity="0.68" />
+          <polygon points="47,-27 47,27 0,54 0,0" fill="url(#faceGradRight)" stroke="#00D9FF" stroke-width="0.9" stroke-opacity="0.68" />
+          <polygon points="-47,-27 0,0 0,54 -47,27" fill="url(#faceGradLeft)" stroke="#8B5CF6" stroke-width="0.9" stroke-opacity="0.55" />
+          <!-- Back Wireframe Cube Edges for True 3D Depth -->
+          <g stroke="#00D9FF" stroke-width="0.55" stroke-opacity="0.32" stroke-dasharray="3 3" fill="none">
+            <line x1="0" y1="-54" x2="0" y2="0" />
+            <line x1="0" y1="0" x2="47" y2="27" />
+            <line x1="0" y1="0" x2="-47" y2="27" />
+          </g>
+        </g>
 
-        <!-- Inner Projected Core Cube (Isometric Scaled 0.48) -->
-        <polygon points="0,-25 22,-12 0,0 -22,-12" fill="#071E19" stroke="#00FF88" stroke-width="1.1" stroke-opacity="0.9" />
-        <polygon points="22,-12 22,12 0,25 0,0" fill="#08222A" stroke="#00D9FF" stroke-width="1.1" stroke-opacity="0.9" />
-        <polygon points="-22,-12 0,0 0,25 -22,12" fill="#131024" stroke="#8B5CF6" stroke-width="1.1" stroke-opacity="0.9" />
+        <!-- Inner Projected Core Cube (Counter-Phase 4D W-Axis Scaling!) -->
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="0.45; 0.72; 0.45" dur="6s" repeatCount="indefinite" />
+          <polygon points="0,-54 47,-27 0,0 -47,-27" fill="#071E19" fill-opacity="0.7" stroke="#00FF88" stroke-width="1.6" />
+          <polygon points="47,-27 47,27 0,54 0,0" fill="#08222A" fill-opacity="0.7" stroke="#00D9FF" stroke-width="1.6" />
+          <polygon points="-47,-27 0,0 0,54 -47,27" fill="#131024" fill-opacity="0.7" stroke="#8B5CF6" stroke-width="1.6" />
+        </g>
 
         <!-- Hypercube 4D Inter-Vertex Projection Struts -->
-        <g stroke="#00FF88" stroke-width="0.75" stroke-opacity="0.55" stroke-dasharray="2 2">
-          <line x1="0" y1="-52" x2="0" y2="-25" />
-          <line x1="46" y1="-26" x2="22" y2="-12" />
-          <line x1="46" y1="26" x2="22" y2="12" />
-          <line x1="0" y1="52" x2="0" y2="25" />
-          <line x1="-46" y1="26" x2="-22" y2="12" />
-          <line x1="-46" y1="-26" x2="-22" y2="-12" />
+        <g stroke="#00FF88" stroke-width="0.8" stroke-opacity="0.6" stroke-dasharray="2 2">
+          <animate attributeName="stroke-opacity" values="0.35; 0.9; 0.35" dur="3s" repeatCount="indefinite" />
+          <line x1="0" y1="-54" x2="0" y2="-24" />
+          <line x1="47" y1="-27" x2="21" y2="-12" />
+          <line x1="47" y1="27" x2="21" y2="12" />
+          <line x1="0" y1="54" x2="0" y2="24" />
+          <line x1="-47" y1="27" x2="-21" y2="12" />
+          <line x1="-47" y1="-27" x2="-21" y2="-12" />
         </g>
 
         <!-- Dynamic Optical Center Singularity -->
         <circle cx="0" cy="0" r="3.5" fill="#F5F7FA" filter="url(#coreGlow)">
-          <animate attributeName="r" values="3; 5; 3" dur="2.4s" repeatCount="indefinite" />
-          <animate attributeName="fill" values="#F5F7FA; #00FF88; #00D9FF; #F5F7FA" dur="4.8s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3; 5.5; 3" dur="2.4s" repeatCount="indefinite" />
+          <animate attributeName="fill" values="#F5F7FA; #00FF88; #00D9FF; #8B5CF6; #F5F7FA" dur="4.8s" repeatCount="indefinite" />
         </circle>
 
         <!-- Outer Vertices with Pulsing Energy Points -->
-        <circle cx="0" cy="-52" r="2.2" fill="#00FF88" />
-        <circle cx="46" cy="-26" r="2.2" fill="#00D9FF" />
-        <circle cx="46" cy="26" r="2.2" fill="#00D9FF" />
-        <circle cx="0" cy="52" r="2.2" fill="#00FF88" />
-        <circle cx="-46" cy="26" r="2.2" fill="#00FF88" />
-        <circle cx="-46" cy="-26" r="2.2" fill="#00FF88" />
+        <circle cx="0" cy="-54" r="2.4" fill="#00FF88" />
+        <circle cx="47" cy="-27" r="2.4" fill="#00D9FF" />
+        <circle cx="47" cy="27" r="2.4" fill="#00D9FF" />
+        <circle cx="0" cy="54" r="2.4" fill="#00FF88" />
+        <circle cx="-47" cy="27" r="2.4" fill="#8B5CF6" />
+        <circle cx="-47" cy="-27" r="2.4" fill="#00FF88" />
       </g>
 
       <!-- Neural Network Synapse Conduits to Peripheral Nodes -->

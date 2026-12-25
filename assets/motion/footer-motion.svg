@@ -70,7 +70,7 @@
   <!-- Top Telemetry Scanner Divider -->
   <line x1="50" y1="20" x2="1150" y2="20" stroke="url(#scannerGrad)" stroke-width="1.5" />
   <!-- Sweeping Telemetry Diamond Scanner (Moves back and forth across x=100 to x=1100) -->
-  <g cy="20">
+  <g>
     <polygon points="0,-5 5,0 0,5 -5,0" fill="#00D9FF" filter="url(#softGlow)">
       <animateTransform attributeName="transform" type="translate" values="100, 20; 1100, 20; 100, 20" dur="4s" repeatCount="indefinite" />
     </polygon>
@@ -166,7 +166,7 @@
       <tspan dx="15">//</tspan>
       <tspan fill="#AAB7C4" dx="15">HOST: GITHUB_PRODUCTION</tspan>
       <tspan dx="15">//</tspan>
-      <tspan fill="#00D9FF" dx="15">BUILD: 2026.10_FINAL</tspan>
+      <tspan fill="#00D9FF" dx="15">BUILD: 2026.12_VERIFIED</tspan>
       <tspan dx="15">//</tspan>
       <tspan fill="#9875FF" dx="15">UPTIME: 99.99%</tspan>
     </text>

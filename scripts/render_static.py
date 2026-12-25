@@ -77,6 +77,7 @@ targets = [
     ("architecture.svg", "architecture.png", 1200, 480),
     ("projects.svg", "projects.png", 1200, 580),
     ("footer.svg", "footer.png", 1200, 220),
+    ("storyline.svg", "storyline.png", 1200, 520),
 ]
 
 for svg_name, png_name, width, height in targets:

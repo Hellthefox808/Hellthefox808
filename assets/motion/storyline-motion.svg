@@ -116,12 +116,14 @@
     </line>
     
       <circle cx="160" cy="210" r="3.5" fill="#00FF88">
-        <animate attributeName="cx" values="160;385;610;835;1030;160" dur="6s" repeatCount="indefinite" />
-        <animate attributeName="fill" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00FF88" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="160;385;610;835;1030;1030;160" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;1;1;1;1;0;0" keyTimes="0;0.06;0.2;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="fill" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00DFA5;#00FF88" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
       </circle>
       <circle cx="160" cy="210" r="7" fill="none" stroke="#00FF88" stroke-width="1.5" opacity="0.6">
-        <animate attributeName="cx" values="160;385;610;835;1030;160" dur="6s" repeatCount="indefinite" />
-        <animate attributeName="stroke" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00FF88" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="cx" values="160;385;610;835;1030;1030;160" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.75;0.75;0.75;0.75;0;0" keyTimes="0;0.06;0.2;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="stroke" values="#00FF88;#00D9FF;#FFB84D;#8B5CF6;#00DFA5;#00DFA5;#00FF88" keyTimes="0;0.2;0.4;0.6;0.82;0.90;1" dur="6s" repeatCount="indefinite" />
         <animate attributeName="r" values="5;11;5" dur="1.2s" repeatCount="indefinite" />
       </circle>
     
@@ -132,7 +134,7 @@
   <!-- ===================================================================== -->
   <g transform="translate(50, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#00FF88" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#00FF88" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#00FF88" stroke-width="2">
       <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite" />
     </circle>
@@ -179,7 +181,7 @@
   <!-- ===================================================================== -->
   <g transform="translate(275, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#00D9FF" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#00D9FF" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#00D9FF" stroke-width="2" />
     <circle cx="110" cy="50" r="3.5" fill="#00D9FF" />
 
@@ -222,7 +224,7 @@
   <!-- ===================================================================== -->
   <g transform="translate(500, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#FFB84D" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#FFB84D" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#FFB84D" stroke-width="2" />
     <circle cx="110" cy="50" r="3.5" fill="#FFB84D" />
 
@@ -265,7 +267,7 @@
   <!-- ===================================================================== -->
   <g transform="translate(725, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="110" y1="50" x2="110" y2="50" stroke="#8B5CF6" stroke-width="2" />
+    <line x1="110" y1="50" x2="110" y2="68" stroke="#8B5CF6" stroke-width="2" />
     <circle cx="110" cy="50" r="8" fill="#05080B" stroke="#8B5CF6" stroke-width="2" />
     <circle cx="110" cy="50" r="3.5" fill="#8B5CF6" />
 
@@ -308,7 +310,7 @@
   <!-- ===================================================================== -->
   <g transform="translate(950, 160)">
     <!-- Connecting Stem to Conduit -->
-    <line x1="80" y1="50" x2="80" y2="50" stroke="#00DFA5" stroke-width="2" />
+    <line x1="80" y1="50" x2="80" y2="68" stroke="#00DFA5" stroke-width="2" />
     <circle cx="80" cy="50" r="8" fill="#05080B" stroke="#00DFA5" stroke-width="2" />
     <circle cx="80" cy="50" r="3.5" fill="#00DFA5" />
 
