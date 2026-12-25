@@ -122,34 +122,34 @@ def build_github_stats_svg(stats: dict) -> str:
   <path d="M 14 26 L 14 14 L 26 14" fill="none" stroke="#00FF88" stroke-width="1.8" />
   <path d="M 566 14 L 566 26 M 554 14 L 566 14" fill="none" stroke="#00D9FF" stroke-width="1.8" />
 
-  <text x="28" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">GITHUB TELEMETRY // @{USERNAME}</text>
-  <text x="552" y="34" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="end">SYNC: {updated}</text>
+  <text x="28" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.0">GITHUB STATS // @{USERNAME}</text>
+  <text x="552" y="34" fill="#8296A8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" text-anchor="end">SYNC: {updated}</text>
   <line x1="28" y1="44" x2="552" y2="44" stroke="url(#gsLine)" stroke-width="1.2" stroke-opacity="0.6" />
 
   <g font-family="'JetBrains Mono', Consolas, monospace">
-    <rect x="28" y="58" width="166" height="58" rx="6" fill="#08161B" stroke="#00FF88" stroke-opacity="0.3" />
-    <text x="42" y="80" fill="#7E92A2" font-size="8.5" letter-spacing="0.8">PUBLIC REPOS</text>
-    <text x="42" y="104" fill="#F5F7FA" font-size="22" font-weight="800">{repos}</text>
+    <rect x="28" y="56" width="166" height="60" rx="6" fill="#08161B" stroke="#00FF88" stroke-opacity="0.3" />
+    <text x="40" y="77" fill="#8296A8" font-size="10.5" letter-spacing="0.5">PUBLIC REPOS</text>
+    <text x="40" y="105" fill="#F5F7FA" font-size="25" font-weight="800">{repos}</text>
 
-    <rect x="207" y="58" width="166" height="58" rx="6" fill="#08161B" stroke="#00D9FF" stroke-opacity="0.3" />
-    <text x="221" y="80" fill="#7E92A2" font-size="8.5" letter-spacing="0.8">TOTAL STARS</text>
-    <text x="221" y="104" fill="#00D9FF" font-size="22" font-weight="800">{stars}</text>
+    <rect x="207" y="56" width="166" height="60" rx="6" fill="#08161B" stroke="#00D9FF" stroke-opacity="0.3" />
+    <text x="219" y="77" fill="#8296A8" font-size="10.5" letter-spacing="0.5">TOTAL STARS</text>
+    <text x="219" y="105" fill="#00D9FF" font-size="25" font-weight="800">{stars}</text>
 
-    <rect x="386" y="58" width="166" height="58" rx="6" fill="#08161B" stroke="#8B5CF6" stroke-opacity="0.35" />
-    <text x="400" y="80" fill="#7E92A2" font-size="8.5" letter-spacing="0.8">FOLLOWERS</text>
-    <text x="400" y="104" fill="#C4B5FD" font-size="22" font-weight="800">{followers}</text>
+    <rect x="386" y="56" width="166" height="60" rx="6" fill="#08161B" stroke="#8B5CF6" stroke-opacity="0.35" />
+    <text x="398" y="77" fill="#8296A8" font-size="10.5" letter-spacing="0.5">FOLLOWERS</text>
+    <text x="398" y="105" fill="#C4B5FD" font-size="25" font-weight="800">{followers}</text>
 
-    <rect x="28" y="128" width="166" height="54" rx="6" fill="#08161B" stroke="#00DFA5" stroke-opacity="0.28" />
-    <text x="42" y="148" fill="#7E92A2" font-size="8.5" letter-spacing="0.8">FOLLOWING</text>
-    <text x="42" y="170" fill="#00DFA5" font-size="18" font-weight="800">{following}</text>
+    <rect x="28" y="128" width="166" height="56" rx="6" fill="#08161B" stroke="#00DFA5" stroke-opacity="0.28" />
+    <text x="40" y="149" fill="#8296A8" font-size="10.5" letter-spacing="0.5">FOLLOWING</text>
+    <text x="40" y="174" fill="#00DFA5" font-size="21" font-weight="800">{following}</text>
 
-    <rect x="207" y="128" width="166" height="54" rx="6" fill="#08161B" stroke="#00FF88" stroke-opacity="0.28" />
-    <text x="221" y="148" fill="#7E92A2" font-size="8.5" letter-spacing="0.8">CODEBASE VOLUME</text>
-    <text x="221" y="170" fill="#00FF88" font-size="18" font-weight="800">{size_mb:.1f} MB</text>
+    <rect x="207" y="128" width="166" height="56" rx="6" fill="#08161B" stroke="#00FF88" stroke-opacity="0.28" />
+    <text x="219" y="149" fill="#8296A8" font-size="10.5" letter-spacing="0.5">CODEBASE SIZE</text>
+    <text x="219" y="174" fill="#00FF88" font-size="21" font-weight="800">{size_mb:.1f} MB</text>
 
-    <rect x="386" y="128" width="166" height="54" rx="6" fill="#08161B" stroke="#FFB84D" stroke-opacity="0.28" />
-    <text x="400" y="148" fill="#7E92A2" font-size="8.5" letter-spacing="0.8">ACTIVE LANGS</text>
-    <text x="400" y="170" fill="#FFB84D" font-size="18" font-weight="800">{langs}</text>
+    <rect x="386" y="128" width="166" height="56" rx="6" fill="#08161B" stroke="#FFB84D" stroke-opacity="0.28" />
+    <text x="398" y="149" fill="#8296A8" font-size="10.5" letter-spacing="0.5">ACTIVE LANGS</text>
+    <text x="398" y="174" fill="#FFB84D" font-size="21" font-weight="800">{langs}</text>
   </g>
 </svg>
 '''
@@ -182,8 +182,8 @@ def build_top_langs_svg(lang_counts: list[tuple[str, int]], updated_str: str) ->
         safe_lang = html.escape(lang)
         legend_items.append(
             f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{col}" />'
-            f'<text x="{lx + 16}" y="{ly}" fill="#F5F7FA" font-size="10.5" font-weight="700">{safe_lang}</text>'
-            f'<text x="{lx + 244}" y="{ly}" fill="{col}" font-size="10" font-weight="700" text-anchor="end">{cnt} ({pct:.1f}%)</text>'
+            f'<text x="{lx + 16}" y="{ly}" fill="#F5F7FA" font-size="12" font-weight="700">{safe_lang}</text>'
+            f'<text x="{lx + 246}" y="{ly}" fill="{col}" font-size="11.5" font-weight="700" text-anchor="end">{cnt} ({pct:.1f}%)</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="580" height="200" viewBox="0 0 580 200" role="img" aria-labelledby="tlTitle tlDesc">
@@ -203,8 +203,8 @@ def build_top_langs_svg(lang_counts: list[tuple[str, int]], updated_str: str) ->
   <path d="M 14 26 L 14 14 L 26 14" fill="none" stroke="#00D9FF" stroke-width="1.8" />
   <path d="M 566 14 L 566 26 M 554 14 L 566 14" fill="none" stroke="#8B5CF6" stroke-width="1.8" />
 
-  <text x="28" y="34" fill="#00D9FF" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2">LANGUAGE MATRIX // {total} LABELED REPOS</text>
-  <text x="552" y="34" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="end">SYNC: {html.escape(updated_str)}</text>
+  <text x="28" y="34" fill="#00D9FF" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.0">LANGUAGES // {total} REPOS</text>
+  <text x="552" y="34" fill="#8296A8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" text-anchor="end">SYNC: {html.escape(updated_str)}</text>
   <line x1="28" y1="44" x2="552" y2="44" stroke="#00D9FF" stroke-width="1.2" stroke-opacity="0.45" />
 
   <g clip-path="url(#barClip)">
@@ -253,14 +253,14 @@ def build_activity_graph_svg(events: list, updated_str: str) -> str:
         val = int(round(max_c * (1 - step / 4.0)))
         h_grid.append(
             f'<line x1="{gx0}" y1="{gy:.1f}" x2="{gx0 + gw}" y2="{gy:.1f}" stroke="#00FF88" stroke-opacity="0.1" stroke-dasharray="4 4" />'
-            f'<text x="{gx0 - 12}" y="{gy + 3.5:.1f}" fill="#7E92A2" font-size="9" text-anchor="end">{val}</text>'
+            f'<text x="{gx0 - 12}" y="{gy + 4:.1f}" fill="#8296A8" font-size="12" text-anchor="end">{val}</text>'
         )
 
     x_labels = []
     for idx in [0, 5, 10, 15, 20, 25, 29]:
         x, _, _, d = pts[idx]
         x_labels.append(
-            f'<text x="{x:.1f}" y="{gy0 + gh + 20}" fill="#7E92A2" font-size="8.5" text-anchor="middle">{d.strftime("%b %d")}</text>'
+            f'<text x="{x:.1f}" y="{gy0 + gh + 24}" fill="#8296A8" font-size="12" text-anchor="middle">{d.strftime("%b %d")}</text>'
         )
 
     dots = []
@@ -292,9 +292,9 @@ def build_activity_graph_svg(events: list, updated_str: str) -> str:
   <path d="M 16 32 L 16 16 L 32 16" fill="none" stroke="#00FF88" stroke-width="2" />
   <path d="M 1184 16 L 1184 32 M 1168 16 L 1184 16" fill="none" stroke="#00D9FF" stroke-width="2" />
 
-  <text x="48" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">30-DAY WINDOW // UP TO 100 RECENT PUBLIC EVENTS</text>
-  <text x="48" y="51" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">TOTAL: <tspan fill="#F5F7FA" font-weight="700">{total_events} EVENTS</tspan>   ·   ACTIVE DAYS: <tspan fill="#00D9FF" font-weight="700">{active_days}/30</tspan>   ·   PEAK: <tspan fill="#00FF88" font-weight="700">{peak}/DAY</tspan></text>
-  <text x="1152" y="34" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="end">SELF-HOSTED · SYNC: {html.escape(updated_str)}</text>
+  <text x="48" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="700" letter-spacing="1.4">30-DAY WINDOW // UP TO 100 RECENT PUBLIC EVENTS</text>
+  <text x="48" y="54" fill="#8296A8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">TOTAL: <tspan fill="#F5F7FA" font-weight="700">{total_events} EVENTS</tspan>   ·   ACTIVE DAYS: <tspan fill="#00D9FF" font-weight="700">{active_days}/30</tspan>   ·   PEAK: <tspan fill="#00FF88" font-weight="700">{peak}/DAY</tspan></text>
+  <text x="1152" y="34" fill="#8296A8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" text-anchor="end">SELF-HOSTED · SYNC: {html.escape(updated_str)}</text>
 
   <g font-family="'JetBrains Mono', Consolas, monospace">
     {"".join(h_grid)}
@@ -323,11 +323,11 @@ def build_trophies_svg(stats: dict) -> str:
             f'<g transform="translate({x}, 66)">'
             f'<rect width="176" height="106" rx="8" fill="#081419" stroke="{col}" stroke-opacity="0.55" stroke-width="1.2" />'
             f'<rect width="176" height="4" rx="2" fill="{col}" />'
-            f'<text x="88" y="28" fill="{col}" font-size="8.5" font-weight="700" text-anchor="middle" letter-spacing="1.2">{label}</text>'
-            f'<text x="88" y="60" fill="#F5F7FA" font-size="18" font-weight="900" text-anchor="middle">{big}</text>'
-            f'<text x="88" y="79" fill="#AAB7C4" font-size="8.5" text-anchor="middle">{sub}</text>'
-            f'<rect x="48" y="88" width="80" height="14" rx="3" fill="{col}" fill-opacity="0.14" />'
-            f'<text x="88" y="98" fill="{col}" font-size="7.5" font-weight="700" text-anchor="middle" letter-spacing="0.8">{tag}</text>'
+            f'<text x="88" y="29" fill="{col}" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.8">{label}</text>'
+            f'<text x="88" y="59" fill="#F5F7FA" font-size="19" font-weight="900" text-anchor="middle">{big}</text>'
+            f'<text x="88" y="79" fill="#AAB7C4" font-size="10.5" text-anchor="middle">{sub}</text>'
+            f'<rect x="34" y="87" width="108" height="16" rx="3" fill="{col}" fill-opacity="0.14" />'
+            f'<text x="88" y="99" fill="{col}" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="0.6">{tag}</text>'
             f'</g>'
         )
 
@@ -344,8 +344,8 @@ def build_trophies_svg(stats: dict) -> str:
   <rect x="1" y="1" width="1198" height="193" rx="13" fill="none" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1.3" />
   <path d="M 16 32 L 16 16 L 32 16" fill="none" stroke="#00FF88" stroke-width="2" />
   <path d="M 1184 16 L 1184 32 M 1168 16 L 1184 16" fill="none" stroke="#8B5CF6" stroke-width="2" />
-  <text x="600" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="2">// PROJECTS &amp; MILESTONES //</text>
-  <text x="600" y="51" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="middle">PUBLIC PROFILE · SYNC: {html.escape(stats["updated_str"])}</text>
+  <text x="600" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">// PROJECTS &amp; MILESTONES //</text>
+  <text x="600" y="52" fill="#8296A8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" text-anchor="middle">PUBLIC PROFILE · SYNC: {html.escape(stats["updated_str"])}</text>
   <g font-family="'JetBrains Mono', Consolas, monospace">
     {"".join(cards)}
   </g>

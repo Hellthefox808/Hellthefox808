@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img">
-<title>What I build</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="expertiseTitle expertiseDesc">
+<title id="expertiseTitle">What I build</title>
+<desc id="expertiseDesc">Product interfaces, APIs and data, applied AI, and cloud delivery with a twisted torus.</desc>
 <defs>
   <radialGradient id="sky" cx="78%" cy="45%" r="71%">
     <stop stop-color="#123452"/><stop offset=".43" stop-color="#091928"/><stop offset="1" stop-color="#05080B"/>

@@ -4,7 +4,7 @@
   <img src="./assets/animated/hero-motion.gif" alt="Ravi Ranjan Singh, software engineer in Ranchi working on AI systems and cloud applications" width="100%" />
 </picture>
 
-**Open to software engineering and applied AI roles** · [Email](mailto:raviranjansingh601520@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ravi-ranjan-singh-0808ii/) · [Projects](#04--featured-projects) · [4D preview guide](./motion-preview/README.md)
+**Open to software engineering and applied AI roles** · [Email](mailto:raviranjansingh601520@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ravi-ranjan-singh-0808ii/) · [Projects](#04--featured-projects) · [Source](https://github.com/Hellthefox808/Hellthefox808) · [4D preview guide](./motion-preview/README.md)
 
 [![Profile checks](https://img.shields.io/github/actions/workflow/status/Hellthefox808/Hellthefox808/verify.yml?branch=main&label=profile%20checks&style=flat-square)](https://github.com/Hellthefox808/Hellthefox808/actions/workflows/verify.yml)
 

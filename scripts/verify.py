@@ -620,6 +620,8 @@ class VerificationHarness:
                           self._test_mailto_protocol_syntax)
         self.execute_test("T2.5.6", 2, "URL Security", "No Dead Third-Party HTTP 402 Widget Endpoints",
                           self._test_no_dead_widget_endpoints)
+        self.execute_test("T2.5.7", 2, "Workflow Security", "GitHub Actions SHA Pinning & Read-Only Checkout Hardening",
+                          self._test_workflow_pinning)
 
     # --- Tier 2 Test Implementations ---
     def _extract_all_images(self, content: str) -> list[tuple[str, str]]:
@@ -1055,6 +1057,24 @@ class VerificationHarness:
             return "FAIL", f"README.md references known HTTP 402 dead widget hosts: {found}", found
         return "PASS", "Zero deprecated/HTTP-402 third-party widget hosts in README.md", []
 
+    def _test_workflow_pinning(self):
+        workflows = sorted((self.root / ".github" / "workflows").glob("*.yml"))
+        if not workflows:
+            return "FAIL", "No GitHub Actions workflows found", []
+        issues = []
+        sha_re = re.compile(r"uses:\s*([^@\s]+)@([0-9a-f]{40})\b")
+        for wf in workflows:
+            text = wf.read_text(encoding="utf-8")
+            for line_no, line in enumerate(text.splitlines(), 1):
+                if "uses:" in line and not line.strip().startswith("#"):
+                    if not sha_re.search(line):
+                        issues.append(f"{wf.name}:{line_no}: unpinned action reference '{line.strip()}'")
+            if wf.name == "verify.yml" and "persist-credentials: false" not in text:
+                issues.append("verify.yml: missing 'persist-credentials: false' on read-only checkout")
+        if issues:
+            return "FAIL", f"Workflow hardening issues ({len(issues)})", issues
+        return "PASS", f"All {len(workflows)} workflows pin actions to full 40-char commit SHAs", []
+
     # =========================================================================
     # TIER 3: CROSS-FEATURE INTEGRATION & FALLBACK CONSISTENCY
     # =========================================================================
@@ -1346,23 +1366,27 @@ class VerificationHarness:
         return (lighter + 0.05) / (darker + 0.05)
 
     def _test_wcag_color_contrast(self):
-        bg = "#05080B"
-        palette = [
-            ("Neon Emerald", "#00FF88", 7.0),   # AAA target (>= 7:1)
-            ("Electric Cyan", "#00D9FF", 7.0),  # AAA target
-            ("Primary Text", "#F5F7FA", 7.0),   # AAA target
-            ("Cyber Violet", "#9875FF", 4.5),   # AA target (>= 4.5:1)
+        checks = [
+            ("Neon Emerald on void", "#00FF88", "#05080B", 7.0),
+            ("Electric Cyan on void", "#00D9FF", "#05080B", 7.0),
+            ("Primary Text on void", "#F5F7FA", "#05080B", 7.0),
+            ("Secondary Text on void", "#AAB7C4", "#05080B", 7.0),
+            ("Muted Text on void", "#7E92A2", "#05080B", 4.5),
+            ("Muted Text on surface", "#7E92A2", "#0D1117", 4.5),
+            ("Faint Text on void", "#8296A8", "#05080B", 4.5),
+            ("Faint Text on surface", "#8296A8", "#0D1117", 4.5),
+            ("Cyber Violet on void", "#8B5CF6", "#05080B", 4.5),
         ]
         results = []
         failures = []
-        for name, hex_code, min_ratio in palette:
-            ratio = self._calculate_contrast_ratio(hex_code, bg)
-            results.append(f"{name} ({hex_code}): {ratio:.2f}:1 (min required: {min_ratio}:1)")
+        for name, fg, bg, min_ratio in checks:
+            ratio = self._calculate_contrast_ratio(fg, bg)
+            results.append(f"{name} ({fg}/{bg}): {ratio:.2f}:1 (min: {min_ratio}:1)")
             if ratio < min_ratio:
-                failures.append(f"{name} {hex_code} failed WCAG contrast with {ratio:.2f}:1 (< {min_ratio}:1)")
+                failures.append(f"{name} failed WCAG contrast with {ratio:.2f}:1 (< {min_ratio}:1)")
         if failures:
-            return "FAIL", f"WCAG contrast violations on dark background {bg}", failures
-        return "PASS", f"All primary theme colors exceed WCAG AA/AAA contrast thresholds against {bg}", results
+            return "FAIL", f"WCAG contrast violations ({len(failures)})", failures
+        return "PASS", f"All {len(checks)} theme contrast checks pass WCAG AA/AAA thresholds", results
 
     def _test_posix_across_all_files(self):
         md_and_html = list(self.root.glob("*.md")) + list(self.root.glob("docs/*.md")) + list(self.root.glob("motion-preview/*.html"))

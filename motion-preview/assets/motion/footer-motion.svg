@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img">
-<title>It's all about to create.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="footerTitle footerDesc">
+<title id="footerTitle">It's all about to create.</title>
+<desc id="footerDesc">Ravi Ranjan Singh signature banner with a smooth wave animation.</desc>
 <defs>
   <radialGradient id="sky" cx="78%" cy="45%" r="71%">
     <stop stop-color="#123452"/><stop offset=".43" stop-color="#091928"/><stop offset="1" stop-color="#05080B"/>

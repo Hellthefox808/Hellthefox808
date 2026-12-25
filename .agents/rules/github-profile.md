@@ -61,12 +61,14 @@ All vector graphics, interactive canvas engines, and UI documentation must adher
 └─────────────────┴──────────┴────────────────────────┴──────────────────────────────────┘
 ```
 
-### Contrast Invariants (WCAG AAA)
-Against the `#05080B` obsidian background:
-- `accent-emerald` (`#00FF88`): Relative luminance 0.655 $\rightarrow$ Contrast ratio **14.1:1** (Exceeds WCAG AAA $\ge 7:1$).
-- `accent-cyan` (`#00D9FF`): Relative luminance 0.618 $\rightarrow$ Contrast ratio **13.4:1** (Exceeds WCAG AAA $\ge 7:1$).
-- `text-primary` (`#F5F7FA`): Relative luminance 0.945 $\rightarrow$ Contrast ratio **19.9:1** (Exceeds WCAG AAA $\ge 7:1$).
-- `accent-violet` (`#8B5CF6`): Relative luminance 0.231 $\rightarrow$ Contrast ratio **5.6:1** (Exceeds WCAG AA $\ge 4.5:1$).
+### Contrast Invariants (WCAG AA/AAA)
+Against the `#05080B` obsidian background (exact W3C relative luminance):
+- `accent-emerald` (`#00FF88`): Relative luminance 0.7330 → Contrast ratio **14.97:1** (WCAG AAA ≥ 7:1).
+- `accent-cyan` (`#00D9FF`): Relative luminance 0.5685 → Contrast ratio **11.82:1** (WCAG AAA ≥ 7:1).
+- `text-primary` (`#F5F7FA`): Relative luminance 0.9284 → Contrast ratio **18.71:1** (WCAG AAA ≥ 7:1).
+- `text-faint` (`#8296A8`): Relative luminance 0.2939 → Contrast ratio **6.57:1** (WCAG AA ≥ 4.5:1; 6.20:1 on `#0D1117`).
+- `text-muted` (`#7E92A2`): Relative luminance 0.2760 → Contrast ratio **6.23:1** (WCAG AA ≥ 4.5:1; 5.88:1 on `#0D1117`).
+- `accent-violet` (`#8B5CF6`): Relative luminance 0.1980 → Contrast ratio **4.74:1** (WCAG AA ≥ 4.5:1).
 
 ---
 

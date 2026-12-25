@@ -285,39 +285,69 @@ class ParticleEngine {
       );
     }
 
-    // 2. Draw Proximity Connection Conduits (high-FPS fast path without per-edge gradient allocs)
+    // 2. Draw Proximity Connection Conduits using a spatial hash grid (avg O(N))
     this.activeLinksCount = 0;
-    if (this.enableLinks) {
-      const maxDistSq = this.linkDistance * this.linkDistance;
+    if (this.enableLinks && this.linkDistance > 0) {
+      const cellSize = this.linkDistance;
+      const maxDistSq = cellSize * cellSize;
       const count = this.particles.length;
+      const grid = new Map();
 
-      ctx.save();
       for (let i = 0; i < count; i++) {
+        const p = this.particles[i];
+        const cx = Math.floor(p.x / cellSize);
+        const cy = Math.floor(p.y / cellSize);
+        const key = `${cx},${cy}`;
+        let bucket = grid.get(key);
+        if (!bucket) {
+          bucket = [];
+          grid.set(key, bucket);
+        }
+        bucket.push(i);
+      }
+
+      const drawPair = (i, j) => {
         const p1 = this.particles[i];
+        const p2 = this.particles[j];
+        const dx = p1.x - p2.x;
+        const dy = p1.y - p2.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq >= maxDistSq) return;
 
-        for (let j = i + 1; j < count; j++) {
-          const p2 = this.particles[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const distSq = dx * dx + dy * dy;
+        this.activeLinksCount++;
+        const dist = Math.sqrt(distSq);
+        const proximityRatio = 1 - (dist / cellSize);
+        const zAvg = (p1.z + p2.z) * 0.5;
+        const lineAlpha = proximityRatio * 0.42 * (zAvg / 1.5);
 
-          if (distSq < maxDistSq) {
-            this.activeLinksCount++;
-            const dist = Math.sqrt(distSq);
-            const proximityRatio = 1 - (dist / this.linkDistance);
+        ctx.globalAlpha = Math.min(0.85, Math.max(0.04, lineAlpha));
+        ctx.lineWidth = Math.max(0.5, 1.2 * (zAvg / 1.5) * proximityRatio);
+        ctx.strokeStyle = p1.color;
 
-            // Distance & depth-weighted alpha
-            const zAvg = (p1.z + p2.z) * 0.5;
-            const lineAlpha = proximityRatio * 0.42 * (zAvg / 1.5);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      };
 
-            ctx.globalAlpha = Math.min(0.85, Math.max(0.04, lineAlpha));
-            ctx.lineWidth = Math.max(0.5, 1.2 * (zAvg / 1.5) * proximityRatio);
-            ctx.strokeStyle = p1.color;
-
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
+      const offsets = [[1, 0], [-1, 1], [0, 1], [1, 1]];
+      ctx.save();
+      for (const [key, bucket] of grid) {
+        for (let a = 0; a < bucket.length; a++) {
+          for (let b = a + 1; b < bucket.length; b++) {
+            drawPair(bucket[a], bucket[b]);
+          }
+        }
+        const comma = key.indexOf(',');
+        const cx = Number(key.slice(0, comma));
+        const cy = Number(key.slice(comma + 1));
+        for (let o = 0; o < offsets.length; o++) {
+          const neighbor = grid.get(`${cx + offsets[o][0]},${cy + offsets[o][1]}`);
+          if (!neighbor) continue;
+          for (let a = 0; a < bucket.length; a++) {
+            for (let b = 0; b < neighbor.length; b++) {
+              drawPair(bucket[a], neighbor[b]);
+            }
           }
         }
       }
@@ -663,6 +693,8 @@ class AssetInspector {
 
     this.dom.img.alt = `${asset.name} — ${asset.title}`;
     this.dom.fallback.classList.remove('is-error');
+    const panel = document.getElementById('cardWrapper');
+    if (panel) panel.setAttribute('aria-labelledby', `assetTab-${this.currentAssetKey}`);
     this.dom.img.src = cleanPath;
   }
 }
@@ -790,23 +822,12 @@ class ControlsManager {
   init() {
     // Drawer open / close triggers
     if (this.btnToggleDrawer && this.drawer) {
-      this.btnToggleDrawer.addEventListener('click', () => {
-        this.drawer.classList.toggle('open');
-      });
+      this.btnToggleDrawer.addEventListener('click', () => this.toggleDrawer());
     }
 
     if (this.btnCloseDrawer && this.drawer) {
-      this.btnCloseDrawer.addEventListener('click', () => {
-        this.drawer.classList.remove('open');
-      });
+      this.btnCloseDrawer.addEventListener('click', () => this.closeDrawer());
     }
-
-    // Close on Escape key
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.drawer && this.drawer.classList.contains('open')) {
-        this.drawer.classList.remove('open');
-      }
-    });
 
     // 1. Particle Sliders
     this.bindSlider('sliderParticleCount', 'valParticleCount', '', (val) => {
@@ -892,6 +913,27 @@ class ControlsManager {
     if (btnReset) {
       btnReset.addEventListener('click', () => this.applyPreset('balanced'));
     }
+  }
+
+  toggleDrawer() {
+    if (!this.drawer) return;
+    if (this.drawer.classList.contains('open')) this.closeDrawer();
+    else this.openDrawer();
+  }
+
+  openDrawer() {
+    if (!this.drawer) return;
+    this.previousFocus = document.activeElement;
+    this.drawer.classList.add('open');
+    this.btnToggleDrawer?.setAttribute('aria-expanded', 'true');
+    this.btnCloseDrawer?.focus({ preventScroll: true });
+  }
+
+  closeDrawer() {
+    if (!this.drawer || !this.drawer.classList.contains('open')) return;
+    this.drawer.classList.remove('open');
+    this.btnToggleDrawer?.setAttribute('aria-expanded', 'false');
+    this.previousFocus?.focus({ preventScroll: true });
   }
 
   bindSlider(sliderId, labelId, suffix, callback) {
@@ -1463,7 +1505,10 @@ class StorylineTheaterManager {
     this.modal.setAttribute('aria-hidden', 'false');
     this.btnClose.focus({ preventScroll: true });
     this.isOpen = true;
-    if (this.btnToggle) this.btnToggle.classList.add('active');
+    if (this.btnToggle) {
+      this.btnToggle.classList.add('active');
+      this.btnToggle.setAttribute('aria-expanded', 'true');
+    }
     if (this.audio) this.audio.playChime();
     this.renderAct(this.currentAct, true);
   }
@@ -1474,9 +1519,13 @@ class StorylineTheaterManager {
     this.previousFocus?.focus({ preventScroll: true });
     this.modal.setAttribute('aria-hidden', 'true');
     this.isOpen = false;
-    if (this.btnToggle) this.btnToggle.classList.remove('active');
+    if (this.btnToggle) {
+      this.btnToggle.classList.remove('active');
+      this.btnToggle.setAttribute('aria-expanded', 'false');
+    }
     this.stopAutoPlay();
     clearInterval(this.typewriterTimer);
+    this.typewriterTimer = null;
   }
 
   next() {
@@ -1752,7 +1801,10 @@ class ArchitectureExplorerManager {
     this.previousFocus = document.activeElement;
     this.modal.setAttribute('aria-hidden', 'false');
     this.btnClose.focus({ preventScroll: true });
-    if (this.btnToggle) this.btnToggle.classList.add('active');
+    if (this.btnToggle) {
+      this.btnToggle.classList.add('active');
+      this.btnToggle.setAttribute('aria-expanded', 'true');
+    }
     if (this.audio) {
       this.audio.playChime();
       this.audio.playArchLayerChord(this.currentLayer);
@@ -1765,7 +1817,10 @@ class ArchitectureExplorerManager {
     this.modal.classList.remove('open');
     this.previousFocus?.focus({ preventScroll: true });
     this.modal.setAttribute('aria-hidden', 'true');
-    if (this.btnToggle) this.btnToggle.classList.remove('active');
+    if (this.btnToggle) {
+      this.btnToggle.classList.remove('active');
+      this.btnToggle.setAttribute('aria-expanded', 'false');
+    }
     if (this.audio) this.audio.playKeyClick();
   }
 
@@ -1934,18 +1989,26 @@ class CyberTerminal {
 
   open() {
     if (!this.drawer) return;
+    this.previousFocus = document.activeElement;
     this.drawer.classList.add('open');
     this.isOpen = true;
-    if (this.btnToggle) this.btnToggle.classList.add('active');
+    if (this.btnToggle) {
+      this.btnToggle.classList.add('active');
+      this.btnToggle.setAttribute('aria-expanded', 'true');
+    }
     if (this.input) setTimeout(() => this.input.focus(), 150);
     if (this.audio) this.audio.playChime();
   }
 
   close() {
-    if (!this.drawer) return;
+    if (!this.drawer || !this.isOpen) return;
     this.drawer.classList.remove('open');
     this.isOpen = false;
-    if (this.btnToggle) this.btnToggle.classList.remove('active');
+    if (this.btnToggle) {
+      this.btnToggle.classList.remove('active');
+      this.btnToggle.setAttribute('aria-expanded', 'false');
+    }
+    this.previousFocus?.focus({ preventScroll: true });
   }
 
   clear() {
@@ -2243,6 +2306,7 @@ class ShortcutsModalManager {
     this.modal.classList.add('open');
     this.previousFocus = document.activeElement;
     this.modal.setAttribute('aria-hidden', 'false');
+    this.btnToggle?.setAttribute('aria-expanded', 'true');
     this.btnClose.focus({ preventScroll: true });
     this.isOpen = true;
     if (window.cyberAudio) window.cyberAudio.playChime();
@@ -2253,6 +2317,7 @@ class ShortcutsModalManager {
     this.modal.classList.remove('open');
     this.previousFocus?.focus({ preventScroll: true });
     this.modal.setAttribute('aria-hidden', 'true');
+    this.btnToggle?.setAttribute('aria-expanded', 'false');
     this.isOpen = false;
   }
 }
@@ -2392,8 +2457,7 @@ class GlobalKeyboardManager {
         case 'c':
         case 'C':
           e.preventDefault();
-          const drawer = document.getElementById('controlsDrawer');
-          if (drawer) drawer.classList.toggle('open');
+          this.controls?.toggleDrawer();
           break;
 
         case '?':
@@ -2429,12 +2493,11 @@ class GlobalKeyboardManager {
           break;
 
         case 'Escape':
-          if (this.storylineTheater && this.storylineTheater.isOpen) this.storylineTheater.close();
-          if (this.architectureExplorer && this.architectureExplorer.isOpen) this.architectureExplorer.close();
-          if (this.terminal && this.terminal.isOpen) this.terminal.close();
-          if (this.shortcutsModal && this.shortcutsModal.isOpen) this.shortcutsModal.close();
-          const ctrlDrawer = document.getElementById('controlsDrawer');
-          if (ctrlDrawer) ctrlDrawer.classList.remove('open');
+          if (this.shortcutsModal?.isOpen) this.shortcutsModal.close();
+          else if (this.storylineTheater?.isOpen) this.storylineTheater.close();
+          else if (this.architectureExplorer?.isOpen) this.architectureExplorer.close();
+          else if (this.terminal?.isOpen) this.terminal.close();
+          else if (this.controls?.drawer?.classList.contains('open')) this.controls.closeDrawer();
           break;
       }
     });
@@ -2719,6 +2782,13 @@ class Hyper4DEngine {
     return this.projection;
   }
 
+  resetView() {
+    this.angles = { xz: 0.25, yz: 0.42, xw: 0, yw: 0, zw: 0 };
+    this.mouseTiltX = 0;
+    this.mouseTiltY = 0;
+    this.redraw?.();
+  }
+
   syncUI() {
     this.onShapeChange?.(this.enabled);
     const lbl = document.getElementById('lbl4DShape');
@@ -2802,7 +2872,7 @@ class Hyper4DEngine {
     for (let i = 0; i < geom.edges.length; i++) {
       const [a, b] = geom.edges[i];
       const va = projected[a], vb = projected[b];
-      const wNorm = Math.max(0, Math.min(1, ((va.w + vb.w) * 0.5 + 1.5) / 3.0));
+      const wNorm = Math.max(0, Math.min(1, ((va.w + vb.w) * 0.5 + sphere) / (2 * sphere)));
       const zAlpha = Math.max(0.17, Math.min(1, 0.64 + (va.z + vb.z) * 0.21));
       ctx.strokeStyle = this._lerpHueColor(wNorm);
       ctx.globalAlpha = zAlpha;
@@ -2816,7 +2886,7 @@ class Hyper4DEngine {
     // Subtle vertex singularities
     for (let i = 0; i < projected.length; i++) {
       const v = projected[i];
-      const wNorm = Math.max(0, Math.min(1, (v.w + 1.5) / 3.0));
+      const wNorm = Math.max(0, Math.min(1, (v.w + sphere) / (2 * sphere)));
       ctx.fillStyle = this._lerpHueColor(wNorm);
       ctx.globalAlpha = 0.7 + wNorm * 0.3;
       ctx.beginPath();
@@ -2951,6 +3021,10 @@ class MotionApp {
     document.getElementById('swapLens').addEventListener('click', () => {
       HUDTelemetry.showToast(hyper4D.toggleProjection());
     });
+    document.getElementById('resetView').addEventListener('click', () => {
+      hyper4D.resetView();
+      HUDTelemetry.showToast('4D view reset');
+    });
     new ResizeObserver(sizeModel).observe(modelCanvas);
 
     function frame(now) {
@@ -3001,7 +3075,14 @@ class MotionApp {
     pause.addEventListener('click', () => controls.setReducedMotion(!engine.paused));
     preference.addEventListener('change', event => controls.setReducedMotion(event.matches));
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && storylineTheater.isPlaying) storylineTheater.stopAutoPlay();
+      if (document.hidden) {
+        if (storylineTheater.isPlaying) storylineTheater.stopAutoPlay();
+        if (storylineTheater.typewriterTimer) {
+          clearInterval(storylineTheater.typewriterTimer);
+          storylineTheater.typewriterTimer = null;
+          storylineTheater.renderAct(storylineTheater.currentAct, false);
+        }
+      }
       schedule();
     });
     controls.setReducedMotion(preference.matches);

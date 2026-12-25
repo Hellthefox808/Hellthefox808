@@ -79,4 +79,10 @@ test('setShape ignores prototype keys and angles stay bounded modulo 2*pi', () =
   for (const key of ['xw', 'yw', 'zw', 'xz']) {
     assert.ok(model.angles[key] >= 0 && model.angles[key] < Math.PI * 2, key);
   }
+  model.mouseTiltX = 0.7;
+  model.mouseTiltY = -0.4;
+  model.resetView();
+  assert.equal(model.mouseTiltX, 0);
+  assert.equal(model.mouseTiltY, 0);
+  assert.equal(model.angles.xw, 0);
 });

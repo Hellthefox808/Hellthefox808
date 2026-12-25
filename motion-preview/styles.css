@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   /* Cyber-Engineering Design Tokens */
   --bg-void: #05080b;
   --bg-canvas: #0a0c10;
@@ -38,7 +39,7 @@
   --text-primary: #f5f7fa;
   --text-secondary: #aab7c4;
   --text-muted: #7e92a2;
-  --text-faint: #5a7184;
+  --text-faint: #8296a8;
 
   /* Font Stacks */
   --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
@@ -2188,7 +2189,8 @@ html, body {
   align-items: center;
 }
 .stage-actions { margin: 0 0 16px; }
-.stage-actions button {
+.stage-actions button,
+.stage-actions .stage-link {
   font: 600 14px var(--font-sans);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -2197,13 +2199,22 @@ html, body {
   min-height: 44px;
   border-radius: 24px;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform .18s ease;
 }
 .stage-actions button:first-child {
   color: #05080b;
   background: var(--accent-emerald);
 }
-.stage-actions button:hover { transform: translateY(-2px); }
+.stage-actions button:hover,
+.stage-actions .stage-link:hover { transform: translateY(-2px); }
+.stage-actions .stage-link {
+  border-color: var(--border-subtle);
+  color: var(--accent-cyan);
+}
 :focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
 button:disabled { opacity: .55; cursor: default; }
 #modelStage {

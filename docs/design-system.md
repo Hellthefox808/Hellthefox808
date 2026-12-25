@@ -45,7 +45,7 @@ All visual artifacts, SVG vectors, Canvas scripts, and CSS stylesheets must stri
 | `text-primary` | `#F5F7FA` | `rgb(245, 247, 250)` | Primary titles, card headers, active labels |
 | `text-secondary`| `#AAB7C4` | `rgb(170, 183, 196)` | Technical descriptions, architectural explanations |
 | `text-muted` | `#7E92A2` | `rgb(126, 146, 162)` | Secondary metadata, subtitles, parameter values |
-| `text-faint` | `#5A7184` | `rgb(90, 113, 132)` | Code syntax delimiters ("//"), inactive telemetry |
+| `text-faint` | `#8296A8` | `rgb(130, 150, 168)` | Secondary code delimiters, inactive labels (WCAG AA) |
 
 ### 2.2 Mathematical Contrast & WCAG Compliance Matrix
 
@@ -57,13 +57,14 @@ $$\text{Contrast Ratio} = \frac{L_{\text{lighter}} + 0.05}{L_{\text{darker}} + 0
 
 | Color Token | Hex Code | Relative Luminance ($L$) | Measured Contrast vs `#05080B` | WCAG Target Level | Compliance Status |
 |---|---|---|---|---|---|
-| `text-pure` | `#FFFFFF` | 1.0000 | **20.8:1** | AAA ($\ge 7.0:1$) | **PASS (Exceeds Target)** |
-| `text-primary` | `#F5F7FA` | 0.9452 | **19.9:1** | AAA ($\ge 7.0:1$) | **PASS (Exceeds Target)** |
-| `accent-emerald` | `#00FF88` | 0.6554 | **14.1:1** | AAA ($\ge 7.0:1$) | **PASS (Exceeds Target)** |
-| `accent-cyan` | `#00E5FF` | 0.6721 | **14.5:1** | AAA ($\ge 7.0:1$) | **PASS (Exceeds Target)** |
-| `accent-cybercyan`| `#00D9FF` | 0.6183 | **13.4:1** | AAA ($\ge 7.0:1$) | **PASS (Exceeds Target)** |
-| `text-secondary`| `#AAB7C4` | 0.4632 | **10.3:1** | AAA ($\ge 7.0:1$) | **PASS (Exceeds Target)** |
-| `accent-violet` | `#8B5CF6` | 0.2312 | **5.6:1** | AA ($\ge 4.5:1$) | **PASS (Meets Large/UI Target)**|
+| `text-pure` | `#FFFFFF` | 1.0000 | **20.08:1** | AAA (≥ 7.0:1) | **PASS** |
+| `text-primary` | `#F5F7FA` | 0.9284 | **18.71:1** | AAA (≥ 7.0:1) | **PASS** |
+| `accent-emerald` | `#00FF88` | 0.7330 | **14.97:1** | AAA (≥ 7.0:1) | **PASS** |
+| `accent-cyan` | `#00D9FF` | 0.5685 | **11.82:1** | AAA (≥ 7.0:1) | **PASS** |
+| `text-secondary` | `#AAB7C4` | 0.4640 | **9.83:1** | AAA (≥ 7.0:1) | **PASS** |
+| `text-faint` | `#8296A8` | 0.2939 | **6.57:1** | AA (≥ 4.5:1) | **PASS** |
+| `text-muted` | `#7E92A2` | 0.2760 | **6.23:1** | AA (≥ 4.5:1) | **PASS** |
+| `accent-violet` | `#8B5CF6` | 0.1980 | **4.74:1** | AA (≥ 4.5:1) | **PASS** |
 
 ---
 

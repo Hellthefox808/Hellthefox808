@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img">
-<title>Ravi Ranjan Singh</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="heroTitle heroDesc">
+<title id="heroTitle">Ravi Ranjan Singh</title>
+<desc id="heroDesc">Ravi Ranjan Singh, software engineer in Ranchi, with a rotating 4D tesseract projection.</desc>
 <defs>
   <radialGradient id="sky" cx="78%" cy="45%" r="71%">
     <stop stop-color="#123452"/><stop offset=".43" stop-color="#091928"/><stop offset="1" stop-color="#05080B"/>

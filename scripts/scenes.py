@@ -93,7 +93,7 @@ def shape_paths(name, phase):
             yield f"M-252,{y:.1f}q108,{height:.1f} 240,-16t250,-14"
     else:
         # Stacked cross-sections of a twisted ring, a globe and a spiral.
-        count = 12 if name == "projects" else 24
+        count = 10 if name == "projects" else 24
         for i in range(count):
             if name == "expertise":
                 angle = tau * i / count
@@ -101,11 +101,11 @@ def shape_paths(name, phase):
                 tilt = angle + 0.4 * sin(tau * phase + 3 * angle)
                 rx, ry = 62, 37
             elif name == "projects":
-                # Offset indices prevent front/back meridians from collapsing into pairs.
-                meridian = (i + 0.27) * tau / (2 * count)
+                # Keep amplitude below half-spacing so antipodal silhouettes never collide or strobe.
+                meridian = (i + 0.25) * tau / (2 * count)
                 x, y = 0, 0
-                tilt = -0.36
-                rx, ry = 154 * cos(meridian + 0.32 * sin(tau * phase)), 154
+                tilt = -0.36 + 0.12 * cos(tau * phase)
+                rx, ry = 154 * cos(meridian + 0.065 * sin(tau * phase)), 154
             else:
                 angle = tau * i / count
                 x, y = 56 * sin(angle + phase * tau), i * 12 - 138
@@ -150,8 +150,18 @@ def scene(name, phase=0, animated=False):
     heading = {"hero": "Ravi Ranjan Singh", "footer": "It's all about to create."}.get(name)
     if not heading:
         heading = PANELS[name][1]
-    parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{h}" viewBox="0 0 1200 {h}" role="img">
-<title>{escape(heading)}</title>
+    descriptions = {
+        "hero": "Ravi Ranjan Singh, software engineer in Ranchi, with a rotating 4D tesseract projection.",
+        "expertise": "Product interfaces, APIs and data, applied AI, and cloud delivery with a twisted torus.",
+        "architecture": "Offline capture, queueing, and reconnect retries illustrated with layered offset planes.",
+        "projects": "Selected projects across cadet tools, disaster coordination, education, emissions, and travel.",
+        "storyline": "Learning milestones across NCC, BSNL, Sarala Birla University, and PravRaha.",
+        "footer": "Ravi Ranjan Singh signature banner with a smooth wave animation.",
+    }
+    desc = descriptions[name]
+    parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{h}" viewBox="0 0 1200 {h}" role="img" aria-labelledby="{name}Title {name}Desc">
+<title id="{name}Title">{escape(heading)}</title>
+<desc id="{name}Desc">{escape(desc)}</desc>
 <defs>
   <radialGradient id="sky" cx="78%" cy="45%" r="71%">
     <stop stop-color="#123452"/><stop offset=".43" stop-color="#091928"/><stop offset="1" stop-color="#05080B"/>

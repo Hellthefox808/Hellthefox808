@@ -72,15 +72,15 @@
           <span class="btn-icon">🎨</span>
           <span class="btn-text" id="lblThemeName">MATRIX</span>
         </button>
-        <button class="hud-btn-toggle-controls" id="btnToggleStoryline" title="Launch Interactive Cybernetic Field notes (Hotkey: S)">
+        <button class="hud-btn-toggle-controls" id="btnToggleStoryline" aria-controls="storylineModal" aria-expanded="false" title="Launch Interactive Cybernetic Field notes (Hotkey: S)">
           <span class="btn-icon">📜</span>
           <span class="btn-text">STORYLINE</span>
         </button>
-        <button class="hud-btn-toggle-controls" id="btnToggleArchitecture" title="Launch Interactive Systems Architecture Explorer (Hotkey: M)">
+        <button class="hud-btn-toggle-controls" id="btnToggleArchitecture" aria-controls="architectureModal" aria-expanded="false" title="Launch Interactive Systems Architecture Explorer (Hotkey: M)">
           <span class="btn-icon">📐</span>
           <span class="btn-text">ARCH</span>
         </button>
-        <button class="hud-btn-toggle-controls" id="btnToggleTerminal" title="Toggle Interactive Cyber Terminal (Hotkey: ~)">
+        <button class="hud-btn-toggle-controls" id="btnToggleTerminal" aria-controls="terminalDrawer" aria-expanded="false" title="Toggle Interactive Cyber Terminal (Hotkey: ~)">
           <span class="btn-icon">&gt;_</span>
           <span class="btn-text">TERMINAL</span>
         </button>
@@ -95,11 +95,11 @@
             <span class="bar bar-5"></span>
           </span>
         </button>
-        <button class="hud-btn-toggle-controls" id="btnToggleShortcuts" title="Keyboard Shortcuts Cheatsheet (Hotkey: ?)">
+        <button class="hud-btn-toggle-controls" id="btnToggleShortcuts" aria-controls="shortcutsModal" aria-expanded="false" title="Keyboard Shortcuts Cheatsheet (Hotkey: ?)">
           <span class="btn-icon">⌨</span>
           <span class="btn-text">KEYS</span>
         </button>
-        <button class="hud-btn-toggle-controls" id="btnToggleDrawer" title="Toggle HUD Controls Panel (Hotkey: C)">
+        <button class="hud-btn-toggle-controls" id="btnToggleDrawer" aria-controls="controlsDrawer" aria-expanded="false" title="Toggle HUD Controls Panel (Hotkey: C)">
           <span class="btn-icon">⚙</span>
           <span class="btn-text">CONTROLS</span>
         </button>
@@ -111,6 +111,7 @@
       <div class="stage-actions">
         <button id="toggleStage" aria-controls="modelStage" aria-pressed="false">Explore 4D</button>
         <button id="pauseMotion">Pause motion</button>
+        <a class="stage-link" href="https://github.com/Hellthefox808" target="_blank" rel="noopener noreferrer">GitHub profile</a>
       </div>
       <div class="stage-eyebrow">
         <span class="eyebrow-segment text-emerald">// 3D PARALLAX VIEWPORT</span>
@@ -131,9 +132,10 @@
           <div class="stage-actions">
             <button id="nextShape">Next shape</button>
             <button id="swapLens">Switch projection</button>
+            <button id="resetView">Reset view</button>
           </div>
         </section>
-        <div class="card-3d-wrapper" id="cardWrapper" role="tabpanel" aria-label="Profile artwork" tabindex="0">
+        <div class="card-3d-wrapper" id="cardWrapper" role="tabpanel" aria-labelledby="assetTab-hero" tabindex="0">
           <!-- Specular Glare Reflection -->
           <div class="card-glare" id="cardGlare" aria-hidden="true"></div>
 
@@ -211,32 +213,32 @@
       <div class="inspector-group">
         <span class="inspector-label">SELECT ASSET:</span>
         <div class="asset-tabs" id="assetTabs" role="tablist" aria-label="Profile sections">
-          <button class="tab-btn active" data-asset="hero" role="tab" aria-controls="cardWrapper" aria-selected="true">
+          <button class="tab-btn active" id="assetTab-hero" data-asset="hero" role="tab" aria-controls="cardWrapper" aria-selected="true">
             <span class="tab-index">01</span>
             <span class="tab-name">Hero Banner</span>
             <span class="tab-size">1200×380</span>
           </button>
-          <button class="tab-btn" data-asset="expertise" role="tab" aria-controls="cardWrapper" aria-selected="false">
+          <button class="tab-btn" id="assetTab-expertise" data-asset="expertise" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">02</span>
             <span class="tab-name">Expertise</span>
             <span class="tab-size">1200×540</span>
           </button>
-          <button class="tab-btn" data-asset="architecture" role="tab" aria-controls="cardWrapper" aria-selected="false">
+          <button class="tab-btn" id="assetTab-architecture" data-asset="architecture" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">03</span>
             <span class="tab-name">Architecture</span>
             <span class="tab-size">1200×480</span>
           </button>
-          <button class="tab-btn" data-asset="projects" role="tab" aria-controls="cardWrapper" aria-selected="false">
+          <button class="tab-btn" id="assetTab-projects" data-asset="projects" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">04</span>
             <span class="tab-name">Featured Projects</span>
             <span class="tab-size">1200×580</span>
           </button>
-          <button class="tab-btn" data-asset="footer" role="tab" aria-controls="cardWrapper" aria-selected="false">
+          <button class="tab-btn" id="assetTab-footer" data-asset="footer" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">05</span>
             <span class="tab-name">Signature</span>
             <span class="tab-size">1200×220</span>
           </button>
-          <button class="tab-btn" data-asset="storyline" role="tab" aria-controls="cardWrapper" aria-selected="false">
+          <button class="tab-btn" id="assetTab-storyline" data-asset="storyline" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">06</span>
             <span class="tab-name">Field notes</span>
             <span class="tab-size">1200×520</span>
@@ -246,7 +248,7 @@
 
       <div class="inspector-group format-group">
         <span class="inspector-label">TARGET FORMAT:</span>
-        <div class="format-pills" id="formatPills">
+        <div class="format-pills" id="formatPills" role="group" aria-label="Image format">
           <button class="pill-btn active" data-format="svg" title="Core Standalone XML/SVG Banner">
             <span class="pill-dot dot-emerald"></span>
             <span>Standalone SVG</span>

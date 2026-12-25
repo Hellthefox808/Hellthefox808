@@ -142,3 +142,21 @@ class SceneGeometryTests(unittest.TestCase):
             svg = (ROOT / "assets" / "motion" / f"{name}.svg").read_text(encoding="utf-8")
             self.assertIn("prefers-reduced-motion: no-preference", svg, name)
             ET.fromstring(svg)
+
+    def test_scenes_expose_accessible_title_and_desc(self):
+        for name in HEIGHTS:
+            root = ET.fromstring(scene(name))
+            labelled = (root.get("aria-labelledby") or "").split()
+            self.assertIn(f"{name}Title", labelled)
+            self.assertIn(f"{name}Desc", labelled)
+            self.assertIsNotNone(root.find(f".//{{*}}title[@id='{name}Title']"))
+            self.assertIsNotNone(root.find(f".//{{*}}desc[@id='{name}Desc']"))
+
+    def test_projects_globe_meridians_never_collide(self):
+        from math import cos, pi, sin, tau
+        count = 10
+        for f in range(72):
+            shift = 0.065 * sin(tau * f / 72)
+            rxs = sorted(abs(154 * cos((i + 0.25) * pi / count + shift)) for i in range(count))
+            min_gap = min(rxs[k + 1] - rxs[k] for k in range(len(rxs) - 1))
+            self.assertGreater(min_gap, 0.5, f"collision near frame {f}: {min_gap:.3f}px")
