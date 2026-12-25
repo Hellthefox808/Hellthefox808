@@ -95,7 +95,7 @@ The following data flow diagram illustrates the end-to-end ingestion, transforma
 
 ### 1. Service Level Indicators (SLIs) & Objectives (SLOs)
 - **Telemetry Freshness (SLO: 99.0%)**: Activity table updated within 6 hours of public activity.
-- **Verification Gate Integrity (SLO: 100%)**: Zero commits reach `main` unless all 60 tests in `scripts/verify.py` pass.
+- **Verification Gate Integrity (SLO: 100%)**: Zero commits reach `main` unless all 64 tests in `scripts/verify.py` pass.
 - **Local Fallback Resilience (SLO: 100%)**: If GitHub REST API is unavailable or rate-limited, local baseline telemetry is served with zero broken markdown tables.
 
 ### 2. GitHub API Quota Budget Management
@@ -177,15 +177,15 @@ git push origin main
 
 ## 07 // Quality Gate Verification Traceability Matrix
 
-Every pull request and commit must satisfy the authoritative 60-test verification suite:
+Every pull request and commit must satisfy the authoritative 64-test verification suite:
 
 | Tier | Category | Scope | Test Count | Target Gate |
 |---|---|---|---|---|
 | Tier 1 | Feature Coverage | Standalone SVG XML, 12 Sections, Motion Engine, Asset Parity | 25 Tests | 100% Pass Required |
-| Tier 2 | Boundary & Corner Cases | Alt text, Case-Sensitivity, POSIX Paths, GFM Sanitizer | 25 Tests | 100% Pass Required |
-| Tier 3 | Cross-Feature Integration | 4-Way Asset Parity, Aspect Ratios, URL Cross-Check | 5 Tests | 100% Pass Required |
-| Tier 4 | Real-World Scenarios | CDN Independence, Whitespace Hygiene, WCAG AAA Contrast | 5 Tests | 100% Pass Required |
-| **Total** | **All 4 Tiers** | **Comprehensive System Gate** | **60 Tests** | **100% Pass (0 Failures)** |
+| Tier 2 | Boundary & Corner Cases | Alt text, Case-Sensitivity, POSIX Paths, GFM Sanitizer, No Dead 402 Widgets | 26 Tests | 100% Pass Required |
+| Tier 3 | Cross-Feature Integration | 6-Banner 4-Way Parity, Aspect Ratios, Sync, Self-Hosted Analytics SVGs | 7 Tests | 100% Pass Required |
+| Tier 4 | Real-World Scenarios | CDN Independence, Whitespace Hygiene, WCAG AAA, Hyper4DEngine Integrity | 6 Tests | 100% Pass Required |
+| **Total** | **All 4 Tiers** | **Comprehensive System Gate** | **64 Tests** | **100% Pass (0 Failures)** |
 
 Verification Command:
 ```bash

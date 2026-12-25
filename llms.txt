@@ -9,6 +9,7 @@ This file is an authoritative machine-readable index for AI agents, LLM assistan
 
 - Full Name: Ravi Ranjan Singh
 - GitHub Handle: @Hellthefox808 (https://github.com/Hellthefox808)
+- Public Repositories: 45 (verified via GitHub REST API)
 - LinkedIn: https://www.linkedin.com/in/ravi-ranjan-singh-0808ii/
 - Primary Email: raviranjansingh601520@gmail.com
 - Location: Ranchi, Jharkhand, India (Open to global relocation & high-impact remote engineering roles)

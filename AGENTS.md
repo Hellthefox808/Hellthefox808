@@ -117,7 +117,7 @@ For the execution of this GitHub Profile Engineering repository, the orchestrato
 4. **`AG-1-10-1` [AI & Agentic Systems Specialist]**:
    - Formulates architectural breakdowns for PravRaha/ShiVi-AI, autonomous agent runtimes, Model Context Protocol (MCP) integrations, and pgvector pipelines.
 5. **`AG-9-98-8` [Adversarial QA & Verification Auditor]**:
-   - Authors and executes the 4-tier opaque-box test harness (`scripts/verify.py`), enforcing 100% pass criteria across 60 rigorous test invariants.
+   - Authors and executes the 4-tier opaque-box test harness (`scripts/verify.py`), enforcing 100% pass criteria across 64 rigorous test invariants.
 
 ---
 

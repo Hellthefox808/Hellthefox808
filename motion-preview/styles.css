@@ -130,7 +130,7 @@ html, body {
    1. HUD Telemetry Header
    ========================================================================== */
 .hud-header {
-  height: 64px;
+  height: 60px;
   background: rgba(10, 12, 16, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -138,19 +138,22 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  gap: 10px;
+  padding: 0 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
 }
 
 .hud-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .brand-glyph {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   background: rgba(0, 255, 136, 0.08);
   border: 1px solid rgba(0, 255, 136, 0.35);
   border-radius: 6px;
@@ -168,42 +171,47 @@ html, body {
 .brand-title {
   font-family: var(--font-mono);
   font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 1.5px;
+  font-size: 13.5px;
+  letter-spacing: 1px;
   color: var(--text-pure);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .badge-version {
-  font-size: 9.5px;
-  padding: 2px 6px;
+  font-size: 9px;
+  padding: 2px 5px;
   background: rgba(0, 229, 255, 0.15);
   border: 1px solid var(--accent-cyan);
   border-radius: 4px;
   color: var(--accent-cyan);
-  letter-spacing: 0.8px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .brand-subtitle {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   color: var(--text-muted);
-  letter-spacing: 1.2px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
 }
 
 .hud-status-center {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 7px;
+  padding: 4px 10px;
   background: rgba(6, 31, 26, 0.7);
   border: 1px solid rgba(0, 255, 136, 0.3);
   border-radius: 20px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .status-pulse-dot {
@@ -231,19 +239,23 @@ html, body {
 .hud-telemetry-cluster {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .telemetry-pill {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 4px 7px;
   background: rgba(13, 17, 23, 0.75);
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pill-label {
@@ -253,24 +265,26 @@ html, body {
 
 .pill-value {
   font-weight: 700;
-  min-width: 28px;
+  min-width: 22px;
   text-align: right;
 }
 
 .hud-btn-toggle-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  gap: 4px;
+  padding: 5px 8px;
   background: linear-gradient(135deg, rgba(0, 255, 136, 0.15) 0%, rgba(0, 229, 255, 0.15) 100%);
   border: 1px solid var(--accent-emerald);
   border-radius: 4px;
   color: var(--accent-emerald);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.4px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s var(--ease-smooth);
 }
 
@@ -1044,6 +1058,26 @@ html, body {
   color: var(--accent-cyan);
 }
 
+.btn-preset.active {
+  background: rgba(0, 255, 136, 0.16);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.25);
+}
+
+#hyper4DShapesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#hyper4DShapesRow .btn-preset {
+  flex: 1 1 30%;
+  padding: 6px 6px;
+  font-size: 10px;
+  text-align: center;
+}
+
 .actions-row {
   margin-top: 8px;
 }
@@ -1141,12 +1175,27 @@ html, body {
 /* ==========================================================================
    7. Responsive Adaptations
    ========================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1520px) {
+  .hud-status-center {
+    display: none;
+  }
+}
+
+@media (max-width: 1280px) {
   .pill-hide-mobile {
     display: none;
   }
   .hud-brand .brand-subtitle {
     display: none;
+  }
+  .hud-btn-toggle-controls .btn-text {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hud-header {
+    overflow-x: auto;
   }
 }
 

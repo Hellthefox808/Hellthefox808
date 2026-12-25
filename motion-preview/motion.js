@@ -297,12 +297,13 @@ class ParticleEngine {
       );
     }
 
-    // 2. Draw Proximity Connection Conduits
+    // 2. Draw Proximity Connection Conduits (high-FPS fast path without per-edge gradient allocs)
     this.activeLinksCount = 0;
     if (this.enableLinks) {
       const maxDistSq = this.linkDistance * this.linkDistance;
       const count = this.particles.length;
 
+      ctx.save();
       for (let i = 0; i < count; i++) {
         const p1 = this.particles[i];
 
@@ -321,24 +322,18 @@ class ParticleEngine {
             const zAvg = (p1.z + p2.z) * 0.5;
             const lineAlpha = proximityRatio * 0.42 * (zAvg / 1.5);
 
-            ctx.save();
             ctx.globalAlpha = Math.min(0.85, Math.max(0.04, lineAlpha));
             ctx.lineWidth = Math.max(0.5, 1.2 * (zAvg / 1.5) * proximityRatio);
-
-            // Create dynamic linear gradient between the two connected nodes
-            const gradient = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
-            gradient.addColorStop(0, p1.color);
-            gradient.addColorStop(1, p2.color);
-            ctx.strokeStyle = gradient;
+            ctx.strokeStyle = p1.color;
 
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
             ctx.stroke();
-            ctx.restore();
           }
         }
       }
+      ctx.restore();
     }
 
     // 3. Draw Particle Nodes

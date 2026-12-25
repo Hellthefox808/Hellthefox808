@@ -46,10 +46,10 @@ python scripts/verify.py --all --json-report test_report.json
 | Tier | Category / Scope | Tests | Execution Status | Key Invariants Verified |
 |---|---|:---:|:---:|---|
 | **Tier 1** | Feature Coverage | 25 | Active | Standalone XML/SVG well-formedness, viewBox format & positivity, zero script injection, 12 sequential README sections, required asset files existence, root governance files existence, motion-preview HTML/CSS/JS engine. |
-| **Tier 2** | Boundary & Corner Cases | 25 | Active | Non-empty descriptive alt text ($\ge 4$ chars, no placeholder words), POSIX case-sensitive traversal simulation, heading depth step monotonicity, HTML container tag balance, external HTTPS protocol enforcement. |
-| **Tier 3** | Cross-Feature Integration & Fallbacks | 5 | Active | Core 4-way asset parity (SVG, motion SVG, animated GIF, static PNG), SVG viewBox vs PNG IHDR binary aspect ratio consistency ($\le 5\%$), live analytics fallback cohesion, project URLs & metrics synchronization with `docs/content-verification.md`. |
-| **Tier 4** | Real-World Workload Scenarios | 5 | Active | Offline motion preview CDN independence, GFM block-level blank-line isolation (tables, code blocks), WCAG AA/AAA contrast ratios against `#05080B`, POSIX forward-slash enforcement across all markdown/HTML files, responsive 100% viewport declarations. |
-| **TOTAL** | **Full E2E Suite** | **60** | **100% READY** | **Comprehensive opaque-box verification across entire repository lifecycle.** |
+| **Tier 2** | Boundary & Corner Cases | 26 | Active | Non-empty descriptive alt text ($\ge 4$ chars, no placeholder words), POSIX case-sensitive traversal simulation, heading depth step monotonicity, HTML container tag balance, external HTTPS protocol enforcement, zero dead HTTP 402 widget hosts. |
+| **Tier 3** | Cross-Feature Integration & Fallbacks | 7 | Active | Core 6-banner 4-way asset parity, SVG viewBox vs PNG IHDR binary aspect ratio consistency ($\le 5\%$), live analytics fallback cohesion, project URLs & metrics synchronization, `assets/` vs `motion-preview/assets/` parity, self-hosted analytics SVGs validity. |
+| **Tier 4** | Real-World Workload Scenarios | 6 | Active | Offline motion preview CDN independence, GFM block-level blank-line isolation, WCAG AA/AAA contrast ratios against `#05080B`, POSIX forward-slash enforcement, responsive 100% viewport declarations, `Hyper4DEngine` & static toast integrity. |
+| **TOTAL** | **Full E2E Suite** | **64** | **100% READY** | **Comprehensive opaque-box verification across entire repository lifecycle.** |
 
 ---
 

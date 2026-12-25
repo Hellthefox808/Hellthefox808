@@ -35,6 +35,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Refresh Self-Hosted Analytics SVGs
+        run: python scripts/update_analytics.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Run E2E Quality Verification Gate
         run: python scripts/verify.py --all
 
@@ -42,12 +47,12 @@ jobs:
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain README.md)" ]; then
-            git add README.md
-            git commit -m "chore(telemetry): update dynamic github activity feed [skip ci]"
+          if [ -n "$(git status --porcelain README.md assets/static/ motion-preview/assets/static/)" ]; then
+            git add README.md assets/static/*.svg motion-preview/assets/static/*.svg
+            git commit -m "chore(telemetry): update dynamic github activity and analytics SVGs [skip ci]"
             git pull --rebase origin main
             git push origin main
           else
-            echo "Activity feed already synchronized; zero delta detected."
+            echo "Activity feed and analytics SVGs already synchronized; zero delta detected."
           fi
 

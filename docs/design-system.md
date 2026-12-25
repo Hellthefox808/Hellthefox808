@@ -177,15 +177,15 @@ To solve platform-specific rendering anomalies (such as GitHub Mobile suppressin
 ```
 
 ### Motion Tiers & Animation Specifications
-- **4D Spatial Illusion & Volumetric Projection**: Multi-layered depth planes ($z=0.5$ to $z=2.0$) simulating depth through perspective scaling, opacity modulation, and harmonic orbital drift.
-- **3D Rotating Hypercube Structure**: Isometric wireframe tesseract with animated vertex transformation, translucent gradient facet shading, and an optical center singularity.
-- **Concentric Oblique Orbital Rings**: Nested elliptical rings tilted along oblique axes ($-28^\circ$, $+36^\circ$, and equator) with dynamic orbiting satellite nodes.
-- **Typographic Specular Light Sweep**: Animated linear gradient sweep (`typogSweep`) traversing the candidate's name every 6 seconds, producing a specular gleam across typography.
+- **4D Spatial Illusion & Volumetric Projection**: Multi-layered depth planes ($z=0.5$ to $z=2.0$) simulating depth through perspective scaling, opacity modulation, and front/back occluded orbital drift.
+- **True `SO(4)` 4D Tesseract & Manifold Engine**: Real 4D rotation across `XW`, `YW`, `ZW`, `XY`, `XZ`, `YZ` planes with stereographic/perspective `4D→3D→2D` projection and W-depth holographic hue mapping (`#8B5CF6` → `#00D9FF` → `#00FF88`). Interactive `Hyper4DEngine` supports 5 manifolds: Tesseract (8-cell), Orthoplex (16-cell), 24-Cell, Clifford Torus, and Hopf Fibration.
+- **Concentric Oblique Orbital Rings**: Nested elliptical rings tilted along oblique axes with true back/front occlusion and comet-trail satellite nodes.
+- **Hairline Light Pulse**: Clean specular cyan/emerald sweep traversing accent rules without obstructing typography contrast.
 - **Conduit Pulse Speeds**:
   - Primary network bus pulse: 4.0s linear loop.
-  - Orbital satellite revolution: 9.0s to 18.0s continuous cycles.
+  - Orbital satellite revolution: 5.0s to 9.0s continuous SMIL cycles.
   - Data telemetry packet blink: 1.5s ease-in-out breathing cycle.
-- **GIF Master Encoding**: Rendered at 18 FPS with adaptive 256-color palette quantization (Floyd-Steinberg dithering) to preserve razor-sharp typography and smooth transitions.
+- **GIF Master Encoding**: Rendered via headless Chromium + locked global 256-color Median-Cut master palette (`disposal=1` delta-frame LZW compression, zero per-frame dithering flicker) keeping all 6 animated GIFs crisp and ~1.5 MB combined.
 
 ---
 

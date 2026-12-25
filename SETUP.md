@@ -24,6 +24,7 @@ ravi-github-profile/
 │   ├── expertise.svg               # Areas of expertise & taxonomy (1200x540)
 │   ├── architecture.svg            # Systems architecture blueprint (1200x480)
 │   ├── projects.svg                # Flagship featured projects card (1200x580)
+│   ├── storyline.svg               # 5-act mission chronology diagram (1200x520)
 │   ├── footer.svg                  # Cybernetic telemetry footer (1200x220)
 │   ├── divider.svg                 # Glowing neon telemetry separator (1200x24)
 │   ├── analytics-fallback.svg      # Unified static telemetry fallback panel
@@ -32,35 +33,43 @@ ravi-github-profile/
 │   │   ├── expertise-motion.svg
 │   │   ├── architecture-motion.svg
 │   │   ├── projects-motion.svg
+│   │   ├── storyline-motion.svg
 │   │   ├── particles-motion.svg
 │   │   └── footer-motion.svg
-│   ├── animated/                   # 18fps seamless loop animated GIFs
+│   ├── animated/                   # Global-palette delta-encoded 4D/3D GIFs
 │   │   ├── hero-motion.gif
 │   │   ├── expertise-motion.gif
 │   │   ├── architecture-motion.gif
 │   │   ├── projects-motion.gif
+│   │   ├── storyline-motion.gif
 │   │   └── footer-motion.gif
-│   └── static/                     # High-DPI 2x static PNG fallbacks & SVG stat cards
+│   └── static/                     # Crisp PNG fallbacks & self-hosted live SVG cards
 │       ├── hero.png
 │       ├── expertise.png
 │       ├── architecture.png
 │       ├── projects.png
+│       ├── storyline.png
 │       ├── footer.png
 │       ├── github-stats.svg
 │       ├── top-langs.svg
-│       └── streak-stats.svg
+│       ├── activity-graph.svg
+│       └── github-trophies.svg
 ├── docs/
 │   ├── design-system.md            # Design tokens, color swatches & visual standards
 │   ├── content-verification.md     # Forensic audit ledger of all verified claims
+│   ├── infrastructure-architecture.md # CI/CD telemetry, SRE & ADR governance
 │   └── deployment-guide.md         # GitHub Special Repo & Camo proxy deployment
 ├── motion-preview/
 │   ├── index.html                  # Standalone interactive preview stage
 │   ├── styles.css                  # Obsidian glassmorphic styling
-│   ├── motion.js                   # Interactive particle constellation engine
+│   ├── motion.js                   # Particle + Hyper4DEngine polytope engine
 │   └── assets/                     # Self-contained mirrored visual assets
 ├── scripts/
-│   ├── verify.py                   # 4-tier automated verification harness
-│   ├── render_gifs.py              # Automated Chrome headless GIF rendering engine
+│   ├── verify.py                   # 4-tier automated verification harness (64 tests)
+│   ├── generate_storyline_assets.py # 5-act storyline SVG generator
+│   ├── update_activity.py          # GitHub live activity table updater
+│   ├── update_analytics.py         # Self-hosted GitHub analytics SVG generator
+│   ├── render_gifs.py              # Headless Chrome 4D/3D GIF rendering engine
 │   └── render_static.py            # Static high-DPI PNG generation engine
 ├── README.md                       # Master 12-section GitHub Profile README
 ├── AGENTS.md                       # Multi-agent swarm architecture & governance
@@ -82,7 +91,7 @@ This repository adheres to a strict **Zero-Pollution & Zero-Dependency Root Cont
 
 ## 4. Automated Verification Test Harness
 
-The primary quality assurance gate is `scripts/verify.py`. It executes 60 rigorous automated tests categorized into 4 distinct verification tiers.
+The primary quality assurance gate is `scripts/verify.py`. It executes 64 rigorous automated tests categorized into 4 distinct verification tiers.
 
 ### Running the Verification Harness
 
@@ -181,7 +190,7 @@ All visual assets follow strict ViewBox aspect ratios and design token specifica
 | Telemetry Divider | `assets/divider.svg` | 1200 × 24 | High-contrast neon green separator line with glowing center node. |
 | Hero Motion SVG | `assets/motion/hero-motion.svg` | 1200 × 380 | Declarative SMIL / CSS keyframe pulsing nodes and conduit flows. |
 | Hero Animated GIF | `assets/animated/hero-motion.gif` | 1200 × 380 | 18fps seamless loop render for environments suppressing SVG SMIL. |
-| Hero Static PNG | `assets/static/hero.png` | 2400 × 760 (2x) | High-DPI rasterized fallback for legacy or offline viewers. |
+| Hero Static PNG | `assets/static/hero.png` | 1200 × 380 | Crisp headless-Chrome rasterized fallback for legacy or offline viewers. |
 
 ---
 
@@ -212,7 +221,7 @@ git commit -m "feat(profile): deploy production cyber-engineering profile README
 Set the default branch to `main` and push to GitHub:
 ```bash
 git branch -M main
-git push -u origin main --force
+git push -u origin main
 ```
 
 ### Step 5: Post-Deployment Verification

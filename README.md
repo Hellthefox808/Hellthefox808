@@ -41,7 +41,7 @@
 
 <!-- Quick Telemetry Stream -->
 <p align="center">
-  <img src="https://img.shields.io/badge/REPOSITORIES-41+_VERIFIED-00FF88?style=flat-square&logo=git&logoColor=05080B" alt="41 Plus Verified Repositories Telemetry Badge" />
+  <img src="https://img.shields.io/badge/REPOSITORIES-45_PUBLIC-00FF88?style=flat-square&logo=git&logoColor=05080B" alt="45 Verified Public Repositories Telemetry Badge" />
   <img src="https://img.shields.io/badge/TEST_HARNESS-471_PASSED-00D9FF?style=flat-square&logo=vitest&logoColor=05080B" alt="471 Passing Vitest Assertions Badge" />
   <img src="https://img.shields.io/badge/AGENTIC_SWARMS-38_AGENTS_//_100_ENGINES-8B5CF6?style=flat-square&logo=openai&logoColor=white" alt="38 Specialized AI Micro-Agents Badge" />
   <img src="https://img.shields.io/badge/MILITARY_LEADERSHIP-NCC_SERGEANT-00DFA5?style=flat-square&logo=shield&logoColor=05080B" alt="NCC Sergeant Best Cadet Leadership Badge" />
@@ -79,7 +79,7 @@ Rather than building superficial demos, I am dedicated to engineering software t
 | **Institution &amp; Batch** | Sarala Birla University, Ranchi (2023–2027) |
 | **Leadership &amp; Honours** | Sergeant (SGT), 19 Jharkhand Bn NCC · Best Cadet (2019) · Taekwondo Black Belt (1st Dan) |
 | **National Milestones** | National Semi-Finalist — Build with Bharat 2.0 x CodeVerse @ NIT Delhi (Team Lead: Team SHIVI@808) |
-| **Verified Repositories** | 41+ Repositories spanning AI Agents, Full-Stack Platforms &amp; Data Pipelines |
+| **Verified Repositories** | 45 Public Repositories spanning AI Agents, Full-Stack Platforms &amp; Data Pipelines |
 | **Engineering Creed** | Build systems, not just interfaces. Validate decisions through evidence. |
 
 <br />
@@ -640,13 +640,13 @@ TOOLING       ::  Git  •  Vitest  •  Jest  •  VS Code  •  Postman  •  
 ## 07 // GitHub Analytics
 
 <div align="center">
-  <!-- GitHub Stats Card -->
+  <!-- GitHub Stats Card (Active Mirror — Replaces HTTP 402 Endpoint) -->
   <a href="https://github.com/Hellthefox808">
-    <img height="185" src="https://github-readme-stats-sigma-five.vercel.app/api?username=Hellthefox808&show_icons=true&hide_border=false&bg_color=05080B&title_color=00FF88&icon_color=00D9FF&text_color=F5F7FA&border_color=00FF8844&include_all_commits=true&count_private=true" alt="Ravi Ranjan Singh GitHub Stats Card" />
+    <img height="185" src="https://github-stats-extended.vercel.app/api?username=Hellthefox808&show_icons=true&hide_border=false&bg_color=05080B&title_color=00FF88&icon_color=00D9FF&text_color=F5F7FA&border_color=00FF8844&include_all_commits=true&count_private=true" alt="Ravi Ranjan Singh GitHub Stats Card" />
   </a>
-  <!-- Most Used Languages Card -->
+  <!-- Most Used Languages Card (Active Mirror — Replaces HTTP 402 Endpoint) -->
   <a href="https://github.com/Hellthefox808">
-    <img height="185" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=Hellthefox808&layout=compact&hide_border=false&bg_color=05080B&title_color=00FF88&text_color=F5F7FA&border_color=00FF8844&langs_count=8" alt="Ravi Ranjan Singh Top Languages Card" />
+    <img height="185" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Hellthefox808&layout=compact&hide_border=false&bg_color=05080B&title_color=00FF88&text_color=F5F7FA&border_color=00FF8844&langs_count=8" alt="Ravi Ranjan Singh Top Languages Card" />
   </a>
 
   <br /><br />
@@ -658,13 +658,13 @@ TOOLING       ::  Git  •  Vitest  •  Jest  •  VS Code  •  Postman  •  
 
   <br /><br />
 
-  <!-- GitHub Contribution Activity Graph -->
-  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=Hellthefox808&bg_color=05080B&color=F5F7FA&line=00FF88&point=00D9FF&area=true&hide_border=false&border=00FF8844" alt="GitHub Contribution Activity Graph" />
+  <!-- Self-Hosted Rolling 30-Day Activity Velocity Graph (Zero Third-Party Outages) -->
+  <img width="95%" src="./assets/static/activity-graph.svg" alt="Self-Hosted 30-Day GitHub Activity Velocity Graph" />
 
   <br /><br />
 
-  <!-- GitHub Profile Trophies Matrix -->
-  <img width="95%" src="https://github-profile-trophy.vercel.app/?username=Hellthefox808&theme=matrix&no-frame=true&no-bg=true&margin_w=15&column=7" alt="GitHub Profile Trophies Matrix" />
+  <!-- Self-Hosted Verified Milestones & Achievements Matrix (Zero Third-Party Outages) -->
+  <img width="95%" src="./assets/static/github-trophies.svg" alt="Verified Engineering Milestones and Achievements Matrix" />
 
   <br /><br />
 

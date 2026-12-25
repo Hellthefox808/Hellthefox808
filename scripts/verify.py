@@ -609,6 +609,8 @@ class VerificationHarness:
                           self._test_external_domain_allowlist)
         self.execute_test("T2.5.5", 2, "URL Security", "Mailto Protocol URI Syntax",
                           self._test_mailto_protocol_syntax)
+        self.execute_test("T2.5.6", 2, "URL Security", "No Dead Third-Party HTTP 402 Widget Endpoints",
+                          self._test_no_dead_widget_endpoints)
 
     # --- Tier 2 Test Implementations ---
     def _extract_all_images(self, content: str) -> list[tuple[str, str]]:
@@ -1014,7 +1016,8 @@ class VerificationHarness:
         known_domains = {
             "github.com", "raw.githubusercontent.com", "linkedin.com", "www.linkedin.com",
             "img.shields.io", "komarev.com", "skillicons.dev", "streak-stats.demolab.com",
-            "github-readme-stats-sigma-five.vercel.app", "cisco.com", "www.cisco.com",
+            "github-readme-stats-sigma-five.vercel.app", "github-stats-extended.vercel.app",
+            "cisco.com", "www.cisco.com",
             "github-readme-activity-graph.vercel.app", "github-profile-trophy.vercel.app",
             "readme-typing-svg.demolab.com", "skillbuilder.aws", "credly.com"
         }
@@ -1032,6 +1035,20 @@ class VerificationHarness:
         if invalid:
             return "FAIL", f"Malformed mailto address: {invalid}", invalid
         return "PASS", f"All {len(mailtos)} mailto URI links follow valid RFC 5322 structure", []
+
+    def _test_no_dead_widget_endpoints(self):
+        content = self._get_readme_content()
+        if not content:
+            return "FAIL", "README.md does not exist", []
+        dead_hosts = [
+            "github-readme-stats-sigma-five.vercel.app",
+            "github-readme-activity-graph.vercel.app",
+            "github-profile-trophy.vercel.app",
+        ]
+        found = [h for h in dead_hosts if h in content]
+        if found:
+            return "FAIL", f"README.md references known HTTP 402 dead widget hosts: {found}", found
+        return "PASS", "Zero deprecated/HTTP-402 third-party widget hosts in README.md", []
 
     # =========================================================================
     # TIER 3: CROSS-FEATURE INTEGRATION & FALLBACK CONSISTENCY
@@ -1051,6 +1068,8 @@ class VerificationHarness:
                           self._test_metrics_credentials_sync)
         self.execute_test("T3.6.1", 3, "Preview Sync", "assets/ and motion-preview/assets/ Strict Parity",
                           self._test_preview_assets_sync)
+        self.execute_test("T3.7.1", 3, "Self-Hosted Analytics", "Live Self-Hosted Analytics SVGs Validity & Sync",
+                          self._test_self_hosted_analytics_svgs)
 
     # --- Tier 3 Test Implementations ---
     def _test_asset_4way_parity(self):
@@ -1199,6 +1218,29 @@ class VerificationHarness:
         if drifts:
             return "FAIL", f"{len(drifts)} asset sync mismatches between assets/ and motion-preview/assets/", drifts
         return "PASS", "assets/ and motion-preview/assets/ are 100% synchronized", []
+
+    def _test_self_hosted_analytics_svgs(self):
+        expected = ["github-stats.svg", "top-langs.svg", "activity-graph.svg", "github-trophies.svg"]
+        issues = []
+        for name in expected:
+            p = self.root / "assets" / "static" / name
+            mp = self.root / "motion-preview" / "assets" / "static" / name
+            if not p.exists() or p.stat().st_size == 0:
+                issues.append(f"Missing or empty: assets/static/{name}")
+                continue
+            try:
+                tree = ET.parse(p)
+                for el in tree.getroot().iter():
+                    tag = el.tag.split("}")[-1] if "}" in el.tag else el.tag
+                    if tag in ("script", "foreignObject"):
+                        issues.append(f"Forbidden <{tag}> in assets/static/{name}")
+            except Exception as e:
+                issues.append(f"Invalid XML in assets/static/{name}: {e}")
+            if not mp.exists() or mp.stat().st_size != p.stat().st_size:
+                issues.append(f"Out of sync in motion-preview/assets/static/{name}")
+        if issues:
+            return "FAIL", f"Self-hosted analytics SVG issues: {len(issues)}", issues
+        return "PASS", "All 4 self-hosted analytics SVGs valid, sanitized, and synced", []
 
     # =========================================================================
     # TIER 4: REAL-WORLD SCENARIOS & RENDERING SIMULATION

@@ -383,7 +383,7 @@ def build_storyline_svg(animated: bool = False) -> str:
   <!-- Bottom Telemetry Status Bar -->
   <g transform="translate(40, 480)">
     <line x1="0" y1="0" x2="1120" y2="0" stroke="#30363D" stroke-width="1" stroke-opacity="0.5" />
-    <text x="0" y="20" font-family="'JetBrains Mono', monospace" font-size="9" fill="#7E92A2">METRICS: <tspan fill="#00FF88">471 VITEST ASSERTIONS</tspan> | <tspan fill="#00D9FF">60 VERIFY.PY GATES</tspan> | <tspan fill="#FFB84D">TOP 471/5000 SIH</tspan> | <tspan fill="#8B5CF6">38 AGENTS</tspan> | <tspan fill="#00DFA5">41+ VERIFIED REPOS</tspan></text>
+    <text x="0" y="20" font-family="'JetBrains Mono', monospace" font-size="9" fill="#7E92A2">METRICS: <tspan fill="#00FF88">471 VITEST ASSERTIONS</tspan> | <tspan fill="#00D9FF">64 VERIFY.PY GATES</tspan> | <tspan fill="#FFB84D">TOP 471/5000 SIH</tspan> | <tspan fill="#8B5CF6">38 AGENTS</tspan> | <tspan fill="#00DFA5">45 PUBLIC REPOS</tspan></text>
     <text x="1120" y="20" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">HASH: 636DA4F :: CSP COMPLIANT :: ZERO DEPENDENCIES</text>
   </g>
 </svg>'''
