@@ -69,7 +69,7 @@ ravi-github-profile/
 │   ├── generate_storyline_assets.py # 5-act storyline SVG generator
 │   ├── update_activity.py          # GitHub live activity table updater
 │   ├── update_analytics.py         # Self-hosted GitHub analytics SVG generator
-│   ├── render_gifs.py              # Headless Chrome 4D/3D GIF rendering engine
+│   ├── render_gifs.py              # FFmpeg animation export
 │   └── render_static.py            # Static high-DPI PNG generation engine
 ├── README.md                       # Master 12-section GitHub Profile README
 ├── AGENTS.md                       # Multi-agent swarm architecture & governance
@@ -152,84 +152,26 @@ python scripts/verify.py --tier 4
 
 ---
 
-## 5. Standalone Interactive Motion Preview
+## 5. Standalone interactive preview
 
-The `motion-preview/` directory contains an interactive, browser-executable visual showcase demonstrating the particle constellation engine, real-time mouse parallax depth, and cyber-engineering HUD aesthetics.
+Open `motion-preview/index.html` locally. The [Motion Lab guide](./motion-preview/README.md) describes the controls and the full rebuild process.
 
-### How to Launch the Motion Preview
+## 6. Visual assets and tests
 
-1. **Direct Browser Execution**:
-   - Navigate to `motion-preview/index.html` in your operating system's file explorer.
-   - Double-click `index.html` or drag it into any open browser window.
-2. **Local HTTP Server (Optional)**:
-   - In terminal, start Python's built-in HTTP server:
-     ```bash
-     python -m http.server 8000
-     ```
-   - Open your browser to the local port serving `motion-preview/index.html`.
+The default checkout contains the finished artwork. For new renders use FFmpeg with librsvg support. Python handles geometry and coordinates the exports. The two render commands regenerate the six matching pairs of SVGs, two-times-resolution PNGs and 18 fps GIFs in the main and preview directories.
 
-### Interactive Controls & Features
-- **Mouse Parallax**: Move the cursor across the canvas to apply real-time 3D camera perspective shifts and dynamic particle displacement.
-- **Dynamic Node Constellation**: Particles calculate inter-node distance and render dynamic linking vectors when within proximity thresholds.
-- **Glassmorphic Reticle Cards**: Inspect visual cards rendering cyber-engineering telemetry with high-contrast text and glowing borders.
-- **Adaptive Canvas Resizing**: Automatically recalibrates particle density and canvas resolution on window resize events.
-
----
-
-## 6. Inspecting Visual Assets & Fallbacks
-
-All visual assets follow strict ViewBox aspect ratios and design token specifications:
-
-| Asset Identifier | File Path | ViewBox / Dims | Purpose & Rendering Behavior |
-|---|---|---|---|
-| Hero Banner | `assets/hero.svg` | 1200 × 380 | Primary profile introduction, agent topology, and HUD status reticles. |
-| Expertise Taxonomy | `assets/expertise.svg` | 1200 × 540 | 4-column capability taxonomy: AI, Backend, Cloud, and Security. |
-| Systems Architecture | `assets/architecture.svg` | 1200 × 480 | Distributed control plane, RAG pipeline, and dual-cache architecture. |
-| Featured Projects | `assets/projects.svg` | 1200 × 580 | Flagship engineering projects matrix with architectural highlights. |
-| Telemetry Footer | `assets/footer.svg` | 1200 × 220 | Terminal node signature, cryptography hash, and status indicators. |
-| Telemetry Divider | `assets/divider.svg` | 1200 × 24 | High-contrast neon green separator line with glowing center node. |
-| Hero Motion SVG | `assets/motion/hero-motion.svg` | 1200 × 380 | Declarative SMIL / CSS keyframe pulsing nodes and conduit flows. |
-| Hero Animated GIF | `assets/animated/hero-motion.gif` | 1200 × 380 | 18fps seamless loop render for environments suppressing SVG SMIL. |
-| Hero Static PNG | `assets/static/hero.png` | 1200 × 380 | Crisp headless-Chrome rasterized fallback for legacy or offline viewers. |
-
----
-
-## 7. Deploying to GitHub Profile
-
-To display this profile README on your public GitHub page, it must be published to a special repository whose name exactly matches your GitHub username: **`Hellthefox808`**.
-
-### Step 1: Initialize Git Repository
-In the root directory of this repository:
-```bash
-git init
+```sh
+python3 scripts/render_static.py
+python3 scripts/render_gifs.py
+python3 scripts/verify.py --all
+node --test scripts/motion.test.cjs
+python3 -m unittest discover -s scripts
 ```
 
-### Step 2: Configure Git Remote
-Ensure your remote URL points to the special repository:
-```bash
-git remote add origin https://github.com/Hellthefox808/Hellthefox808.git
-```
+Use Node.js 20 or later for the geometry tests. The browser preview has no runtime package dependencies.
 
-### Step 3: Stage and Commit Production Deliverables
-Stage all production files, documentation, and vector assets:
-```bash
-git add README.md AGENTS.md SETUP.md .agents/ assets/ docs/ motion-preview/ scripts/
-git commit -m "feat(profile): deploy production cyber-engineering profile README and multi-tier visual asset suite"
-```
+## 7. Publishing
 
-### Step 4: Set Main Branch & Push
-Set the default branch to `main` and push to GitHub:
-```bash
-git branch -M main
-git push -u origin main
-```
+Review the staged diff and test results before pushing a normal commit to the profile repository. Check the verification workflow on the new commit. The activity job preserves the last public snapshot when the API fails. The snake workflow publishes to its own output branch.
 
-### Step 5: Post-Deployment Verification
-1. Open `https://github.com/Hellthefox808` in an incognito or fresh browser window.
-2. Confirm all 12 sequential sections render with proper typography, tables, and asset linkages.
-3. Verify that GitHub Camo (`camo.githubusercontent.com`) successfully proxies all SVG banners without visual clipping.
-4. Confirm telemetry badges (Profile Views, LinkedIn, Status) return HTTP 200.
-
----
-
-*Authored by AG-0-04-1 [Documentation Architect & Systems Governance Specialist] under ANTARES-10K Swarm Governance.*
+GitHub displays the README automatically on the public account profile. The interactive preview runs locally. A hosted preview requires a separately configured static host.

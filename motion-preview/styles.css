@@ -132,8 +132,7 @@ html, body {
 .hud-header {
   height: 60px;
   background: rgba(10, 12, 16, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+
   border-bottom: 1px solid rgba(0, 255, 136, 0.25);
   display: flex;
   align-items: center;
@@ -378,7 +377,7 @@ html, body {
   width: 100%;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.08s ease-out;
+
   border-radius: 10px;
 }
 
@@ -390,7 +389,7 @@ html, body {
   pointer-events: none;
   z-index: 10;
   background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
-  mix-blend-mode: overlay;
+
   opacity: 0.6;
   transition: opacity 0.3s;
 }
@@ -657,8 +656,7 @@ html, body {
    ========================================================================== */
 .asset-inspector-bar {
   background: rgba(10, 12, 16, 0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+
   border-top: 1px solid rgba(0, 255, 136, 0.25);
   padding: 14px 24px;
   display: flex;
@@ -2176,3 +2174,97 @@ html, body {
 }
 
 
+
+/* Keep the interactive geometry independent of the profile card's tilt. */
+[hidden] { display: none !important; }
+.stage-actions, .model-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.stage-actions { margin: 0 0 16px; }
+.stage-actions button {
+  font: 600 14px var(--font-sans);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-active);
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: transform .18s ease;
+}
+.stage-actions button:first-child {
+  color: #05080b;
+  background: var(--accent-emerald);
+}
+.stage-actions button:hover { transform: translateY(-2px); }
+:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: default; }
+#modelStage {
+  width: min(100%, 940px);
+  background: radial-gradient(ellipse, #12345299, #05080bc9 72%);
+  border: 1px solid var(--border-glow-cyan);
+  border-radius: 20px;
+  padding: 22px 14px 6px;
+}
+.model-caption {
+  font: 14px var(--font-sans);
+  color: var(--text-secondary);
+  text-align: center;
+}
+.model-caption strong { font-size: 20px; color: var(--accent-cyan); }
+#modelCanvas {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 48vh, 600px);
+  cursor: grab;
+  touch-action: none;
+}
+#modelCanvas:active { cursor: grabbing; }
+.paused *, .paused *::before, .paused *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.paused .card-3d-wrapper { transform: none !important; }
+.paused .card-glare { opacity: 0; }
+.controls-drawer:not(.open), .terminal-drawer:not(.open), [aria-hidden="true"][role="dialog"] {
+  visibility: hidden;
+}
+.hud-header { height: auto; min-height: 60px; flex-wrap: wrap; padding-block: 10px; overflow: visible; }
+.hud-telemetry-cluster { flex-wrap: wrap; justify-content: center; }
+.stage-eyebrow, .card-header, .card-footer, .hud-footer { flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .hud-header { justify-content: center; }
+  .hud-header .telemetry-pill:not(:first-child), .stage-eyebrow .eyebrow-divider,
+  .stage-eyebrow .text-muted, .card-footer-right, .card-title-text { display: none; }
+  .stage-eyebrow { justify-content: center; text-align: center; }
+  .asset-tabs, .format-pills { max-width: 100%; }
+}
+@media (max-width: 768px) {
+  .hud-header, .asset-inspector-bar, .viewport-stage { padding: 12px; }
+  .hud-telemetry-cluster { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hud-telemetry-cluster .telemetry-pill, .hud-btn-toggle-controls .btn-icon,
+  .hud-footer-right, .stage-eyebrow { display: none; }
+  .hud-btn-toggle-controls { min-height: 40px; padding: 4px; justify-content: center; }
+  .hud-btn-toggle-controls .btn-text { font-size: clamp(9px, 2.6vw, 12px); letter-spacing: 0; }
+  .asset-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab-btn { padding: 10px 6px; white-space: normal; }
+  .tab-size, .tab-index { display: none; }
+  .card-viewport { min-height: 110px; }
+  .card-footer { overflow-wrap: anywhere; }
+  .format-pills { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pill-btn { padding: 9px 5px; }
+  .inspector-group { align-items: stretch; }
+}
+
+@media (max-width: 1500px) {
+  .hud-telemetry-cluster .pill-hide-mobile, .tab-size { display: none; }
+}
+@media (min-width: 769px) {
+  .asset-tabs { justify-content: center; }
+  .tab-btn { padding: 10px 14px; }
+  .tab-name, .pill-btn { font-size: 13px; }
+}

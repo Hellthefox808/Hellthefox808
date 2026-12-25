@@ -176,29 +176,16 @@ To solve platform-specific rendering anomalies (such as GitHub Mobile suppressin
 └────────┴─────────────────────────────┴──────────────────┴──────────────────────────────┘
 ```
 
-### Motion Tiers & Animation Specifications
-- **4D Spatial Illusion & Volumetric Projection**: Multi-layered depth planes ($z=0.5$ to $z=2.0$) simulating depth through perspective scaling, opacity modulation, and front/back occluded orbital drift.
-- **True `SO(4)` 4D Tesseract & Manifold Engine**: Real 4D rotation across `XW`, `YW`, `ZW`, `XY`, `XZ`, `YZ` planes with stereographic/perspective `4D→3D→2D` projection and W-depth holographic hue mapping (`#8B5CF6` → `#00D9FF` → `#00FF88`). Interactive `Hyper4DEngine` supports 5 manifolds: Tesseract (8-cell), Orthoplex (16-cell), 24-Cell, Clifford Torus, and Hopf Fibration.
-- **Concentric Oblique Orbital Rings**: Nested elliptical rings tilted along oblique axes with true back/front occlusion and comet-trail satellite nodes.
-- **Hairline Light Pulse**: Clean specular cyan/emerald sweep traversing accent rules without obstructing typography contrast.
-- **Conduit Pulse Speeds**:
-  - Primary network bus pulse: 4.0s linear loop.
-  - Orbital satellite revolution: 5.0s to 9.0s continuous SMIL cycles.
-  - Data telemetry packet blink: 1.5s ease-in-out breathing cycle.
-- **GIF Master Encoding**: Rendered via headless Chromium + locked global 256-color Median-Cut master palette (`disposal=1` delta-frame LZW compression, zero per-frame dithering flicker) keeping all 6 animated GIFs crisp and ~1.5 MB combined.
+### Motion and image formats
 
----
+The six banners share the geometry and type settings in `scripts/scenes.py`. Use text outside the image for project links and essential information. Each four-second loop keeps typography stationary. The hero projects the 16 corners of a rotating tesseract. A pair of tilted orbits frames the object. The remaining illustrations show a twisted ring, offset planes, a globe, a spiral and a wave.
 
-## 7. Interactive Motion Engine (`motion-preview/`)
+Each README picture offers a static SVG for reduced motion, a declarative animated SVG and a GIF fallback. The preview includes a high-resolution PNG option. GitHub controls its own image loading and sanitization. The interactive controls belong to the separate preview.
 
-The interactive preview engine in `motion-preview/` (`index.html`, `styles.css`, `motion.js`, `assets/`) is an offline visual sandbox that simulates a real-time 3D particle constellation field:
-1. **Offline Independence**: Zero external CDN script tags; 100% self-contained vanilla ES6 JavaScript and HTML5 Canvas API.
-2. **Volumetric Particle Constellation**: 40 to 300 floating nodes moving through a 3D coordinate space with dynamic distance-based proximity conduits and cursor deflection physics.
-3. **Interactive Parallax & Camera Zoom**: Smooth linear interpolation (`lerp = 0.08`) capturing cursor movement for dynamic 3D card tilt ($\theta_x, \theta_y \le 13^\circ$), combined with camera push-in and pull-out zoom controls ($0.7\times$ to $1.5\times$).
-4. **Reduced Motion & Accessibility**: Full compliance with `prefers-reduced-motion` media queries and an explicit interactive toggle to damp velocity, disable tilt, and ensure comfortable viewing.
-5. **Performance Target**: Continuous 60 FPS execution via `requestAnimationFrame` with automatic canvas resolution scaling matching `window.devicePixelRatio`.
-6. **Interactive 5-Act Storyline Theater**: An integrated cinematic narrative mode (`StorylineTheaterManager`) accessible via Hotkey `S`, CLI terminal command `storyline`, or header HUD action button, stepping through the 5 Acts of the engineering odyssey with synchronized procedural audio chords, typewriter narrative streams, and dynamic particle swarm reconfiguration.
+## 7. Interactive motion
 
----
+The profile card responds to pointer tilt. Explore 4D uses a separate foreground canvas. Pointer capture keeps a drag active as the pointer leaves the drawing. Keyboard arrows adjust the same angles. The camera rotates in XW, YW and ZW before applying XZ and YZ rotations. Radial compression near the projection pole keeps the entire drawing in view.
 
-*Authored by AG-0-04-1 [Documentation Architect & Systems Governance Specialist] under ANTARES-10K Swarm Governance.*
+The preview starts paused for a reduced-motion system preference. Pausing halts automatic animation, shows static artwork and leaves manual rotation available. Hidden tabs cancel pending frames. The canvas pixel ratio is capped at two. Actual frame rate varies by device.
+
+See the [preview guide](../motion-preview/README.md) for keyboard controls and rendering commands.

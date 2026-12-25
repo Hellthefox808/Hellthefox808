@@ -1000,7 +1000,7 @@ class VerificationHarness:
             # GFM slug algorithm
             slug = h.strip().lower()
             slug = re.sub(r"[^\w\s-]", "", slug)
-            slug = re.sub(r"\s+", "-", slug)
+            slug = slug.replace(" ", "-")
             valid_slugs.add(slug)
 
         broken = [a for a in set(anchors) if a not in valid_slugs]
@@ -1160,19 +1160,23 @@ class VerificationHarness:
 
         canonical_projects = [
             "Hellthefox808/ShiVi-D",
+            "Hellthefox808/ShiVi-AI",
+            "Hellthefox808/National-transportation-environmental-intelligence-system",
             "Hellthefox808/NCC-CRM-V1.0",
             "Hellthefox808/ShiVi-AI-Offline-First-Multilingual-Education-Platform",
             "Hellthefox808/agri-tech-2..0",
             "Hellthefox808/Travel-v1.1.2-Buget",
             "Hellthefox808/Expense-tracker"
         ]
-        missing_readme = [p for p in canonical_projects if p not in readme_content]
-        missing_docs = [p for p in canonical_projects if p not in docs_content]
+        index = (self.root / "llms.txt").read_text(encoding="utf-8")
+        missing_readme = [p for p in canonical_projects if f"https://github.com/{p})" not in readme_content]
+        missing_docs = [p for p in canonical_projects
+                        if any(f"https://github.com/{p})" not in text for text in (index, docs_content))]
         issues = []
         if missing_readme:
             issues.append(f"Missing in README.md: {missing_readme}")
         if missing_docs:
-            issues.append(f"Missing in docs/content-verification.md: {missing_docs}")
+            issues.append(f"Missing in docs/content-verification.md or llms.txt: {missing_docs}")
         if issues:
             return "FAIL", "Project URL synchronization discrepancy between README and docs", issues
         return "PASS", f"All {len(canonical_projects)} canonical projects synchronized between README and docs", []
@@ -1188,13 +1192,15 @@ class VerificationHarness:
             ("Vitest assertions claim (471)", "471"),
             ("LRU cache bound (MAX_MEMORY_ITEMS = 5000)", "5000"),
             ("Military Battalion (19 Jharkhand Bn NCC)", "19 Jharkhand"),
-            ("Cadet Rank (Sergeant / SGT)", "Sergeant"),
+            ("Previous cadet rank", "Sergeant"),
+            ("Current cadet rank", "Under Officer"),
             ("Best Cadet Award (2019)", "2019"),
         ]
+        index = (self.root / "llms.txt").read_text(encoding="utf-8")
         mismatches = []
         for desc, token in required_claims:
             in_readme = token in readme_content
-            in_docs = token in docs_content
+            in_docs = token in docs_content and token in index
             if not (in_readme and in_docs):
                 mismatches.append(f"{desc}: in_readme={in_readme}, in_docs={in_docs}")
         if mismatches:
@@ -1213,8 +1219,8 @@ class VerificationHarness:
                 dst = preview_dir / rel
                 if not dst.exists():
                     drifts.append(f"Missing in motion-preview/assets: {rel}")
-                elif src.stat().st_size != dst.stat().st_size:
-                    drifts.append(f"Size mismatch for {rel}: {src.stat().st_size} vs {dst.stat().st_size}")
+                elif src.read_bytes() != dst.read_bytes():
+                    drifts.append(f"Content mismatch for {rel}")
         if drifts:
             return "FAIL", f"{len(drifts)} asset sync mismatches between assets/ and motion-preview/assets/", drifts
         return "PASS", "assets/ and motion-preview/assets/ are 100% synchronized", []
@@ -1236,7 +1242,7 @@ class VerificationHarness:
                         issues.append(f"Forbidden <{tag}> in assets/static/{name}")
             except Exception as e:
                 issues.append(f"Invalid XML in assets/static/{name}: {e}")
-            if not mp.exists() or mp.stat().st_size != p.stat().st_size:
+            if not mp.exists() or mp.read_bytes() != p.read_bytes():
                 issues.append(f"Out of sync in motion-preview/assets/static/{name}")
         if issues:
             return "FAIL", f"Self-hosted analytics SVG issues: {len(issues)}", issues

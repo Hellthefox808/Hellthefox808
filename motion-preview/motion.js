@@ -2,7 +2,7 @@
  * ============================================================================
  * ANTIGRAVITY // 4D VISUAL & MOTION ENGINE
  * Interactive Motion Preview & Asset Inspector
- * 
+ *
  * Author: AG-0-04-1 [Interactive Motion & WebGL/Canvas Engineer]
  * Standards: Pure ES6+, Zero External Dependencies, High-DPI Canvas 2D/3D
  * ============================================================================
@@ -25,7 +25,7 @@ class Particle {
     // 3D coordinates: x, y in viewport space, z is depth factor (0.5 = far, 2.0 = near)
     this.z = 0.5 + Math.random() * 1.5;
     this.x = randomizePosition ? Math.random() * width : (Math.random() > 0.5 ? 0 : width);
-    this.y = randomizePosition ? Math.random() * height : Math.random() * height;
+    this.y = Math.random() * height;
 
     // Velocity components scaled by depth for parallax illusion
     const speed = (0.3 + Math.random() * 0.7) * (this.z * 0.6);
@@ -37,19 +37,7 @@ class Particle {
     this.baseRadius = 1.2 + Math.random() * 1.8;
     this.radius = this.baseRadius * (this.z * 0.75);
 
-    // Color palette distribution adhering to cyber-engineering design tokens
-    const rand = Math.random();
-    if (rand < 0.45) {
-      this.color = '#00FF88'; // Emerald Primary
-    } else if (rand < 0.70) {
-      this.color = '#00E5FF'; // Electric Cyan
-    } else if (rand < 0.85) {
-      this.color = '#8B5CF6'; // Accent Violet
-    } else if (rand < 0.95) {
-      this.color = '#10B981'; // Mint Green
-    } else {
-      this.color = '#FFFFFF'; // Pure White Core
-    }
+    this.setPalette(Particle.palette);
 
     // Luminance pulse phase for organic breathing effect
     this.pulseAngle = Math.random() * Math.PI * 2;
@@ -58,25 +46,17 @@ class Particle {
     this.alpha = this.baseAlpha;
   }
 
+  static palette = ['#00FF88', '#00E5FF', '#8B5CF6', '#10B981', '#FFFFFF'];
+
   setPalette(colors) {
-    if (!colors || colors.length < 5) return;
-    const rand = Math.random();
-    if (rand < 0.45) {
-      this.color = colors[0];
-    } else if (rand < 0.70) {
-      this.color = colors[1];
-    } else if (rand < 0.85) {
-      this.color = colors[2];
-    } else if (rand < 0.95) {
-      this.color = colors[3];
-    } else {
-      this.color = colors[4];
-    }
+    const sample = Math.random();
+    const index = [0.45, 0.7, 0.85, 0.95, 1].findIndex(limit => sample < limit);
+    this.color = colors[index];
   }
 
-  update(width, height, mouse, repulsionRadius, speedMultiplier, enableRepulsion) {
+  update(width, height, mouse, repulsionRadius, speedMultiplier, enableRepulsion, step = 1) {
     // Update breathing pulse
-    this.pulseAngle += this.pulseSpeed;
+    this.pulseAngle += this.pulseSpeed * step;
     const pulseFactor = 0.85 + Math.sin(this.pulseAngle) * 0.15;
     this.alpha = Math.min(1.0, this.baseAlpha * pulseFactor);
 
@@ -94,14 +74,14 @@ class Particle {
         const normalX = dx / dist;
         const normalY = dy / dist;
 
-        this.vx += normalX * force * 0.35;
-        this.vy += normalY * force * 0.35;
+        this.vx += normalX * force * 0.35 * step;
+        this.vy += normalY * force * 0.35 * step;
       }
     }
 
     // Velocity dampening to avoid runaway acceleration
-    this.vx *= 0.96;
-    this.vy *= 0.96;
+    this.vx *= 0.96 ** step;
+    this.vy *= 0.96 ** step;
 
     // Minimum ambient drift kick
     const currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
@@ -111,8 +91,8 @@ class Particle {
     }
 
     // Update position
-    this.x += this.vx * speedMultiplier;
-    this.y += this.vy * speedMultiplier;
+    this.x += this.vx * speedMultiplier * step;
+    this.y += this.vy * speedMultiplier * step;
 
     // Boundary wrapping with margin
     const margin = 20;
@@ -126,13 +106,15 @@ class Particle {
     ctx.save();
     ctx.globalAlpha = this.alpha;
 
-    if (enableGlow && this.z > 1.2) {
-      // Soft energetic halo for foreground particles
-      ctx.shadowBlur = 8 * (this.z / 1.5);
-      ctx.shadowColor = this.color;
-    }
-
     ctx.fillStyle = this.color;
+    if (enableGlow && this.z > 1.2) {
+      // A translucent halo avoids a separate Gaussian blur for every particle.
+      ctx.globalAlpha = this.alpha * 0.13;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius * 2.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = this.alpha;
+    }
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -150,10 +132,10 @@ class ParticleEngine {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
-    this.dpr = window.devicePixelRatio || 1;
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
 
     // Core Simulation Parameters
-    this.particleCount = 160;
+    this.particleCount = window.innerWidth < 768 ? 50 : 110;
     this.linkDistance = 115;
     this.repulsionRadius = 120;
     this.speedMultiplier = 1.0;
@@ -200,7 +182,7 @@ class ParticleEngine {
     // Interactive Shockwave Emitter on Click
     window.addEventListener('click', (e) => {
       // Avoid triggering when clicking controls drawer
-      if (!e.target.closest('#controlsDrawer') && !e.target.closest('#btnToggleDrawer')) {
+      if (!e.target.closest('button, input, a, aside, canvas, [role=dialog]')) {
         this.emitShockwave(e.clientX, e.clientY);
       }
     }, { passive: true });
@@ -221,9 +203,13 @@ class ParticleEngine {
     }, { passive: true });
 
     this.populateParticles();
+    document.getElementById('sliderParticleCount').value = this.particleCount;
+    document.getElementById('valParticleCount').textContent = this.particleCount;
   }
 
   emitShockwave(x, y) {
+    if (this.paused || (!this.enableParticles && !this.enableLinks)) return;
+    if (this.shockwaves.length >= 12) this.shockwaves.shift();
     const color = this.currentPalette ? this.currentPalette[0] : '#00FF88';
     this.shockwaves.push({ x, y, radius: 0, maxRadius: 240, alpha: 0.88, color });
     if (window.cyberAudio) window.cyberAudio.playImpulse();
@@ -231,7 +217,7 @@ class ParticleEngine {
 
   retheme(colors) {
     if (!colors || colors.length === 0) return;
-    const defaults = ['#00FF88', '#00E5FF', '#8B5CF6', '#10B981', '#FFFFFF'];
+    const defaults = Particle.palette;
     const padded = colors.length >= 5
       ? colors.slice(0, 5)
       : [...colors, ...defaults.slice(colors.length, 5)];
@@ -244,7 +230,7 @@ class ParticleEngine {
   resize() {
     this.width = window.innerWidth;
     this.height = window.innerHeight;
-    this.dpr = window.devicePixelRatio || 1;
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
 
     this.canvas.width = Math.floor(this.width * this.dpr);
     this.canvas.height = Math.floor(this.height * this.dpr);
@@ -276,12 +262,13 @@ class ParticleEngine {
     }
   }
 
-  updateAndRender() {
+  updateAndRender(step = 1) {
     const { ctx, width, height } = this;
     ctx.clearRect(0, 0, width, height);
 
     if (!this.enableParticles && !this.enableLinks) {
       this.activeLinksCount = 0;
+      this.shockwaves.length = 0;
       return;
     }
 
@@ -293,7 +280,8 @@ class ParticleEngine {
         this.mouse,
         this.repulsionRadius,
         this.speedMultiplier,
-        this.enableRepulsion
+        this.enableRepulsion,
+        step
       );
     }
 
@@ -343,12 +331,12 @@ class ParticleEngine {
       }
     }
 
-    // 4. Render Dynamic Quantum Impulse Shockwaves
+    // Remove expired rings in reverse order.
     if (this.shockwaves.length > 0) {
       for (let s = this.shockwaves.length - 1; s >= 0; s--) {
         const sw = this.shockwaves[s];
-        sw.radius += 5.5;
-        sw.alpha *= 0.94;
+        sw.radius += 5.5 * step;
+        sw.alpha *= 0.94 ** step;
 
         if (sw.radius >= sw.maxRadius || sw.alpha < 0.02) {
           this.shockwaves.splice(s, 1);
@@ -373,7 +361,7 @@ class ParticleEngine {
           const dy = p.y - sw.y;
           const dist = Math.hypot(dx, dy);
           if (Math.abs(dist - sw.radius) < 30 && dist > 0) {
-            const impulse = (30 - Math.abs(dist - sw.radius)) * 0.15;
+            const impulse = (30 - Math.abs(dist - sw.radius)) * 0.15 * step;
             p.x += (dx / dist) * impulse;
             p.y += (dy / dist) * impulse;
           }
@@ -404,7 +392,7 @@ class ParallaxController {
 
     // Tuning Parameters
     this.sensitivity = 1.0;
-    this.maxTilt = 13.0; // degrees
+    this.maxTilt = 8; // degrees
     this.lerpFactor = 0.08;
     this.zoom = 1.0;
 
@@ -418,7 +406,7 @@ class ParallaxController {
 
   init() {
     window.addEventListener('mousemove', (e) => {
-      if (!this.enableParallax || this.enableAutoOrbit) return;
+      if (!this.enableParallax || this.enableAutoOrbit || this.paused) return;
 
       const halfW = window.innerWidth * 0.5;
       const halfH = window.innerHeight * 0.5;
@@ -443,7 +431,7 @@ class ParallaxController {
     // Gyroscope / DeviceOrientation on Mobile devices if supported
     if (window.DeviceOrientationEvent) {
       window.addEventListener('deviceorientation', (e) => {
-        if (!this.enableParallax || this.enableAutoOrbit) return;
+        if (!this.enableParallax || this.enableAutoOrbit || this.paused) return;
         if (e.gamma !== null && e.beta !== null) {
           // Gamma is left/right [-90, 90], Beta is front/back [-180, 180]
           const clampedGamma = Math.max(-30, Math.min(30, e.gamma));
@@ -456,10 +444,10 @@ class ParallaxController {
     }
   }
 
-  update() {
+  update(step = 1) {
     // Cinematic Idle Orbit Mode
     if (this.enableAutoOrbit) {
-      this.orbitTimer += 0.016;
+      this.orbitTimer += step / 60;
       this.targetRotY = Math.sin(this.orbitTimer) * (this.maxTilt * 0.75) * this.sensitivity;
       this.targetRotX = Math.cos(this.orbitTimer * 0.7) * (this.maxTilt * 0.5) * this.sensitivity;
       this.targetTranslateZ = 12;
@@ -469,18 +457,26 @@ class ParallaxController {
       this.targetTranslateZ = 0;
     }
 
-    // Smooth Linear Interpolation (lerp)
-    this.currentRotX += (this.targetRotX - this.currentRotX) * this.lerpFactor;
-    this.currentRotY += (this.targetRotY - this.currentRotY) * this.lerpFactor;
-    this.currentTranslateZ += (this.targetTranslateZ - this.currentTranslateZ) * this.lerpFactor;
+    const blend = 1 - (1 - this.lerpFactor) ** step;
+    if (this.currentRotX === this.targetRotX && this.currentRotY === this.targetRotY &&
+        this.currentTranslateZ === this.targetTranslateZ && this.lastZoom === this.zoom) {
+      return { rotX: this.currentRotX, rotY: this.currentRotY };
+    }
+    this.lastZoom = this.zoom;
+    this.currentRotX += (this.targetRotX - this.currentRotX) * blend;
+    this.currentRotY += (this.targetRotY - this.currentRotY) * blend;
+    this.currentTranslateZ += (this.targetTranslateZ - this.currentTranslateZ) * blend;
 
-    // Apply 3D matrix transformation
+    if (Math.abs(this.targetRotX - this.currentRotX) < 0.005) this.currentRotX = this.targetRotX;
+    if (Math.abs(this.targetRotY - this.currentRotY) < 0.005) this.currentRotY = this.targetRotY;
+    if (Math.abs(this.targetTranslateZ - this.currentTranslateZ) < 0.05) this.currentTranslateZ = this.targetTranslateZ;
+
     if (this.cardWrapper) {
       const rx = this.currentRotX.toFixed(2);
       const ry = this.currentRotY.toFixed(2);
       const tz = this.currentTranslateZ.toFixed(1);
 
-      this.cardWrapper.style.transform = 
+      this.cardWrapper.style.transform =
         `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(${tz}px) scale(${this.zoom.toFixed(2)})`;
     }
 
@@ -488,7 +484,7 @@ class ParallaxController {
     if (this.cardGlare) {
       const glareX = 50 + (this.currentRotY / this.maxTilt) * 45;
       const glareY = 50 - (this.currentRotX / this.maxTilt) * 45;
-      this.cardGlare.style.background = 
+      this.cardGlare.style.background =
         `radial-gradient(circle at ${glareX.toFixed(1)}% ${glareY.toFixed(1)}%, rgba(255, 255, 255, 0.16) 0%, transparent 65%)`;
     }
 
@@ -502,91 +498,18 @@ class ParallaxController {
 /**
  * ----------------------------------------------------------------------------
  * 4. ASSET INSPECTOR
- * Manages switching between 5 flagship assets and 4 format tiers
+ * Manages switching between 6 profile assets and 4 format tiers
  * ----------------------------------------------------------------------------
  */
 class AssetInspector {
   constructor() {
-    // Authoritative Asset Registry conforming to R2 and R3 specifications
     this.assets = {
-      hero: {
-        id: 'CARD_01 // HERO',
-        name: 'Hero Banner',
-        title: 'Distributed Agent Topology & Systems Architecture',
-        dimensions: '1200 × 380',
-        aspectRatio: '1200 / 380',
-        paths: {
-          'svg': '../assets/hero.svg',
-          'motion-svg': '../assets/motion/hero-motion.svg',
-          'gif': '../assets/animated/hero-motion.gif',
-          'png': '../assets/static/hero.png'
-        }
-      },
-      expertise: {
-        id: 'CARD_02 // EXPERTISE',
-        name: 'Expertise Taxonomy',
-        title: 'Full-Stack & Systems Engineering Capability Matrix',
-        dimensions: '1200 × 540',
-        aspectRatio: '1200 / 540',
-        paths: {
-          'svg': '../assets/expertise.svg',
-          'motion-svg': '../assets/motion/expertise-motion.svg',
-          'gif': '../assets/animated/expertise-motion.gif',
-          'png': '../assets/static/expertise.png'
-        }
-      },
-      architecture: {
-        id: 'CARD_03 // ARCHITECTURE',
-        name: 'Architecture Flow',
-        title: 'End-to-End Enterprise Data Flow & Pipeline Routing',
-        dimensions: '1200 × 480',
-        aspectRatio: '1200 / 480',
-        paths: {
-          'svg': '../assets/architecture.svg',
-          'motion-svg': '../assets/motion/architecture-motion.svg',
-          'gif': '../assets/animated/architecture-motion.gif',
-          'png': '../assets/static/architecture.png'
-        }
-      },
-      projects: {
-        id: 'CARD_04 // PROJECTS',
-        name: 'Featured Projects',
-        title: 'Flagship Repositories, PravRaha & Enterprise CRM',
-        dimensions: '1200 × 580',
-        aspectRatio: '1200 / 580',
-        paths: {
-          'svg': '../assets/projects.svg',
-          'motion-svg': '../assets/motion/projects-motion.svg',
-          'gif': '../assets/animated/projects-motion.gif',
-          'png': '../assets/static/projects.png'
-        }
-      },
-      footer: {
-        id: 'CARD_05 // FOOTER',
-        name: 'Telemetry Footer',
-        title: 'Cybernetic Telemetry Console & Verification Stamp',
-        dimensions: '1200 × 220',
-        aspectRatio: '1200 / 220',
-        paths: {
-          'svg': '../assets/footer.svg',
-          'motion-svg': '../assets/motion/footer-motion.svg',
-          'gif': '../assets/animated/footer-motion.gif',
-          'png': '../assets/static/footer.png'
-        }
-      },
-      storyline: {
-        id: 'CARD_06 // STORYLINE',
-        name: 'Mission Storyline',
-        title: 'Cybernetic Mission Chronology & 5-Act Narrative Arc',
-        dimensions: '1200 × 520',
-        aspectRatio: '1200 / 520',
-        paths: {
-          'svg': '../assets/storyline.svg',
-          'motion-svg': '../assets/motion/storyline-motion.svg',
-          'gif': '../assets/animated/storyline-motion.gif',
-          'png': '../assets/static/storyline.png'
-        }
-      }
+      hero: this.asset('hero', 1, 'Ravi Ranjan Singh', 'Software engineering, AI and cloud', 380),
+      expertise: this.asset('expertise', 2, 'Engineering', 'What I build', 540),
+      architecture: this.asset('architecture', 3, 'Architecture', 'Offline sync in ShiVi-D', 480),
+      projects: this.asset('projects', 4, 'Projects', 'Selected work', 580),
+      footer: this.asset('footer', 5, 'Signature', "It's all about to create.", 220),
+      storyline: this.asset('storyline', 6, 'Field notes', 'Where I learned', 520)
     };
 
     this.formatLabels = {
@@ -597,7 +520,8 @@ class AssetInspector {
     };
 
     this.currentAssetKey = 'hero';
-    this.currentFormatKey = 'svg';
+    this.currentFormatKey = 'motion-svg';
+    this.paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.dom = {
       img: document.getElementById('activeAssetImage'),
@@ -619,7 +543,32 @@ class AssetInspector {
     this.init();
   }
 
+  asset(key, number, name, title, height) {
+    return {
+      name, title, id: `0${number} / ${name}`, dimensions: `1200 × ${height}`,
+      paths: {
+        svg: `assets/${key}.svg`,
+        'motion-svg': `assets/motion/${key}-motion.svg`,
+        gif: `assets/animated/${key}-motion.gif`,
+        png: `assets/static/${key}.png`
+      }
+    };
+  }
+
   init() {
+    this.dom.assetTabs.addEventListener('keydown', event => {
+      const keys = Object.keys(this.assets);
+      const index = keys.indexOf(this.currentAssetKey);
+      const destination = {
+        ArrowLeft: (index + keys.length - 1) % keys.length,
+        ArrowRight: (index + 1) % keys.length, Home: 0, End: keys.length - 1
+      }[event.key];
+      if (destination === undefined) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.setAsset(keys[destination]);
+      this.dom.assetTabs.querySelector('.active').focus();
+    });
     // Bind Tab Click Handlers
     if (this.dom.assetTabs) {
       this.dom.assetTabs.addEventListener('click', (e) => {
@@ -644,50 +593,36 @@ class AssetInspector {
       });
     }
 
-    // Setup image error and load handlers
-    if (this.dom.img) {
-      this.dom.img.addEventListener('load', () => {
-        this.dom.img.style.display = 'block';
-        this.dom.img.style.opacity = '1';
-        if (this.dom.fallback) this.dom.fallback.style.display = 'none';
-      });
-
-      this.dom.img.addEventListener('error', () => {
-        const src = this.dom.img.getAttribute('src') || '';
-        if (src.startsWith('assets/')) {
-          this.dom.img.setAttribute('src', '../' + src);
-          return;
-        } else if (src.startsWith('../assets/')) {
-          this.dom.img.setAttribute('src', src.substring(3));
-          return;
-        }
-        this.dom.img.style.display = 'none';
-        if (this.dom.fallback) {
-          this.dom.fallback.style.display = 'flex';
-          const asset = this.assets[this.currentAssetKey];
-          const rawPath = asset.paths[this.currentFormatKey];
-          const cleanPath = rawPath.replace(/^\.\.\//, '');
-          if (this.dom.fallbackPath) this.dom.fallbackPath.textContent = cleanPath;
-          if (this.dom.fallbackTitle) this.dom.fallbackTitle.textContent = `ASSET PENDING // ${asset.name.toUpperCase()}`;
-          if (this.dom.fallbackMeta) {
-            this.dom.fallbackMeta.innerHTML = `Format <strong>${this.formatLabels[this.currentFormatKey]}</strong> at <code>${cleanPath}</code> is being prepared or compiled.`;
-          }
-        }
-      });
-    }
-
-    // Initial render
-    this.syncUI();
+    const { img, fallback, fallbackTitle, fallbackMeta } = this.dom;
+    img.addEventListener('load', () => {
+      img.style.display = 'block';
+      fallback.style.display = 'none';
+    });
+    img.addEventListener('error', () => {
+      // Try the repository copy once if the standalone preview is incomplete.
+      const path = img.getAttribute('src');
+      if (path.startsWith('assets/')) {
+        img.src = '../' + path;
+        return;
+      }
+      img.style.display = 'none';
+      fallback.style.display = 'flex';
+      fallbackTitle.textContent = 'Image unavailable';
+      fallbackMeta.textContent = `Could not load ${path}. Select another format.`;
+    });
+    this.setAsset(this.currentAssetKey);
   }
 
   setAsset(assetKey) {
     if (!this.assets[assetKey]) return;
     this.currentAssetKey = assetKey;
+    this.onSelect?.();
 
     // Update active tab styling
     const tabs = this.dom.assetTabs.querySelectorAll('.tab-btn');
     tabs.forEach(tab => {
       const isActive = tab.dataset.asset === assetKey;
+      tab.tabIndex = isActive ? 0 : -1;
       tab.classList.toggle('active', isActive);
       tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
@@ -698,21 +633,22 @@ class AssetInspector {
   setFormat(formatKey) {
     if (!this.formatLabels[formatKey]) return;
     this.currentFormatKey = formatKey;
-
-    // Update active pill styling
-    const pills = this.dom.formatPills.querySelectorAll('.pill-btn');
-    pills.forEach(pill => {
-      pill.classList.toggle('active', pill.dataset.format === formatKey);
-    });
-
+    this.onSelect?.();
     this.syncUI();
   }
 
   syncUI() {
     const asset = this.assets[this.currentAssetKey];
-    const formatLabel = this.formatLabels[this.currentFormatKey];
-    const targetPath = asset.paths[this.currentFormatKey];
-    const cleanPath = targetPath.replace(/^\.\.\//, '');
+    const isAnimated = key => key === 'gif' || key === 'motion-svg';
+    const format = this.paused && isAnimated(this.currentFormatKey) ? 'svg' : this.currentFormatKey;
+    const formatLabel = this.formatLabels[format];
+    const cleanPath = asset.paths[format];
+    for (const pill of this.dom.formatPills.querySelectorAll('.pill-btn')) {
+      const active = pill.dataset.format === format;
+      pill.disabled = this.paused && isAnimated(pill.dataset.format);
+      pill.classList.toggle('active', active);
+      pill.setAttribute('aria-pressed', String(active));
+    }
 
     // Header & Meta updates
     if (this.dom.headerId) this.dom.headerId.textContent = asset.id;
@@ -721,15 +657,10 @@ class AssetInspector {
     if (this.dom.headerFormat) this.dom.headerFormat.textContent = formatLabel;
     if (this.dom.footerPath) this.dom.footerPath.textContent = cleanPath;
     if (this.dom.stageTarget) this.dom.stageTarget.textContent = `${asset.name.toUpperCase()} (${asset.dimensions})`;
-    if (this.dom.telemetryTarget) this.dom.telemetryTarget.textContent = `${asset.name.toUpperCase()} (${this.currentFormatKey.toUpperCase()})`;
+    if (this.dom.telemetryTarget) this.dom.telemetryTarget.textContent = `${asset.name.toUpperCase()} (${format.toUpperCase()})`;
 
-    // Image Source Update with smooth opacity transition
-    if (this.dom.img) {
-      this.dom.img.style.opacity = '0';
-      setTimeout(() => {
-        this.dom.img.src = targetPath;
-      }, 60);
-    }
+    this.dom.img.alt = `${asset.name} — ${asset.title}`;
+    this.dom.img.src = cleanPath;
   }
 }
 
@@ -873,11 +804,6 @@ class ControlsManager {
         this.drawer.classList.remove('open');
       }
     });
-
-    // Auto-detect OS prefers-reduced-motion setting
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTimeout(() => this.setReducedMotion(true), 100);
-    }
 
     // 1. Particle Sliders
     this.bindSlider('sliderParticleCount', 'valParticleCount', '', (val) => {
@@ -1110,29 +1036,8 @@ class ControlsManager {
   }
 
   setReducedMotion(enabled) {
-    if (enabled) {
-      this.parallax.enableParallax = false;
-      this.parallax.enableAutoOrbit = false;
-      this.parallax.targetRotX = 0;
-      this.parallax.targetRotY = 0;
-      this.engine.speedMultiplier = 0.05;
-      this.engine.enableGlow = false;
-      const statusLabel = document.querySelector('.status-label');
-      if (statusLabel) {
-        statusLabel.innerHTML = 'SYS_STATE: <strong class="text-cyan">REDUCED_MOTION</strong>';
-      }
-      this.showToast('Reduced Motion Mode Activated');
-    } else {
-      this.parallax.enableParallax = true;
-      this.engine.speedMultiplier = 1.0;
-      this.engine.enableGlow = true;
-      const statusLabel = document.querySelector('.status-label');
-      if (statusLabel) {
-        statusLabel.innerHTML = 'SYS_STATE: <strong class="text-emerald">ACTIVE_SIMULATION</strong>';
-      }
-      this.showToast('Standard 4D Motion Mode Restored');
-    }
     this.updateCheck('chkReducedMotion', enabled);
+    this.onMotionChange(enabled);
   }
 
   showToast(message) {
@@ -1427,7 +1332,7 @@ class CyberThemeManager {
 /**
  * ----------------------------------------------------------------------------
  * 8.5 INTERACTIVE CYBERNETIC MISSION STORYLINE THEATER
- * 5-Act Narrative Odyssey: Military Discipline -> Carrier Telephony -> 
+ * 5-Act Narrative Odyssey: Military Discipline -> Carrier Telephony ->
  * National Crucible -> Multi-Agent Swarms -> Sovereign Horizons
  * ----------------------------------------------------------------------------
  */
@@ -1469,79 +1374,34 @@ class StorylineTheaterManager {
 
     this.acts = [
       {
-        badge: 'ACT 01 // DISCIPLINE',
-        phase: 'PHASE 1 OF 5',
-        title: 'The Military Forge: Cadet to Sergeant',
-        subtitle: '19 Jharkhand Bn NCC · Best Cadet 2019 · Black Belt 1st Dan',
-        narrative: 'Before writing a single line of distributed software, I forged operational discipline under the cadence of the National Cadet Corps (19 Jharkhand Bn). Rising from Cadet to Sergeant rank, and earning Best Cadet in 2019 alongside a Taekwondo 1st Dan Black Belt, this crucible forged unbreakable physical stamina, mental poise under stress, and relentless execution standards.',
-        color: '#00FF88',
-        metrics: [
-          'Best Cadet 2019',
-          'Sergeant (SGT)',
-          'Black Belt 1st Dan',
-          'Mental Composure',
-          'Zero-Compromise Rigor'
-        ]
+        badge: '01 / NCC', title: 'Leading cadets in Ranchi',
+        subtitle: '19 Jharkhand Battalion NCC', color: '#00FF88',
+        narrative: 'As an Under Officer, I help new cadets learn the drill. Breaking a sequence into small, repeatable steps is useful when I introduce someone to a codebase, too.',
+        metrics: ['Under Officer', 'Best Cadet 2019', 'Taekwondo black belt']
       },
       {
-        badge: 'ACT 02 // CARRIER',
-        phase: 'PHASE 2 OF 5',
-        title: 'Physical Carrier Systems: Telecom Exchange',
-        subtitle: 'BSNL Telecom Exchange Immersion · Optical Fiber & Routing',
-        narrative: 'At BSNL regional telecom exchanges, I ventured beneath software abstractions directly into physical layer telecommunications. Handled GPON optical distribution, main distribution frame (MDF) wiring, and OTDR signal attenuation diagnostics. Understanding signal propagation, physical packet collisions, and hardware topologies established an instinct for real-world reliability.',
-        color: '#00D9FF',
-        metrics: [
-          'GPON FTTH Networks',
-          'OTDR Waveform Diagnostics',
-          'MDF Wire Topologies',
-          'Carrier-Grade Reliability',
-          'Hardware-Level Protocols'
-        ]
+        badge: '02 / NETWORKS', title: 'Following the fibre',
+        subtitle: 'BSNL fibre exchange visit', color: '#00D9FF',
+        narrative: 'At the exchange I followed a fibre connection from the optical line terminal through the distribution network. A web request depends on a lot of physical equipment before it reaches an API.',
+        metrics: ['GPON', 'Fibre to the home', 'Routing']
       },
       {
-        badge: 'ACT 03 // CRUCIBLE',
-        phase: 'PHASE 3 OF 5',
-        title: 'The National Crucible: Build with Bharat @ NIT Delhi',
-        subtitle: 'National Semi-Finalist · Team Lead: Team SHIVI@808 (Top 471 / 5,000)',
-        narrative: 'Leading Team SHIVI@808 at NIT Delhi in a high-velocity 36-hour hackathon crucible, we competed against 5,000 national engineering teams. Architected dynamic emergency vehicle priority dispatching with sub-second Dijkstra corridor routing and real-time geofencing. Placing in the top 471 nationwide proved our ability to execute complex architectures under high pressure.',
-        color: '#FFB84D',
-        metrics: [
-          'Top 471 / 5,000 Teams',
-          'Lead: Team SHIVI@808',
-          'Sub-Second Geo-Routing',
-          'Dynamic Signal Priority',
-          '36-Hour Hackathon Sprint'
-        ]
+        badge: '03 / TEAMWORK', title: 'Building together at NIT Delhi',
+        subtitle: 'Build with Bharat 2.0', color: '#FFB84D',
+        narrative: 'I led Team SHIVI@808 in the national semi-finals. Under time pressure the hardest decision was which part of our idea we could demonstrate clearly.',
+        metrics: ['Team lead', 'National semi-finalist']
       },
       {
-        badge: 'ACT 04 // SWARMS',
-        phase: 'PHASE 4 OF 5',
-        title: 'Distributed Agent Swarms: PravRaha / ShiVi Control Plane',
-        subtitle: '38 Specialized Micro-Agents · 100 Domain Engines · 471 Passing Tests',
-        narrative: 'Transformed engineering focus into autonomous multi-agent systems. Architected the PravRaha / ShiVi RevOps control plane: 38 specialized micro-agents coordinating across 100 domain engines, pgvector semantic embeddings, and Model Context Protocol (MCP) integrations. Backed by 471 passing Vitest assertions across 167 suites, proving that AI systems must be governed by deterministic engineering contracts.',
-        color: '#8B5CF6',
-        metrics: [
-          '38 Specialized Agents',
-          '471 Passing Assertions',
-          '167 Test Suites',
-          'pgvector Retrieval',
-          'Zero-Hallucination Guardrails'
-        ]
+        badge: '04 / AI TOOLS', title: 'Working with sales data',
+        subtitle: 'PravRaha', color: '#B9A3FF',
+        narrative: 'My internship combined React, API integration and data cleaning. The ShiVi-AI repository shows how a sales team can spot stalled deals using sample data.',
+        metrics: ['React', 'Python', 'Revenue operations']
       },
       {
-        badge: 'ACT 05 // HORIZONS',
-        phase: 'PHASE 5 OF 5',
-        title: 'Sovereign Horizons: Offline Tribal RAG & ANTARES Swarms',
-        subtitle: 'BhashaSetu Offline RAG · High-Assurance Rust · Sovereign Edge',
-        narrative: 'Pushing systems engineering to sovereign and air-gapped frontiers. Architected BhashaSetu: offline-first RAG for indigenous tribal languages (Santhali, Ho, Mundari) with edge bidirectional synchronization. Pioneering high-throughput Rust control planes, zero-trust cryptographic verification, and ANTARES-10K swarm orchestration for the next era of high-assurance computing.',
-        color: '#00DFA5',
-        metrics: [
-          'Offline Tribal RAG',
-          'Santhali / Ho / Mundari',
-          'High-Assurance Rust',
-          'Bidirectional Sync',
-          'ANTARES Swarm Orchestration'
-        ]
+        badge: '05 / OFFLINE', title: 'Designing for an unreliable connection',
+        subtitle: 'BhashaSetu AI and ShiVi-D', color: '#00DFA5',
+        narrative: 'A teacher needs lesson materials even when a connection drops. A field team needs to record an incident and send it later. One application downloads language packs in advance, the other queues outbound reports.',
+        metrics: ['Language packs', 'Local storage', 'Sync retries']
       }
     ];
 
@@ -1588,7 +1448,9 @@ class StorylineTheaterManager {
   open() {
     if (!this.modal) return;
     this.modal.classList.add('open');
+    this.previousFocus = document.activeElement;
     this.modal.setAttribute('aria-hidden', 'false');
+    this.btnClose.focus({ preventScroll: true });
     this.isOpen = true;
     if (this.btnToggle) this.btnToggle.classList.add('active');
     if (this.audio) this.audio.playChime();
@@ -1598,10 +1460,12 @@ class StorylineTheaterManager {
   close() {
     if (!this.modal) return;
     this.modal.classList.remove('open');
+    this.previousFocus?.focus({ preventScroll: true });
     this.modal.setAttribute('aria-hidden', 'true');
     this.isOpen = false;
     if (this.btnToggle) this.btnToggle.classList.remove('active');
     this.stopAutoPlay();
+    clearInterval(this.typewriterTimer);
   }
 
   next() {
@@ -1629,6 +1493,7 @@ class StorylineTheaterManager {
   }
 
   startAutoPlay() {
+    if (this.engine.paused) return;
     this.isPlaying = true;
     if (this.btnPlay) {
       this.btnPlay.textContent = '⏸ PAUSE';
@@ -1661,7 +1526,7 @@ class StorylineTheaterManager {
       this.actBadge.style.color = act.color;
       this.actBadge.style.background = `${act.color}18`;
     }
-    if (this.actIndexLabel) this.actIndexLabel.textContent = act.phase;
+    if (this.actIndexLabel) this.actIndexLabel.textContent = `STEP ${index + 1} OF ${this.acts.length}`;
     if (this.actTitle) this.actTitle.textContent = act.title;
     if (this.actSubtitle) {
       this.actSubtitle.textContent = act.subtitle;
@@ -1670,10 +1535,11 @@ class StorylineTheaterManager {
 
     // Typewriter narrative effect
     if (this.actText) {
-      if (this.typewriterTimer) clearInterval(this.typewriterTimer);
+      clearInterval(this.typewriterTimer);
+      this.typewriterTimer = null;
       this.actText.style.borderLeftColor = act.color;
       const fullText = act.narrative;
-      if (playFeedback) {
+      if (playFeedback && !this.engine.paused) {
         this.actText.textContent = '';
         let charIdx = 0;
         this.typewriterTimer = setInterval(() => {
@@ -1778,70 +1644,46 @@ class ArchitectureExplorerManager {
 
     this.layers = [
       {
-        badge: 'LAYER 01 // EXPERIENCE & PRESENTATION',
-        latency: 'RENDER: <50ms EDGE',
-        protocol: 'PROTOCOL: HTTP/3 · SSE · RSC',
-        title: 'Next.js 15 App Router & React 19 Concurrent Streaming',
-        desc: 'Zero-drift typed presentation layer utilizing Next.js 15 App Router, React 19 concurrent streams, and client-side web workers. High-frequency telemetry displays and interactive cybernetic controls render at 60 FPS with deterministic component boundary isolation.',
-        tech: 'React 19, Next.js 15, TypeScript 5, Tailwind CSS, Zod',
-        security: 'Strict Boundary Schema Validation & CSP Nonces',
-        guarantee: 'Zero-Drift End-to-End Type Safety Across Network',
-        color: '#00FF88'
+        badge: '01 / INTERFACE', latency: 'UI', protocol: 'HTTP',
+        title: 'Show what happened to a submission',
+        desc: 'Separate pending, saved locally and delivered states so a user knows when a retry is needed.',
+        tech: 'React, TypeScript', security: 'Validate on the server as well as in the form.',
+        guarantee: 'The connection drops while a report is being sent.', color: '#00FF88'
       },
       {
-        badge: 'LAYER 02 // GATEWAY & PERIMETER GUARD',
-        latency: 'INGRESS: <12ms EDGE',
-        protocol: 'PROTOCOL: QUIC · TLS 1.3 · mTLS',
-        title: 'Cloudflare Edge Mesh & Cryptographic Reverse Proxy',
-        desc: 'Distributed ingress gateway enforcing edge rate-limiting, geo-distributed IP reputation scoring, HMAC request verification, and sub-second DDoS mitigation. Acts as the zero-trust perimeter isolating public clients from internal service topologies.',
-        tech: 'Cloudflare Workers, NGINX Reverse Proxy, Rust Ingress, JWT / JWKS',
-        security: 'Token Bucket Rate Limiting, OWASP Top 10 Ingress Rules, WAF Inspection',
-        guarantee: 'Zero-Trust Boundary with Cryptographic Ingress Attestation',
-        color: '#00D9FF'
+        badge: '02 / GATEWAY', latency: 'ACCESS', protocol: 'HTTPS',
+        title: 'Check each request',
+        desc: 'Keep enrolment and officer review separate. An officer needs different permissions from a cadet.',
+        tech: 'HTTP, session middleware', security: 'Check identity and role on each protected route.',
+        guarantee: 'A cadet tries to approve an application.', color: '#00D9FF'
       },
       {
-        badge: 'LAYER 03 // SERVICE CONTROL PLANE CORE',
-        latency: 'LATENCY: <25ms p99',
-        protocol: 'PROTOCOL: gRPC · Protobuf · REST',
-        title: 'Asynchronous FastAPI Microservices & SQLAlchemy Async Engine',
-        desc: 'Modular backend microservices managing asynchronous business workflows, lead enrichment pipelines, CRM synchronization, and multi-tenant telemetry. Powered by strict Pydantic v2 schemas and SQLAlchemy 2.0 async session pools.',
-        tech: 'FastAPI, Pydantic v2, Python 3.12+, SQLAlchemy 2.0 Async, Celery',
-        security: 'Role-Based Access Control (RBAC), Row-Level Tenant Security, Audit Logs',
-        guarantee: '100% Deterministic Schema Validation & Idempotent API Contracts',
-        color: '#FFB84D'
+        badge: '03 / SERVICES', latency: 'SYNC', protocol: 'REST',
+        title: 'Make retries predictable',
+        desc: 'A client may lose the response after a successful write. Reuse the same operation ID when sending the request again.',
+        tech: 'Node.js, FastAPI', security: 'Scope operation IDs to the authenticated user.',
+        guarantee: 'The server receives the same report twice.', color: '#FFB84D'
       },
       {
-        badge: 'LAYER 04 // AUTONOMOUS AGENT SWARM MESH',
-        latency: 'SWARM: <350ms TURN',
-        protocol: 'PROTOCOL: MCP · JSON-RPC 2.0 · WebSocket',
-        title: '38-Agent Autonomous Swarm Coordination & MCP Mesh',
-        desc: 'Hierarchical multi-agent network (PravRaha / ShiVi) featuring 38 specialized micro-agents coordinating across 100 domain engines. Equipped with Model Context Protocol (MCP) tool execution, pgvector semantic context retrieval, and reverse LIFO rollback state machines.',
-        tech: 'LangChain / LangGraph, Model Context Protocol (MCP), pgvector, Ollama / Groq',
-        security: 'Self-Reflective Guardrails, Tool Execution Whitelisting, Anti-Hallucination Asserts',
-        guarantee: 'Formal Contract Enforcement via 471 Passing Vitest Assertions',
-        color: '#8B5CF6'
+        badge: '04 / AI TOOLS', latency: 'REVIEW', protocol: 'MCP',
+        title: 'Give reviewers the source',
+        desc: 'Show supporting records next to a suggested follow-up. Let a person approve the action before a tool sends it.',
+        tech: 'Retrieval, model tools', security: 'Limit tool permissions to the requested task.',
+        guarantee: 'The source is missing or contradicts the suggestion.', color: '#B9A3FF'
       },
       {
-        badge: 'LAYER 05 // PERSISTENT STATE & VECTOR STORAGE',
-        latency: 'CACHE: <2ms / VECTOR: <15ms',
-        protocol: 'PROTOCOL: TCP Native · RESP · libpq',
-        title: 'Dual-Engine PostgreSQL 16 (pgvector) & Redis 7 Cluster',
-        desc: 'High-assurance persistence layer combining PostgreSQL 16 with pgvector for high-dimensional semantic search and Redis 7 cluster for sub-millisecond session caching and distributed lock arbitration. Zero data loss guaranteed by write-ahead logging (WAL).',
-        tech: 'PostgreSQL 16, pgvector (HNSW Indexing), Redis 7, Prisma / Alembic',
-        security: 'Transparent Data Encryption (TDE), Automated Point-in-Time Recovery (PITR)',
-        guarantee: 'ACID Compliance with <2ms Hot Cache Hit & Zero Vector Drift',
-        color: '#EC4899'
+        badge: '05 / STORAGE', latency: 'CACHE', protocol: 'SQL',
+        title: 'Keep the working set bounded',
+        desc: 'NCC CRM caps its in-memory cache at 5,000 entries. Eviction should leave the underlying database record intact.',
+        tech: 'PostgreSQL, Redis', security: 'Separate cached data by access scope.',
+        guarantee: 'Add one more entry to a full cache.', color: '#F19AC2'
       },
       {
-        badge: 'LAYER 06 // DEVOPS & CONTINUOUS INTEGRITY',
-        latency: 'CI LOOP: <4min E2E',
-        protocol: 'PROTOCOL: SSH · Git HTTPS · OCI',
-        title: 'GitOps Pipeline, Multi-Stage Docker & 4-Tier Automated Verification',
-        desc: 'Autonomous deployment mesh featuring Docker multi-stage builds, GitHub Actions matrix CI, and the custom 4-Tier Automated Verification Engine. Enforces 100% test pass rate across syntactic, boundary, integration, and rendering tiers prior to production rollout.',
-        tech: 'GitHub Actions, Docker, Linux / Alpine, Shell, Python 3.14 Harness',
-        security: 'Signed Commits, Minimal Distroless Containers, Secretless OIDC Auth',
-        guarantee: 'Zero-Pollution Clean Root Contract & 100% Regression-Free Deployments',
-        color: '#00DFA5'
+        badge: '06 / DELIVERY', latency: 'CI', protocol: 'GIT',
+        title: 'Test the profile before publishing',
+        desc: 'The profile uses Python checks for local references, SVG structure and parity between the repository and the offline preview.',
+        tech: 'GitHub Actions, Python', security: 'Limit write access to jobs that publish changes.',
+        guarantee: 'One of the two asset copies changes unexpectedly.', color: '#00DFA5'
       }
     ];
 
@@ -1881,7 +1723,9 @@ class ArchitectureExplorerManager {
     if (!this.modal) return;
     this.isOpen = true;
     this.modal.classList.add('open');
+    this.previousFocus = document.activeElement;
     this.modal.setAttribute('aria-hidden', 'false');
+    this.btnClose.focus({ preventScroll: true });
     if (this.btnToggle) this.btnToggle.classList.add('active');
     if (this.audio) {
       this.audio.playChime();
@@ -1893,6 +1737,7 @@ class ArchitectureExplorerManager {
     if (!this.modal) return;
     this.isOpen = false;
     this.modal.classList.remove('open');
+    this.previousFocus?.focus({ preventScroll: true });
     this.modal.setAttribute('aria-hidden', 'true');
     if (this.btnToggle) this.btnToggle.classList.remove('active');
     if (this.audio) this.audio.playKeyClick();
@@ -2098,7 +1943,10 @@ class CyberTerminal {
   }
 
   execute(rawCmd) {
-    this.print(`<span class="term-line-prompt">guest@antigravity:~$ ${rawCmd}</span>`);
+    const line = document.createElement('div');
+    line.className = 'term-line-prompt';
+    line.textContent = `guest@antigravity:~$ ${rawCmd}`;
+    this.output?.appendChild(line);
     const parts = rawCmd.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase();
     const arg = parts[1] ? parts[1].toLowerCase() : '';
@@ -2110,7 +1958,7 @@ class CyberTerminal {
         this.print([
           '<span class="term-line-accent">DIRECTIVES &amp; SYSTEM COMMANDS:</span>',
           '  <span class="term-line-success">status</span>      - Display live runtime telemetry, FPS, and node topology',
-          '  <span class="term-line-success">projects</span>    - Query 6 featured AI/Agent systems and live telemetry',
+          '  <span class="term-line-success">projects</span>    - List public projects',
           '  <span class="term-line-success">experience</span>  - Display professional engineering apprenticeships',
           '  <span class="term-line-success">skills</span>      - Print enterprise technology stack and capability matrix',
           '  <span class="term-line-success">storyline</span>   - Launch 5-act interactive mission narrative theater',
@@ -2147,26 +1995,25 @@ class CyberTerminal {
 
       case 'projects':
         this.print([
-          '<span class="term-line-accent">[FEATURED VERIFIED REPOSITORIES]</span>',
-          '  1. <span class="term-line-success">ShiVi-D</span>: PravRaha / ShiVi AI RevOps Control Plane (38 agents, 471 tests)',
-          '  2. <span class="term-line-success">NCC-CRM-V1.0</span>: 19 Jharkhand Bn NCC Command Centre (LRU 5k, scrypt, Verhoeff D5)',
-          '  3. <span class="term-line-success">BhashaSetu AI</span>: Offline-first tribal language RAG (Santhali, Ho, Mundari)',
-          '  4. <span class="term-line-success">agri-tech-2..0</span>: AIoT Agri-Health Guardian (sensor telemetry + Scikit-Learn)',
-          '  5. <span class="term-line-success">Travel-v1.1.2-Buget</span>: Travel Nest budget optimization &amp; forecasting engine',
-          '  6. <span class="term-line-success">Expense-tracker</span>: Glassmorphic financial telemetry dashboard (MongoDB + Chart.js)',
+          '<span class="term-line-accent">[PUBLIC PROJECTS]</span>',
+          '  ShiVi-AI          Sales pipeline analysis with sample data',
+          '  ShiVi-D           Offline incident reporting',
+          '  NCC CRM           Cadet applications and attendance',
+          '  BhashaSetu AI     Multilingual lessons and offline packs',
+          '  AgriGuard         Harvest batch traceability',
+          '  Travel Nest       Vacation rentals and booking costs',
+          '  Expense Tracker   Spending by category',
+          '  NTEIS             Transport emissions prototype',
           '  Profile: <a href="https://github.com/Hellthefox808" target="_blank" rel="noopener noreferrer" style="color: #00E5FF">https://github.com/Hellthefox808</a>'
         ].join('\n'));
         break;
 
       case 'experience':
         this.print([
-          '<span class="term-line-accent">[VERIFIED PROFESSIONAL EXPERIENCE]</span>',
-          '  • <span class="term-line-success">PravRaha</span> (Full Stack AI B2B SaaS Developer Intern | Jun–Aug 2026)',
-          '    React 19 · Next.js 15 · TypeScript · pgvector · Multi-agent swarms',
-          '  • <span class="term-line-success">BSNL LTD</span> (Telecommunications Engineering Apprentice | May–Aug 2026)',
-          '    Carrier optical networks · GPON / FTTH · OTDR diagnostics · WDM',
-          '  • <span class="term-line-success">Cognifyz Technologies</span> (Data Science Intern | Jun–Jul 2026)',
-          '    Statistical EDA · Geospatial Folium heatmaps · Scikit-Learn / Pandas / NumPy'
+          '<span class="term-line-accent">[EXPERIENCE]</span>',
+          '  PravRaha    AI software engineering internship',
+          '  BSNL        Fibre exchange visit',
+          '  Cognifyz    Data science internship'
         ].join('\n'));
         break;
 
@@ -2216,7 +2063,7 @@ class CyberTerminal {
         break;
 
       case 'theme':
-        if (arg && CyberThemeManager.THEMES[arg]) {
+        if (arg && Object.hasOwn(CyberThemeManager.THEMES, arg)) {
           this.themeManager.apply(arg);
           this.print(`<span class="term-line-success">Visual theme switched to: ${arg.toUpperCase()}</span>`);
         } else {
@@ -2262,7 +2109,7 @@ class CyberTerminal {
           '  Handle:     Hellthefox808',
           '  Identity:   Full-Stack AI Systems Architect &amp; Software Engineer',
           '  Institution:Sarala Birla University, Ranchi (B.Tech CSE)',
-          '  Leadership: NCC Sergeant (19 Jharkhand Bn) · Best Cadet Award (2019)',
+          '  Leadership: NCC Under Officer (19 Jharkhand Bn) · Best Cadet Award (2019)',
           '  Martial:    Taekwondo Black Belt (1st Dan) · Competitive Judo',
           '  Honors:     National Semi-Finalist (Build with Bharat 2.0 @ NIT Delhi)',
           '  Motto:      "Think deeply. Architect deliberately. Ship with evidence."'
@@ -2325,7 +2172,7 @@ class CyberTerminal {
 
       default:
         if (this.audio) this.audio.playAlert();
-        this.print(`<span class="term-line-warning">Command not recognized: '${rawCmd}'. Type 'help' for command manual.</span>`);
+        this.print('<span class="term-line-warning">Unknown command. Type help for the list.</span>');
         break;
     }
   }
@@ -2367,7 +2214,9 @@ class ShortcutsModalManager {
   open() {
     if (!this.modal) return;
     this.modal.classList.add('open');
+    this.previousFocus = document.activeElement;
     this.modal.setAttribute('aria-hidden', 'false');
+    this.btnClose.focus({ preventScroll: true });
     this.isOpen = true;
     if (window.cyberAudio) window.cyberAudio.playChime();
   }
@@ -2375,6 +2224,7 @@ class ShortcutsModalManager {
   close() {
     if (!this.modal) return;
     this.modal.classList.remove('open');
+    this.previousFocus?.focus({ preventScroll: true });
     this.modal.setAttribute('aria-hidden', 'true');
     this.isOpen = false;
   }
@@ -2403,6 +2253,20 @@ class GlobalKeyboardManager {
   init() {
     window.addEventListener('keydown', (e) => {
       const activeEl = document.activeElement;
+      const dialog = document.querySelector('[role="dialog"].open');
+      if (dialog && e.key === 'Tab') {
+        const buttons = Array.from(dialog.querySelectorAll('button:not(:disabled)'));
+        const edge = e.shiftKey ? buttons[0] : buttons.at(-1);
+        if (activeEl === edge) {
+          e.preventDefault();
+          (e.shiftKey ? buttons.at(-1) : buttons[0]).focus();
+        }
+        return;
+      }
+      if (dialog && !['Escape', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        const shortcut = { storylineModal: 's', architectureModal: 'm', shortcutsModal: '?' };
+        if (e.key.toLowerCase() !== shortcut[dialog.id]) return;
+      }
       const isInput = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
 
       if (isInput && activeEl.id === 'terminalInput') {
@@ -2413,7 +2277,8 @@ class GlobalKeyboardManager {
         return;
       }
 
-      if (isInput) return;
+      if (isInput || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (e.key === ' ' && activeEl?.matches('button, a')) return;
 
       switch (e.key) {
         case ' ':
@@ -2572,7 +2437,7 @@ class Hyper4DEngine {
     };
 
     // Independent 4D rotation angles & angular velocities
-    this.angles = { xy: 0.15, xz: 0.25, yz: 0.42, xw: 0, yw: 0, zw: 0 };
+    this.angles = { xz: 0.25, yz: 0.42, xw: 0, yw: 0, zw: 0 };
     this.velXW = 0.6;
     this.velYW = 0.4;
     this.velZW = 0.2;
@@ -2604,7 +2469,7 @@ class Hyper4DEngine {
         if (x === 1 || x === 2 || x === 4 || x === 8) edges.push([i, j]);
       }
     }
-    return { verts, edges, scale: 1.0 };
+    return { verts, edges };
   }
 
   _buildOrthoplex() {
@@ -2623,7 +2488,7 @@ class Hyper4DEngine {
         if ((i ^ 1) !== j) edges.push([i, j]);
       }
     }
-    return { verts, edges, scale: 1.0 };
+    return { verts, edges };
   }
 
   _build24Cell() {
@@ -2652,7 +2517,7 @@ class Hyper4DEngine {
         if (Math.abs(d2 - 2.0) < 0.01) edges.push([i, j]);
       }
     }
-    return { verts, edges, scale: 1.0 };
+    return { verts, edges };
   }
 
   _buildCliffordTorus() {
@@ -2675,7 +2540,7 @@ class Hyper4DEngine {
         edges.push([idx, ((i + 1) % nu) * nv + j]);
       }
     }
-    return { verts, edges, scale: 0.95 };
+    return { verts, edges };
   }
 
   _buildHopfFibration() {
@@ -2713,7 +2578,7 @@ class Hyper4DEngine {
         edges.push([baseIdx + s, baseIdx + ((s + 1) % segs)]);
       }
     }
-    return { verts, edges, scale: 0.95 };
+    return { verts, edges };
   }
 
   _bindUI() {
@@ -2765,16 +2630,37 @@ class Hyper4DEngine {
       });
     }
 
-    window.addEventListener('mousemove', (e) => {
-      const hw = window.innerWidth * 0.5 || 1;
-      const hh = window.innerHeight * 0.5 || 1;
-      this.mouseTiltY = ((e.clientX - hw) / hw) * 0.35;
-      this.mouseTiltX = ((e.clientY - hh) / hh) * 0.25;
-    }, { passive: true });
+    let drag = null;
+    this.canvas.addEventListener('pointerdown', event => {
+      this.canvas.setPointerCapture(event.pointerId);
+      drag = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    });
+    this.canvas.addEventListener('lostpointercapture', () => { drag = null; });
+    this.canvas.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      this.mouseTiltY += (event.clientX - drag.x) * 0.012;
+      this.mouseTiltX -= (event.clientY - drag.y) * 0.012;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      this.redraw?.();
+    });
+    this.canvas.addEventListener('keydown', event => {
+      const step = 0.14;
+      switch (event.key) {
+        case 'ArrowLeft': this.mouseTiltY -= step; break;
+        case 'ArrowRight': this.mouseTiltY += step; break;
+        case 'ArrowUp': this.mouseTiltX += step; break;
+        case 'ArrowDown': this.mouseTiltX -= step; break;
+        default: return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      this.redraw?.();
+    });
   }
 
   setShape(shape) {
-    if (!this.geometries[shape]) return;
+    if (!Object.hasOwn(this.geometries, shape)) return;
     this.shape = shape;
     this.syncUI();
   }
@@ -2794,6 +2680,7 @@ class Hyper4DEngine {
   }
 
   syncUI() {
+    this.onShapeChange?.(this.enabled);
     const lbl = document.getElementById('lbl4DShape');
     if (lbl) lbl.textContent = this.enabled ? (this.shapeLabels[this.shape] || '4D: ON') : '4D: OFF';
     const chkEnable = document.getElementById('chkEnable4D');
@@ -2828,17 +2715,18 @@ class Hyper4DEngine {
     const geom = this.geometries[this.shape];
     if (!geom) return;
 
-    const dt = Math.min(0.05, dtSec || 0.016);
+    const dt = Math.min(0.05, Math.max(0, dtSec));
     this.angles.xw += dt * 0.55 * this.velXW;
     this.angles.yw += dt * 0.42 * this.velYW;
     this.angles.zw += dt * 0.30 * this.velZW;
     this.angles.xz += dt * 0.16;
 
     const ctx = this.ctx;
-    // Anchor gently behind right & center horizon for atmospheric 4D depth
+    ctx.clearRect(0, 0, width, height);
     const cx = width * 0.5;
     const cy = height * 0.5;
-    const radius = Math.min(width, height) * 0.33 * geom.scale;
+    const radius = Math.min(width, height) * 0.43;
+    const sphere = Math.hypot(...geom.verts[0]);
 
     const cxw = Math.cos(this.angles.xw), sxw = Math.sin(this.angles.xw);
     const cyw = Math.cos(this.angles.yw), syw = Math.sin(this.angles.yw);
@@ -2846,22 +2734,27 @@ class Hyper4DEngine {
     const cxz = Math.cos(this.angles.xz + this.mouseTiltY), sxz = Math.sin(this.angles.xz + this.mouseTiltY);
     const cyz = Math.cos(this.angles.yz + this.mouseTiltX), syz = Math.sin(this.angles.yz + this.mouseTiltX);
 
-    const projected = geom.verts.map(v => {
-      let [x, y, z, w] = v;
-      let u1, u2;
-      u1 = x * cxw - w * sxw; u2 = x * sxw + w * cxw; x = u1; w = u2;
-      u1 = y * cyw - w * syw; u2 = y * syw + w * cyw; y = u1; w = u2;
-      u1 = z * czw - w * szw; u2 = z * szw + w * czw; z = u1; w = u2;
-      u1 = x * cxz - z * sxz; u2 = x * sxz + z * cxz; x = u1; z = u2;
-      u1 = y * cyz - z * syz; u2 = y * syz + z * cyz; y = u1; z = u2;
+    const projected = geom.verts.map(([x, y, z, w]) => {
+      [x, w] = [x * cxw - w * sxw, x * sxw + w * cxw];
+      [y, w] = [y * cyw - w * syw, y * syw + w * cyw];
+      [z, w] = [z * czw - w * szw, z * szw + w * czw];
+      [x, z] = [x * cxz - z * sxz, x * sxz + z * cxz];
+      [y, z] = [y * cyz - z * syz, y * syz + z * cyz];
 
-      const d4 = this.projection === 'stereographic' ? 2.85 : 3.6;
-      const p4 = (this.projection === 'stereographic' ? 1.35 : 2.15) / Math.max(0.45, d4 - w);
-      const x3 = x * p4, y3 = y * p4, z3 = z * p4;
-      const d3 = 4.5;
-      const p3 = radius * 2.2 / Math.max(0.8, d3 - z3);
-      return { x: cx + x3 * p3, y: cy + y3 * p3, z: z3, w };
+      // Stereographic projection is unbounded near its pole. Compress the
+      // radial distance smoothly so a close vertex never clips the viewport.
+      const distance = this.projection === 'stereographic' ? sphere : 2 * sphere;
+      const scale4 = sphere / Math.max(0.001, distance - w);
+      const scale3 = scale4 / (1 + Math.hypot(x, y, z) * scale4 / (2 * sphere));
+      const depth = z * scale3 / sphere;
+      const perspective = scale3 / (1 - depth * 0.22);
+      return { x: x * perspective, y: y * perspective, z: depth, w };
     });
+    const extent = Math.max(...projected.map(v => Math.hypot(v.x, v.y)), 0.01);
+    for (const point of projected) {
+      point.x = cx + point.x * radius / extent;
+      point.y = cy + point.y * radius / extent;
+    }
 
     ctx.save();
     ctx.lineCap = 'round';
@@ -2869,7 +2762,7 @@ class Hyper4DEngine {
       const [a, b] = geom.edges[i];
       const va = projected[a], vb = projected[b];
       const wNorm = Math.max(0, Math.min(1, ((va.w + vb.w) * 0.5 + 1.5) / 3.0));
-      const zAlpha = Math.max(0.05, Math.min(0.42, 0.12 + wNorm * 0.24));
+      const zAlpha = Math.max(0.17, Math.min(1, 0.64 + (va.z + vb.z) * 0.21));
       ctx.strokeStyle = this._lerpHueColor(wNorm);
       ctx.globalAlpha = zAlpha;
       ctx.lineWidth = 0.7 + wNorm * 1.1;
@@ -2884,7 +2777,7 @@ class Hyper4DEngine {
       const v = projected[i];
       const wNorm = Math.max(0, Math.min(1, (v.w + 1.5) / 3.0));
       ctx.fillStyle = this._lerpHueColor(wNorm);
-      ctx.globalAlpha = 0.16 + wNorm * 0.34;
+      ctx.globalAlpha = 0.7 + wNorm * 0.3;
       ctx.beginPath();
       ctx.arc(v.x, v.y, 1.1 + wNorm * 1.4, 0, Math.PI * 2);
       ctx.fill();
@@ -2912,7 +2805,8 @@ class MotionApp {
 
     // Instantiate Core Subsystems
     const engine = new ParticleEngine(canvas);
-    const hyper4D = new Hyper4DEngine(canvas);
+    const modelCanvas = document.getElementById('modelCanvas');
+    const hyper4D = new Hyper4DEngine(modelCanvas);
     window.hyper4D = hyper4D;
     const parallax = new ParallaxController(cardWrapper, cardGlare);
     const inspector = new AssetInspector();
@@ -2950,7 +2844,7 @@ class MotionApp {
     const shortcutsModal = new ShortcutsModalManager();
 
     // Global Keyboard Hotkey Dispatcher
-    const keyboard = new GlobalKeyboardManager(
+    new GlobalKeyboardManager(
       engine,
       themeManager,
       audio,
@@ -2962,40 +2856,113 @@ class MotionApp {
       architectureExplorer
     );
 
-    // Master Animation Loop with Tab Visibility Optimization
-    let animId = null;
-    let prevTime = performance.now();
-    function frame(time) {
-      if (document.hidden) {
-        animId = null;
-        return;
-      }
-      const dtSec = (time - prevTime) / 1000;
-      prevTime = time;
+    const stage = document.getElementById('modelStage');
+    const toggle = document.getElementById('toggleStage');
+    const pause = document.getElementById('pauseMotion');
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const shapeName = document.getElementById('shapeName');
+    const names = {
+      tesseract: 'Tesseract', orthoplex: '16-cell', '24cell': '24-cell',
+      clifford: 'Clifford torus', hopf: 'Hopf fibration'
+    };
+    let width = 0;
+    let height = 0;
+    let frameId = null;
+    let previousTime = 0;
+    let lastBackground = 0;
 
-      // 1. Update and draw canvas particles
-      engine.updateAndRender();
-
-      // 1b. Overlay live 4D polytope / manifold holographic projection
-      hyper4D.render(engine.width, engine.height, dtSec);
-
-      // 2. Compute 3D parallax transformation
-      const rotation = parallax.update();
-
-      // 3. Update real-time HUD telemetry
-      telemetry.tick(time, engine.particles.length, engine.activeLinksCount, rotation);
-
-      animId = requestAnimationFrame(frame);
+    function sizeModel() {
+      if (stage.hidden) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = modelCanvas.clientWidth;
+      height = modelCanvas.clientHeight;
+      modelCanvas.width = Math.round(width * ratio);
+      modelCanvas.height = Math.round(height * ratio);
+      hyper4D.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      hyper4D.render(width, height, 0);
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && animId === null) {
-        animId = requestAnimationFrame(frame);
-      }
-    });
+    function showModel(visible) {
+      stage.hidden = !visible;
+      document.querySelector('.stage-eyebrow').hidden = visible;
+      cardWrapper.hidden = visible;
+      toggle.textContent = visible ? 'View profile' : 'Explore 4D';
+      toggle.setAttribute('aria-pressed', String(visible));
+      if (!visible) return;
+      shapeName.textContent = names[hyper4D.shape];
+      modelCanvas.setAttribute('aria-label', names[hyper4D.shape] + '. Drag or use arrow keys to rotate.');
+      sizeModel();
+    }
 
-    animId = requestAnimationFrame(frame);
-    console.info('[ANTIGRAVITY] 4D Motion Engine v4.2 PRO initialized successfully with Terminal, Theme Switcher & Shortcuts.');
+    hyper4D.onShapeChange = showModel;
+    hyper4D.redraw = () => {
+      if (engine.paused) hyper4D.render(width, height, 0);
+    };
+    inspector.onSelect = () => showModel(false);
+    toggle.addEventListener('click', () => {
+      if (!stage.hidden) return showModel(false);
+      hyper4D.enabled = true;
+      hyper4D.syncUI();
+      modelCanvas.focus({ preventScroll: true });
+    });
+    document.getElementById('nextShape').addEventListener('click', () => hyper4D.cycleShape());
+    document.getElementById('swapLens').addEventListener('click', () => {
+      HUDTelemetry.showToast(hyper4D.toggleProjection());
+    });
+    new ResizeObserver(sizeModel).observe(modelCanvas);
+
+    function frame(now) {
+      frameId = null;
+      if (engine.paused || document.hidden) return;
+      const elapsed = (now - previousTime) / 1000;
+      previousTime = now;
+      const step = Math.min(3, elapsed * 60);
+      // Under load, spend the frame budget on the foreground model first.
+      if (stage.hidden || elapsed < 1 / 30 || now - lastBackground >= 100) {
+        engine.updateAndRender(Math.min(6, (now - lastBackground) * 0.06));
+        lastBackground = now;
+      }
+      if (!stage.hidden) hyper4D.render(width, height, elapsed);
+      const rotation = stage.hidden ? parallax.update(step) : null;
+      telemetry.tick(now, engine.particles.length, engine.activeLinksCount, rotation);
+      frameId = requestAnimationFrame(frame);
+    }
+
+    function schedule() {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+      if (engine.paused || document.hidden) return;
+      previousTime = performance.now();
+      lastBackground = previousTime;
+      telemetry.lastFrameTime = previousTime;
+      frameId = requestAnimationFrame(frame);
+    }
+
+    controls.onMotionChange = paused => {
+      engine.paused = paused;
+      parallax.paused = paused;
+      document.body.classList.toggle('paused', paused);
+      pause.textContent = paused ? 'Play motion' : 'Pause motion';
+      document.querySelector('.status-label').textContent = paused ? 'PAUSED' : 'LIVE';
+      inspector.paused = paused;
+      inspector.syncUI();
+      storylineTheater.btnPlay.disabled = paused;
+      if (paused) {
+        storylineTheater.stopAutoPlay();
+        storylineTheater.renderAct(storylineTheater.currentAct, false);
+        engine.shockwaves.length = 0;
+        telemetry.fpsEl.textContent = '—';
+        telemetry.deltaEl.textContent = '—';
+      }
+      schedule();
+    };
+    pause.addEventListener('click', () => controls.setReducedMotion(!engine.paused));
+    preference.addEventListener('change', event => controls.setReducedMotion(event.matches));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && storylineTheater.isPlaying) storylineTheater.stopAutoPlay();
+      schedule();
+    });
+    controls.setReducedMotion(preference.matches);
   }
 }
 

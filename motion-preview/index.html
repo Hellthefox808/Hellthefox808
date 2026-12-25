@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANTIGRAVITY // 4D Visual Motion Preview — Ravi Ranjan Singh</title>
+  <title>Motion Lab — Ravi Ranjan Singh</title>
   <meta name="description" content="Standalone 4D Interactive Motion Engine and Cyber-Engineering Asset Inspector for Ravi Ranjan Singh's GitHub Profile Suite">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <!-- Fullscreen Interactive Canvas Particle Field -->
-  <canvas id="particleCanvas" aria-label="Interactive 4D Volumetric Particle Constellation"></canvas>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
   <!-- Cybernetic Grid Background Overlay -->
   <div class="cyber-grid-overlay" aria-hidden="true"></div>
@@ -28,8 +28,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title">ANTIGRAVITY <span class="badge-version">v4.2 PRO</span></div>
-          <div class="brand-subtitle">4D VISUAL &amp; MOTION ENGINE // RR-0808</div>
+          <div class="brand-title">MOTION LAB <span class="badge-version">RRS</span></div>
+          <div class="brand-subtitle">RAVI RANJAN SINGH</div>
         </div>
       </div>
 
@@ -41,15 +41,15 @@
       <div class="hud-telemetry-cluster">
         <div class="telemetry-pill">
           <span class="pill-label">FPS</span>
-          <span class="pill-value text-emerald" id="telemetryFps">60</span>
+          <span class="pill-value text-emerald" id="telemetryFps">—</span>
         </div>
         <div class="telemetry-pill pill-hide-mobile">
           <span class="pill-label">FRAME</span>
-          <span class="pill-value text-emerald" id="telemetryDelta">16.6ms</span>
+          <span class="pill-value text-emerald" id="telemetryDelta">—</span>
         </div>
         <div class="telemetry-pill">
           <span class="pill-label">NODES</span>
-          <span class="pill-value text-cyan" id="telemetryParticles">160</span>
+          <span class="pill-value text-cyan" id="telemetryParticles">110</span>
         </div>
         <div class="telemetry-pill">
           <span class="pill-label">CONDUITS</span>
@@ -71,7 +71,7 @@
           <span class="btn-icon">🎨</span>
           <span class="btn-text" id="lblThemeName">MATRIX</span>
         </button>
-        <button class="hud-btn-toggle-controls" id="btnToggleStoryline" title="Launch Interactive Cybernetic Mission Storyline (Hotkey: S)">
+        <button class="hud-btn-toggle-controls" id="btnToggleStoryline" title="Launch Interactive Cybernetic Field notes (Hotkey: S)">
           <span class="btn-icon">📜</span>
           <span class="btn-text">STORYLINE</span>
         </button>
@@ -107,17 +107,32 @@
 
     <!-- Main 3D Perspective Stage -->
     <main class="viewport-stage" id="stageContainer">
+      <div class="stage-actions">
+        <button id="toggleStage" aria-controls="modelStage" aria-pressed="false">Explore 4D</button>
+        <button id="pauseMotion">Pause motion</button>
+      </div>
       <div class="stage-eyebrow">
         <span class="eyebrow-segment text-emerald">// 3D PARALLAX VIEWPORT</span>
         <span class="eyebrow-divider">::</span>
-        <span class="eyebrow-segment text-muted">MOUSE-INDUCED ROTATION LERP (0.08)</span>
+        <span class="eyebrow-segment text-muted">MOVE TO TILT</span>
         <span class="eyebrow-divider">::</span>
         <span class="eyebrow-segment text-cyan" id="stageCurrentTarget">HERO BANNER (1200x380)</span>
       </div>
 
       <!-- 3D Transform Perspective Card Wrapper -->
       <div class="perspective-stage" id="perspectiveStage">
-        <div class="card-3d-wrapper" id="cardWrapper">
+        <section id="modelStage" aria-label="4D geometry" hidden>
+          <div class="model-caption">
+            <strong id="shapeName" aria-live="polite">Tesseract</strong>
+            <span>Drag or use arrow keys to rotate</span>
+          </div>
+          <canvas id="modelCanvas" tabindex="0" aria-label="Rotate the 4D model"></canvas>
+          <div class="stage-actions">
+            <button id="nextShape">Next shape</button>
+            <button id="swapLens">Switch projection</button>
+          </div>
+        </section>
+        <div class="card-3d-wrapper" id="cardWrapper" role="tabpanel" aria-label="Profile artwork" tabindex="0">
           <!-- Specular Glare Reflection -->
           <div class="card-glare" id="cardGlare" aria-hidden="true"></div>
 
@@ -134,7 +149,7 @@
               <div class="card-header-left">
                 <span class="card-status-dot"></span>
                 <span class="card-id" id="cardHeaderId">CARD_01 // HERO</span>
-                <span class="card-title-text" id="cardHeaderTitle">Distributed Agent Topology &amp; Systems Architecture</span>
+                <span class="card-title-text" id="cardHeaderTitle">Software engineering, AI and cloud</span>
               </div>
               <div class="card-header-right">
                 <span class="card-badge badge-dim" id="cardHeaderDimensions">1200 × 380</span>
@@ -145,9 +160,9 @@
             <!-- Card Viewport Content -->
             <div class="card-viewport" id="cardViewport">
               <!-- Live Image Element -->
-              <img id="activeAssetImage" 
-                   src="../assets/hero.svg" 
-                   alt="Ravi Ranjan Singh Engineering Asset Preview" 
+              <img id="activeAssetImage"
+                   src="assets/hero.svg"
+                   alt="Ravi Ranjan Singh Engineering Asset Preview"
                    class="asset-image" />
 
               <!-- Cybernetic Fallback / Loading State Placeholder -->
@@ -180,8 +195,8 @@
                 <code class="footer-path" id="cardFooterPath">assets/hero.svg</code>
               </div>
               <div class="card-footer-right">
-                <span class="tag-cyber">CSP COMPLIANT</span>
-                <span class="tag-cyber text-emerald">ZERO DEPENDENCIES</span>
+                <span class="tag-cyber">OFFLINE READY</span>
+                <span class="tag-cyber text-emerald">LOCAL ASSETS</span>
                 <span class="tag-cyber text-cyan">HIGH-DPI READY</span>
               </div>
             </div>
@@ -194,35 +209,35 @@
     <section class="asset-inspector-bar">
       <div class="inspector-group">
         <span class="inspector-label">SELECT ASSET:</span>
-        <div class="asset-tabs" id="assetTabs" role="tablist">
-          <button class="tab-btn active" data-asset="hero" role="tab" aria-selected="true">
+        <div class="asset-tabs" id="assetTabs" role="tablist" aria-label="Profile sections">
+          <button class="tab-btn active" data-asset="hero" role="tab" aria-controls="cardWrapper" aria-selected="true">
             <span class="tab-index">01</span>
             <span class="tab-name">Hero Banner</span>
             <span class="tab-size">1200×380</span>
           </button>
-          <button class="tab-btn" data-asset="expertise" role="tab" aria-selected="false">
+          <button class="tab-btn" data-asset="expertise" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">02</span>
-            <span class="tab-name">Expertise Taxonomy</span>
+            <span class="tab-name">Expertise</span>
             <span class="tab-size">1200×540</span>
           </button>
-          <button class="tab-btn" data-asset="architecture" role="tab" aria-selected="false">
+          <button class="tab-btn" data-asset="architecture" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">03</span>
-            <span class="tab-name">Architecture Flow</span>
+            <span class="tab-name">Architecture</span>
             <span class="tab-size">1200×480</span>
           </button>
-          <button class="tab-btn" data-asset="projects" role="tab" aria-selected="false">
+          <button class="tab-btn" data-asset="projects" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">04</span>
             <span class="tab-name">Featured Projects</span>
             <span class="tab-size">1200×580</span>
           </button>
-          <button class="tab-btn" data-asset="footer" role="tab" aria-selected="false">
+          <button class="tab-btn" data-asset="footer" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">05</span>
-            <span class="tab-name">Telemetry Footer</span>
+            <span class="tab-name">Signature</span>
             <span class="tab-size">1200×220</span>
           </button>
-          <button class="tab-btn" data-asset="storyline" role="tab" aria-selected="false">
+          <button class="tab-btn" data-asset="storyline" role="tab" aria-controls="cardWrapper" aria-selected="false">
             <span class="tab-index">06</span>
-            <span class="tab-name">Mission Storyline</span>
+            <span class="tab-name">Field notes</span>
             <span class="tab-size">1200×520</span>
           </button>
         </div>
@@ -272,9 +287,9 @@
           <div class="slider-item">
             <div class="slider-label-row">
               <span>Particle Density (Nodes)</span>
-              <span class="slider-value text-emerald" id="valParticleCount">160</span>
+              <span class="slider-value text-emerald" id="valParticleCount">110</span>
             </div>
-            <input type="range" id="sliderParticleCount" min="40" max="300" step="10" value="160" class="cyber-range">
+            <input type="range" id="sliderParticleCount" min="40" max="300" step="10" value="110" class="cyber-range">
           </div>
 
           <div class="slider-item">
@@ -518,7 +533,7 @@
 
       <div class="hud-footer-center">
         <span class="telemetry-engine-badge">
-          ANTIGRAVITY // 4D VISUAL &amp; MOTION PIPELINE CERTIFIED
+          RAVI RANJAN SINGH  /  MOTION LAB
         </span>
       </div>
 
@@ -574,7 +589,7 @@
     </aside>
 
     <!-- Interactive Cybernetic Storyline Theater Modal -->
-    <div class="storyline-modal-overlay" id="storylineModal" aria-hidden="true">
+    <div class="storyline-modal-overlay" id="storylineModal" role="dialog" aria-modal="true" aria-label="Field notes" aria-hidden="true">
       <div class="storyline-theater-card" id="storylineTheaterCard">
         <!-- Storyline Header -->
         <div class="storyline-header">
@@ -609,15 +624,15 @@
             </button>
             <button class="act-step-btn" id="actTab3" data-act="2">
               <span class="act-step-num">03</span>
-              <span class="act-step-label">CRUCIBLE</span>
+              <span class="act-step-label">TEAMWORK</span>
             </button>
             <button class="act-step-btn" id="actTab4" data-act="3">
               <span class="act-step-num">04</span>
-              <span class="act-step-label">SWARMS</span>
+              <span class="act-step-label">AI TOOLS</span>
             </button>
             <button class="act-step-btn" id="actTab5" data-act="4">
               <span class="act-step-num">05</span>
-              <span class="act-step-label">HORIZONS</span>
+              <span class="act-step-label">OFFLINE</span>
             </button>
           </div>
         </div>
@@ -629,7 +644,7 @@
             <span class="story-index" id="storylineActIndex">PHASE 1 OF 5</span>
             <span class="story-count" id="storylineActCount" style="display: none;">5</span>
           </div>
-          <h2 class="story-act-heading" id="storylineActTitle">The Military Forge: Cadet to Sergeant</h2>
+          <h2 class="story-act-heading" id="storylineActTitle">Leading cadets in Ranchi</h2>
           <div class="story-act-sub" id="storylineActSubtitle">19 Jharkhand Bn NCC · Best Cadet 2019 · Black Belt 1st Dan</div>
           <p class="story-act-narrative" id="storylineActText">Loading narrative chronicle...</p>
           <div class="story-metrics-grid" id="storylineActMetrics"></div>
@@ -637,14 +652,14 @@
 
         <!-- Storyline Footer Telemetry -->
         <div class="storyline-footer">
-          <span class="story-foot-tag">// VERIFIED FORENSIC EVIDENCE · ZERO FABRICATION GUARANTEE</span>
+          <span class="story-foot-tag">// RAVI RANJAN SINGH  /  FIELD NOTES</span>
           <span class="story-foot-key">Press <kbd class="key-badge">S</kbd> to toggle, <kbd class="key-badge">←</kbd> <kbd class="key-badge">→</kbd> to navigate</span>
         </div>
       </div>
     </div>
 
     <!-- Interactive Systems Architecture Explorer Modal -->
-    <div class="architecture-modal-overlay" id="architectureModal" aria-hidden="true">
+    <div class="architecture-modal-overlay" id="architectureModal" role="dialog" aria-modal="true" aria-label="Architecture examples" aria-hidden="true">
       <div class="architecture-theater-card" id="architectureTheaterCard">
         <!-- Header -->
         <div class="architecture-header">
@@ -678,7 +693,7 @@
           </button>
           <button class="arch-layer-btn" id="archLayer3" data-layer="3">
             <span class="arch-layer-idx">L4</span>
-            <span class="arch-layer-tag">SWARMS</span>
+            <span class="arch-layer-tag">AI TOOLS</span>
           </button>
           <button class="arch-layer-btn" id="archLayer4" data-layer="4">
             <span class="arch-layer-idx">L5</span>
@@ -694,7 +709,7 @@
         <div class="architecture-body">
           <div class="arch-meta-row">
             <span class="arch-badge" id="archLayerBadge">LAYER 01 // EXPERIENCE LAYER</span>
-            <span class="arch-stat-pill" id="archLatencyPill">RENDER LATENCY: &lt;50ms</span>
+            <span class="arch-stat-pill" id="archLatencyPill">RENDERING</span>
             <span class="arch-stat-pill text-cyan" id="archProtocolPill">PROTOCOL: SSE / RSC</span>
           </div>
           <h2 class="arch-heading" id="archLayerTitle">Next.js 15 App Router &amp; React Server Components</h2>
@@ -709,22 +724,22 @@
               <div class="spec-value text-emerald" id="archSpecSec">Strict Boundary Schema Validation &amp; CSP Nonces</div>
             </div>
             <div class="arch-spec-card">
-              <div class="spec-label">HIGH-ASSURANCE GUARANTEE</div>
-              <div class="spec-value text-cyan" id="archSpecGuar">Zero-Drift End-to-End Type Safety Across Network</div>
+              <div class="spec-label">WHAT TO TEST</div>
+              <div class="spec-value text-cyan" id="archSpecGuar">Loading, error and retry states</div>
             </div>
           </div>
         </div>
 
         <!-- Footer -->
         <div class="architecture-footer">
-          <span class="arch-foot-tag">// VERIFIED ARCHITECTURE MATRIX · 471 PASSING VITEST ASSERTIONS</span>
+          <span class="arch-foot-tag">// DESIGN EXAMPLES  /  SIX LAYERS</span>
           <span class="arch-foot-key">Press <kbd class="key-badge">M</kbd> to toggle, <kbd class="key-badge">←</kbd> <kbd class="key-badge">→</kbd> to navigate</span>
         </div>
       </div>
     </div>
 
     <!-- Keyboard Shortcuts Cheatsheet Modal -->
-    <div class="shortcuts-modal-overlay" id="shortcutsModal" aria-hidden="true">
+    <div class="shortcuts-modal-overlay" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" aria-hidden="true">
       <div class="shortcuts-modal-card">
         <div class="shortcuts-modal-header">
           <div class="shortcuts-modal-title">

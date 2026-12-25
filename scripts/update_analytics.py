@@ -2,7 +2,7 @@
 """
 Self-Hosted Live GitHub Analytics SVG Generator
 ================================================
-Generates zero-outage, W3C-valid, Camo-safe dark cyber-engineering SVG cards
+Generates local SVG snapshots
 directly from the public GitHub REST API (Python standard library only).
 
 Outputs (synchronized to motion-preview/assets/static/):
@@ -12,7 +12,7 @@ Outputs (synchronized to motion-preview/assets/static/):
   - assets/static/github-trophies.svg   (1200x195)
 
 Replaces flaky third-party Vercel endpoints prone to HTTP 402/429/503 outages.
-Zero external dependencies — safe for air-gapped fallback execution.
+Preserves existing snapshots when an API request fails.
 """
 
 import html
@@ -76,22 +76,22 @@ def api_get(url: str) -> dict | list | None:
     return None
 
 
-def fetch_live_data() -> tuple[dict, list, list]:
+def fetch_live_data() -> tuple[dict, list, list | None]:
     user = api_get(f"https://api.github.com/users/{USERNAME}") or {}
     repos: list = []
     if user:
         page = 1
-        while page <= 5:
+        while True:
             batch = api_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}")
-            if not isinstance(batch, list) or not batch:
-                break
+            if not isinstance(batch, list):
+                return {}, [], None
             repos.extend(batch)
             if len(batch) < 100:
                 break
             page += 1
     events = api_get(f"https://api.github.com/users/{USERNAME}/events/public?per_page=100")
     if not isinstance(events, list):
-        events = []
+        events = None
     return user, repos, events
 
 
@@ -156,7 +156,7 @@ def build_github_stats_svg(stats: dict) -> str:
 
 
 def build_top_langs_svg(lang_counts: list[tuple[str, int]], updated_str: str) -> str:
-    total = sum(c for _, c in lang_counts) or 1
+    total = sum(c for _, c in lang_counts)
     bar_x, bar_y, bar_w, bar_h = 28, 60, 524, 14
 
     segments = []
@@ -292,7 +292,7 @@ def build_activity_graph_svg(events: list, updated_str: str) -> str:
   <path d="M 16 32 L 16 16 L 32 16" fill="none" stroke="#00FF88" stroke-width="2" />
   <path d="M 1184 16 L 1184 32 M 1168 16 L 1184 16" fill="none" stroke="#00D9FF" stroke-width="2" />
 
-  <text x="48" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">ACTIVITY VELOCITY // ROLLING 30-DAY PUBLIC EVENTS</text>
+  <text x="48" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">30-DAY WINDOW // UP TO 100 RECENT PUBLIC EVENTS</text>
   <text x="48" y="51" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">TOTAL: <tspan fill="#F5F7FA" font-weight="700">{total_events} EVENTS</tspan>   ·   ACTIVE DAYS: <tspan fill="#00D9FF" font-weight="700">{active_days}/30</tspan>   ·   PEAK: <tspan fill="#00FF88" font-weight="700">{peak}/DAY</tspan></text>
   <text x="1152" y="34" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="end">SELF-HOSTED · SYNC: {html.escape(updated_str)}</text>
 
@@ -311,10 +311,10 @@ def build_trophies_svg(stats: dict) -> str:
     items = [
         ("REPOSITORIES", f"{stats['public_repos']} PUBLIC", "VERIFIED CODEBASE", "#00FF88", "TIER I"),
         ("STARS", f"{stats['total_stars']} STARS", "COMMUNITY SIGNAL", "#00D9FF", "TIER II"),
-        ("TEST HARNESS", "471 PASS", "167 VITEST SUITES", "#8B5CF6", "ASSURED"),
-        ("CREDENTIALS", "8 BADGES", "AWS + 7× CISCO", "#00DFA5", "VERIFIED"),
-        ("LEADERSHIP", "NCC SGT", "BEST CADET (2019)", "#FFB84D", "HONOURS"),
-        ("HACKATHON", "NIT DELHI", "TOP 471 / 5,000", "#C4B5FD", "NATIONAL"),
+        ("REVOPS", "SHIVI-AI", "SALES PIPELINE", "#B9A3FF", "PROJECT"),
+        ("COURSEWORK", "AWS + CISCO", "CLOUD AND NETWORKS", "#00DFA5", "STUDY"),
+        ("LEADERSHIP", "NCC UO", "BEST CADET (2019)", "#FFB84D", "HONOURS"),
+        ("HACKATHON", "NIT DELHI", "SEMI-FINALIST", "#C4B5FD", "NATIONAL"),
     ]
     cards = []
     for i, (label, big, sub, col, tag) in enumerate(items):
@@ -344,8 +344,8 @@ def build_trophies_svg(stats: dict) -> str:
   <rect x="1" y="1" width="1198" height="193" rx="13" fill="none" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1.3" />
   <path d="M 16 32 L 16 16 L 32 16" fill="none" stroke="#00FF88" stroke-width="2" />
   <path d="M 1184 16 L 1184 32 M 1168 16 L 1184 16" fill="none" stroke="#8B5CF6" stroke-width="2" />
-  <text x="600" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="2">// VERIFIED MILESTONES &amp; ENGINEERING ACHIEVEMENTS //</text>
-  <text x="600" y="51" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="middle">SELF-HOSTED ZERO-OUTAGE MATRIX · SYNC: {html.escape(stats["updated_str"])}</text>
+  <text x="600" y="34" fill="#00FF88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="2">// PROJECTS &amp; MILESTONES //</text>
+  <text x="600" y="51" fill="#7E92A2" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5" text-anchor="middle">PUBLIC PROFILE · SYNC: {html.escape(stats["updated_str"])}</text>
   <g font-family="'JetBrains Mono', Consolas, monospace">
     {"".join(cards)}
   </g>
@@ -365,7 +365,7 @@ def main() -> int:
     user, repos, events = fetch_live_data()
     updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
-    if user and repos:
+    if user and repos and len(repos) == user.get("public_repos"):
         public_repos = int(user.get("public_repos", len(repos)))
         total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
         followers = int(user.get("followers", 0))
@@ -378,12 +378,8 @@ def main() -> int:
         required = ["github-stats.svg", "top-langs.svg", "activity-graph.svg", "github-trophies.svg"]
         if all((STATIC_DIR / f).exists() for f in required):
             return 0
-        # Bootstrap baseline if files don't exist yet
-        public_repos, total_stars, followers, following, size_mb = 45, 39, 7, 11, 147.7
-        lang_counts = [
-            ("Python", 13), ("TypeScript", 11), ("JavaScript", 11),
-            ("Jupyter Notebook", 2), ("Kotlin", 1), ("Go", 1), ("EJS", 1), ("HTML", 1),
-        ]
+        print("No complete snapshot available. Retry with a working connection.")
+        return 1
 
     stats = {
         "public_repos": public_repos,
@@ -397,7 +393,8 @@ def main() -> int:
 
     write_and_sync("github-stats.svg", build_github_stats_svg(stats))
     write_and_sync("top-langs.svg", build_top_langs_svg(lang_counts, updated_str))
-    write_and_sync("activity-graph.svg", build_activity_graph_svg(events, updated_str))
+    if events is not None:
+        write_and_sync("activity-graph.svg", build_activity_graph_svg(events, updated_str))
     write_and_sync("github-trophies.svg", build_trophies_svg(stats))
     return 0
 

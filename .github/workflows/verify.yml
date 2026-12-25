@@ -11,6 +11,9 @@ concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Run 4-Tier Verification Suite
@@ -29,3 +32,9 @@ jobs:
       - name: Run E2E Verification Suite
         run: python scripts/verify.py --all
 
+
+      - name: Check generated scenes and offline updates
+        run: python -m unittest discover -s scripts
+
+      - name: Check 4D projections and paused rotation
+        run: node --test scripts/motion.test.cjs

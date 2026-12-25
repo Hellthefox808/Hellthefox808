@@ -13,7 +13,7 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 # Configure standard streams for UTF-8 compatibility
@@ -69,7 +69,7 @@ def fetch_events() -> list:
             reset_time = ""
             if reset_ts and reset_ts.isdigit():
                 try:
-                    reset_time = datetime.fromtimestamp(int(reset_ts)).strftime("%H:%M:%S UTC")
+                    reset_time = datetime.fromtimestamp(int(reset_ts), timezone.utc).strftime("%H:%M:%S UTC")
                 except Exception:
                     pass
 
@@ -91,7 +91,7 @@ def fetch_events() -> list:
     except Exception as ex:
         print(f"[WARN] [CLASSIFICATION: UNKNOWN_EXCEPTION] Unexpected error fetching live events: {ex}")
 
-    print("[RESILIENCE] Graceful fallback activated: serving certified baseline telemetry.")
+    print("[RESILIENCE] Keeping the previous public activity snapshot.")
     return []
 
 
@@ -112,54 +112,24 @@ def format_event_details(event: dict) -> tuple[str, str, str, str]:
     repo_short_name = repo_full_name.split("/")[-1] if "/" in repo_full_name else repo_full_name
     repo_link = f"[{repo_short_name}](https://github.com/{repo_full_name})"
 
-    payload = event.get("payload", {})
-    details = "Activity update"
-
-    if event_type == "PushEvent":
-        commits = payload.get("commits", [])
-        if commits:
-            msg = commits[-1].get("message", "Commit updates").split("\n")[0].strip()
-            if len(msg) > 60:
-                msg = msg[:57] + "..."
-            # Escape pipes and angle brackets for Markdown table safety
-            msg = msg.replace("|", "&#124;").replace("<", "&lt;").replace(">", "&gt;")
-            details = msg
-        else:
-            branch = payload.get("ref", "").replace("refs/heads/", "")
-            details = f"Pushed to `{branch}`" if branch else "Pushed commits"
-    elif event_type == "CreateEvent":
-        ref_type = payload.get("ref_type", "resource")
-        ref = payload.get("ref", "")
-        details = f"Created {ref_type} `{ref}`" if ref else f"Created {ref_type}"
-    elif event_type == "WatchEvent":
-        details = "Starred repository"
-    elif event_type == "ForkEvent":
-        forkee = payload.get("forkee", {}).get("full_name", "")
-        details = f"Forked to `{forkee}`" if forkee else "Forked repository"
-    elif event_type == "PullRequestEvent":
-        action = payload.get("action", "activity").capitalize()
-        pr = payload.get("pull_request", {})
-        title = pr.get("title", "")
-        if len(title) > 45:
-            title = title[:42] + "..."
-        title = title.replace("|", "&#124;").replace("<", "&lt;").replace(">", "&gt;")
-        number = pr.get("number", "")
-        details = f"{action} PR #{number}: {title}" if number and title else f"{action} pull request"
-    elif event_type == "IssuesEvent":
-        action = payload.get("action", "activity").capitalize()
-        issue = payload.get("issue", {})
-        title = issue.get("title", "")
-        if len(title) > 45:
-            title = title[:42] + "..."
-        title = title.replace("|", "&#124;").replace("<", "&lt;").replace(">", "&gt;")
-        number = issue.get("number", "")
-        details = f"{action} issue #{number}: {title}" if number and title else f"{action} issue"
-    elif event_type == "ReleaseEvent":
-        rel = payload.get("release", {})
-        tag = rel.get("tag_name") or rel.get("name", "release")
-        details = f"Published release `{tag}`"
-    elif event_type == "PublicEvent":
-        details = "Open-sourced repository"
+    # Only publish fixed labels and validated identifiers. Event titles, branch
+    # names and commit messages can contain arbitrary Markdown.
+    payload = event.get("payload") or {}
+    details = {
+        "PushEvent": "Pushed commits",
+        "CreateEvent": "Created a branch or tag",
+        "WatchEvent": "Starred repository",
+        "ForkEvent": "Forked repository",
+        "PullRequestEvent": "Updated a pull request",
+        "IssuesEvent": "Updated an issue",
+        "IssueCommentEvent": "Commented on an issue or pull request",
+        "ReleaseEvent": "Published a release",
+        "PublicEvent": "Made the repository public",
+    }.get(event_type, "Public activity")
+    if event_type in ("IssuesEvent", "PullRequestEvent"):
+        number = payload.get("number") or (payload.get("issue") or {}).get("number")
+        if isinstance(number, int) and number > 0:
+            details += f" #{number}"
 
     return date_str, action_str, repo_link, details
 
@@ -174,6 +144,10 @@ def generate_markdown_table(events: list) -> str:
             break
         repo_name = event.get("repo", {}).get("name", "")
         etype = event.get("type", "")
+        if etype not in EVENT_MAP or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo_name):
+            continue
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", event.get("created_at", "")):
+            continue
         key = (repo_name, etype)
 
         # De-duplicate consecutive events on same repo
@@ -185,16 +159,10 @@ def generate_markdown_table(events: list) -> str:
         rows.append(f"| `{date_str}` | {action_str} | {repo_link} | {details} |")
 
     if not rows:
-        # Fallback rows if offline or rate-limited
-        rows = [
-            "| `2026-10-30` | 🚀 `Push` | [Automated-ad-campaign-copywriter](https://github.com/Hellthefox808/Automated-ad-campaign-copywriter) | Main branch synchronization |",
-            "| `2026-10-30` | 🚀 `Push` | [AI-SALE-PITCH--Customizer](https://github.com/Hellthefox808/AI-SALE-PITCH--Customizer) | Multi-agent sales pitch engine |",
-            "| `2026-10-30` | 🚀 `Push` | [AI-Powered-Sales-Funnel-Analyzer](https://github.com/Hellthefox808/AI-Powered-Sales-Funnel-Analyzer) | Predictive telemetry models |",
-            "| `2026-10-30` | 🚀 `Push` | [Hellthefox808](https://github.com/Hellthefox808/Hellthefox808) | Profile telemetry and motion updates |",
-        ]
+        return ""
 
     header = (
-        "| Timestamp | Event Type | Target Repository | Telemetry Payload |\n"
+        "| Date | Event | Repository | Details |\n"
         "|---|---|---|---|\n"
     )
     return header + "\n".join(rows)
@@ -216,7 +184,7 @@ def update_file(file_path: Path, new_table: str) -> bool:
         return False
 
     replacement = f"{START_MARKER}\n\n{new_table}\n\n{END_MARKER}"
-    updated = pattern.sub(replacement, content)
+    updated = pattern.sub(lambda match: replacement, content)
 
     if updated != content:
         file_path.write_text(updated, encoding="utf-8")
@@ -232,18 +200,10 @@ def main():
     events = fetch_events()
     table = generate_markdown_table(events)
 
-    target_files = [
-        root / "README.md",
-        root.parent / "README.md",
-    ]
-
-    for p in target_files:
-        if p.exists():
-            update_file(p, table)
-
+    if table:
+        update_file(root / "README.md", table)
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-

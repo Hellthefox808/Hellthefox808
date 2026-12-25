@@ -1,164 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="projTitle projDesc">
-  <title id="projTitle">Featured Engineering Projects — Ravi Ranjan Singh</title>
-  <desc id="projDesc">Portfolio matrix displaying real software engineering systems across AI agents, full-stack platforms, offline-first architectures, and IoT analytics.</desc>
-
-  <defs>
-    <linearGradient id="projBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05080B" />
-      <stop offset="50%" stop-color="#081216" />
-      <stop offset="100%" stop-color="#05080B" />
-    </linearGradient>
-
-    <linearGradient id="cardBg1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#091E1A" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#061311" stop-opacity="0.95" />
-    </linearGradient>
-
-    <linearGradient id="cardBg2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#061D27" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#05121A" stop-opacity="0.95" />
-    </linearGradient>
-
-    <linearGradient id="neonBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00FF88" />
-      <stop offset="50%" stop-color="#00D9FF" />
-      <stop offset="100%" stop-color="#9875FF" />
-    </linearGradient>
-
-    <pattern id="projGrid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#00FF88" stroke-width="0.5" stroke-opacity="0.05" />
-      <circle cx="0" cy="0" r="0.8" fill="#00FF88" fill-opacity="0.1" />
-    </pattern>
-  </defs>
-
-  <!-- Background Base -->
-  <rect width="1200" height="580" rx="16" fill="url(#projBg)" />
-  <rect width="1200" height="580" rx="16" fill="url(#projGrid)" />
-  <rect x="2" y="2" width="1196" height="576" rx="15" fill="none" stroke="#00FF88" stroke-opacity="0.2" stroke-width="1.5" />
-
-  <!-- Corner Brackets -->
-  <path d="M 20 40 L 20 20 Q 20 18 22 18 L 42 18" fill="none" stroke="#00FF88" stroke-width="2" />
-  <path d="M 1158 18 L 1178 18 Q 1180 18 1180 20 L 1180 40" fill="none" stroke="#00D9FF" stroke-width="2" />
-  <path d="M 20 540 L 20 560 Q 20 562 22 562 L 42 562" fill="none" stroke="#00DFA5" stroke-width="2" />
-  <path d="M 1158 562 L 1178 562 Q 1180 562 1180 560 L 1180 540" fill="none" stroke="#9875FF" stroke-width="2" />
-
-  <!-- Header -->
-  <g transform="translate(600, 36)" text-anchor="middle">
-    <text y="0" fill="#00FF88" font-family="'JetBrains Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="2">
-      // VERIFIED REPOSITORY EVIDENCE &amp; PORTFOLIO //
-    </text>
-    <text y="24" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1">
-      FEATURED ENGINEERING SYSTEMS
-    </text>
-    <text y="42" fill="#7E92A2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12">
-      Production monorepos, high-assurance distributed backends, offline-first AI, and applied data platforms
-    </text>
-    <line x1="-380" y1="52" x2="380" y2="52" stroke="url(#neonBar)" stroke-width="1.5" stroke-opacity="0.7" />
-  </g>
-
-  <!-- ========================================================================= -->
-  <!-- 6 PROJECT CARDS (2 COLUMNS x 3 ROWS) -->
-  <!-- ========================================================================= -->
-
-  <!-- CARD 1: PRAVRAHA / SHIVI (TOP-LEFT) -->
-  <g transform="translate(50, 105)">
-    <rect width="530" height="135" rx="10" fill="url(#cardBg1)" stroke="#00FF88" stroke-width="1.2" />
-    <circle cx="22" cy="24" r="6" fill="#00FF88" />
-    <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">PRAVRAHA / SHIVI · AI REVOPS CONTROL PLANE</text>
-    <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Autonomous B2B Revenue Operations &amp; Control Plane</text>
-    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
-      38 specialized agents, 100 domain engines, zero-trust perimeter, pgvector
-      <tspan x="22" dy="14">semantic search &amp; Model Context Protocol (MCP) tool execution.</tspan>
-    </text>
-    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">471 Passing Vitest Assertions · 167 Suites · 100% Edge Ready</text>
-    <!-- Tech pills -->
-    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
-      <text>Python • FastAPI • Next.js • TypeScript • pgvector • Redis • MCP</text>
-    </g>
-  </g>
-
-  <!-- CARD 2: NCC CRM V1.0 (TOP-RIGHT) -->
-  <g transform="translate(620, 105)">
-    <rect width="530" height="135" rx="10" fill="url(#cardBg2)" stroke="#00D9FF" stroke-width="1.2" />
-    <circle cx="22" cy="24" r="6" fill="#00D9FF" />
-    <text x="36" y="28" fill="#00D9FF" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">19 JHARKHAND BN NCC COMMAND CENTRE</text>
-    <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">High-Assurance Cadet Lifecycle &amp; Dispatch Platform</text>
-    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
-      Nginx failover, 5,000-item bounded LRU cache with single-flight stampede
-      <tspan x="22" dy="14">deduplication, salted scrypt hashing &amp; UIDAI Verhoeff validation.</tspan>
-    </text>
-    <text x="22" y="101" fill="#00D9FF" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Constant-Time Scrypt Verification • Verhoeff D5 Checksum</text>
-    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00D9FF">
-      <text>TypeScript • Node.js • Supabase / PostgreSQL • Redis L2 • Docker • Nginx</text>
-    </g>
-  </g>
-
-  <!-- CARD 3: BHASHASETU AI (MID-LEFT) -->
-  <g transform="translate(50, 255)">
-    <rect width="530" height="135" rx="10" fill="url(#cardBg1)" stroke="#00FF88" stroke-width="1.2" />
-    <circle cx="22" cy="24" r="6" fill="#00FF88" />
-    <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">BHASHASETU AI · MULTILINGUAL EDUCATION</text>
-    <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Offline-First Mother Tongue-Based Learning Platform</text>
-    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
-      Bridges Hindi educators with tribal languages (Santhali, Ho, Mundari) via
-      <tspan x="22" dy="14">local-first RAG, speech DSP &amp; SQLite-to-PostgreSQL delta sync.</tspan>
-    </text>
-    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Zero-Connectivity Edge Operation • Speech DSP Pipelines</text>
-    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
-      <text>Python • Offline RAG • SQLite • PostgreSQL • Speech DSP • Web Audio</text>
-    </g>
-  </g>
-
-  <!-- CARD 4: AIOT AGRI-HEALTH GUARDIAN (MID-RIGHT) -->
-  <g transform="translate(620, 255)">
-    <rect width="530" height="135" rx="10" fill="url(#cardBg2)" stroke="#00DFA5" stroke-width="1.2" />
-    <circle cx="22" cy="24" r="6" fill="#00DFA5" />
-    <text x="36" y="28" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">AIOT AGRI-HEALTH GUARDIAN · AGRI-TECH 2.0</text>
-    <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Intelligent Agriculture Telemetry &amp; Crop Advisory</text>
-    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
-      Real-time IoT soil sensor ingestion (pH, moisture, temperature) with edge
-      <tspan x="22" dy="14">ML heuristics detecting crop stress and issuing farmer advisories.</tspan>
-    </text>
-    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Sensor Telemetry Ingestion • Scikit-Learn Anomaly Detection</text>
-    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00DFA5">
-      <text>TypeScript • Python • IoT Telemetry • Scikit-Learn • REST APIs • Reactive UI</text>
-    </g>
-  </g>
-
-  <!-- CARD 5: TRAVEL NEST (BOTTOM-LEFT) -->
-  <g transform="translate(50, 405)">
-    <rect width="530" height="135" rx="10" fill="url(#cardBg1)" stroke="#00FF88" stroke-width="1.2" />
-    <circle cx="22" cy="24" r="6" fill="#00FF88" />
-    <text x="36" y="28" fill="#00FF88" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">TRAVEL NEST · BUDGET OPTIMIZATION ENGINE</text>
-    <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Multi-Destination Travel &amp; Expense Forecasting</text>
-    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
-      Dynamic travel itinerary platform with intelligent expense forecasting,
-      <tspan x="22" dy="14">currency conversions &amp; decoupled modular REST API services.</tspan>
-    </text>
-    <text x="22" y="101" fill="#00DFA5" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Heuristic Budget Allocation • Sub-50ms Response Times</text>
-    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00FF88">
-      <text>JavaScript • Node.js • Express • REST APIs • Responsive UI Architecture</text>
-    </g>
-  </g>
-
-  <!-- CARD 6: GLASSMORPHIC EXPENSE TRACKER (BOTTOM-RIGHT) -->
-  <g transform="translate(620, 405)">
-    <rect width="530" height="135" rx="10" fill="url(#cardBg2)" stroke="#9875FF" stroke-width="1.2" />
-    <circle cx="22" cy="24" r="6" fill="#9875FF" />
-    <text x="36" y="28" fill="#C3B2FF" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">EXPENSE TRACKER · FINANCIAL TELEMETRY</text>
-    <text x="22" y="52" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Glassmorphic Financial Management Dashboard</text>
-    <text x="22" y="68" fill="#AAB7C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="10.5">
-      Full-stack financial dashboard with interactive Chart.js analytics,
-      <tspan x="22" dy="14">transactional MongoDB persistence, categories &amp; session auth.</tspan>
-    </text>
-    <text x="22" y="101" fill="#C3B2FF" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">Transactional Integrity • Real-Time Spending Analytics</text>
-    <g transform="translate(22, 117)" font-family="'JetBrains Mono', monospace" font-size="9" fill="#C3B2FF">
-      <text>Node.js • Express.js • MongoDB / Mongoose • Chart.js • EJS Templates</text>
-    </g>
-  </g>
-
-  <!-- Footer Telemetry -->
-  <g transform="translate(600, 560)" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="9" fill="#7E92A2">
-    <text>VERIFIED REPOSITORIES ON GITHUB (@Hellthefox808) • 100% REPRODUCIBLE BUILDS • ZERO FABRICATION</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img">
+<title>From the field to the web</title>
+<defs>
+  <radialGradient id="sky" cx="78%" cy="45%" r="71%">
+    <stop stop-color="#123452"/><stop offset=".43" stop-color="#091928"/><stop offset="1" stop-color="#05080B"/>
+  </radialGradient>
+  <linearGradient id="light" x1="0" x2="1" y1="0" y2=".7">
+    <stop stop-color="#00FF88"/><stop offset=".52" stop-color="#00D9FF"/><stop offset="1" stop-color="#b5a2ff"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="#69ffe5" stop-opacity=".36"/><stop offset=".57" stop-color="#0a3555" stop-opacity=".3"/>
+    <stop offset="1" stop-color="#8B5CF6" stop-opacity=".55"/>
+  </linearGradient>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="1" fill="#acc4e1" opacity=".14"/>
+  </pattern>
+</defs>
+<rect width="1200" height="580" rx="22" fill="url(#sky)"/>
+<rect width="1200" height="580" rx="22" fill="url(#grid)"/>
+<circle cx="1018" cy="481" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="777" cy="468" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1004" cy="415" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="895" cy="205" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="919" cy="87" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="687" cy="126" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1177" cy="296" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1169" cy="52" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="814" cy="268" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1141" cy="27" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="804" cy="414" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="815" cy="543" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1067" cy="106" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1179" cy="452" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1167" cy="366" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1092" cy="511" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1122" cy="161" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="755" cy="230" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="988" cy="249" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1021" cy="347" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1145" cy="333" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="792" cy="36" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1068" cy="194" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="771" cy="75" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="748" cy="204" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="717" cy="529" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1000" cy="384" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="898" cy="364" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1017" cy="270" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="742" cy="113" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="828" cy="254" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="797" cy="544" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1027" cy="99" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="979" cy="35" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1163" cy="542" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="873" cy="502" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1141" cy="383" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="821" cy="134" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="915" cy="441" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="950" cy="45" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="734" cy="213" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="899" cy="229" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1062" cy="523" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="676" cy="552" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1049" cy="499" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1128" cy="288" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="655" cy="240" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="797" cy="83" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="945" cy="305" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="860" cy="364" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1005" cy="325" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1037" cy="194" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1016" cy="545" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="863" cy="225" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="679" cy="143" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1098" cy="199" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="916" cy="516" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1010" cy="333" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1074" cy="422" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="822" cy="149" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="797" cy="163" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="740" cy="258" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="964" cy="278" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="695" cy="158" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1061" cy="415" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1161" cy="177" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="925" cy="348" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="696" cy="95" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="790" cy="207" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="835" cy="111" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="882" cy="91" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="863" cy="326" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="881" cy="308" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="979" cy="198" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="738" cy="348" r="1" fill="#a7e9ff" opacity=".46"/>
+<circle cx="1051" cy="260" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="746" cy="403" r="1.5" fill="#a7e9ff" opacity=".46"/>
+<circle cx="914" cy="558" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="945" cy="478" r="2" fill="#a7e9ff" opacity=".46"/>
+<circle cx="979" cy="552" r="2" fill="#a7e9ff" opacity=".46"/>
+<text x="58" y="61" fill="#00FF88" font-family="monospace" font-size="17" font-weight="600" letter-spacing="2.0">03   /   SELECTED WORK</text>
+<text x="56" y="127" fill="#f5f7fa" font-family="Arial, Liberation Sans, sans-serif" font-size="53" font-weight="700" letter-spacing="-1.9">From the field to the web</text>
+<text x="58" y="188" fill="#00D9FF" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2.0">01</text>
+<text x="117" y="188" fill="#f5f7fa" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="600" letter-spacing="-1.0">NCC CRM</text>
+<text x="117" y="219" fill="#b9ccde" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" letter-spacing="-0.8">Cadet enrolment and attendance</text>
+<text x="58" y="269" fill="#00D9FF" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2.0">02</text>
+<text x="117" y="269" fill="#f5f7fa" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="600" letter-spacing="-1.0">ShiVi-D</text>
+<text x="117" y="300" fill="#b9ccde" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" letter-spacing="-0.8">Offline incident reporting</text>
+<text x="58" y="350" fill="#00D9FF" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2.0">03</text>
+<text x="117" y="350" fill="#f5f7fa" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="600" letter-spacing="-1.0">BhashaSetu AI</text>
+<text x="117" y="381" fill="#b9ccde" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" letter-spacing="-0.8">Multilingual lesson preparation</text>
+<text x="58" y="431" fill="#00D9FF" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2.0">04</text>
+<text x="117" y="431" fill="#f5f7fa" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="600" letter-spacing="-1.0">NTEIS</text>
+<text x="117" y="462" fill="#b9ccde" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" letter-spacing="-0.8">Transport emissions prototype</text>
+<text x="58" y="512" fill="#00D9FF" font-family="monospace" font-size="17" font-weight="700" letter-spacing="2.0">05</text>
+<text x="117" y="512" fill="#f5f7fa" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="600" letter-spacing="-1.0">Travel Nest</text>
+<text x="117" y="543" fill="#b9ccde" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" letter-spacing="-0.8">Stay search, pricing and booking</text>
+<g transform="translate(922 290)">
+<g transform="rotate(-19)"><ellipse rx="230" ry="89" fill="none" stroke="#92deff" stroke-opacity=".37"/>
+<g transform="scale(230 89)"><g transform="rotate(-38)">
+<circle cx="1" r=".033" fill="#adffee"/></g></g></g>
+<g transform="rotate(24)"><ellipse rx="230" ry="89" fill="none" stroke="#92deff" stroke-opacity=".37"/>
+<g transform="scale(230 89)"><g transform="rotate(48)">
+<circle cx="1" r=".033" fill="#adffee"/></g></g></g>
+<path d="M144.1,-54.3C216.3,137.4 -72.0,245.9 -144.1,54.3 -216.3,-137.4 72.0,-245.9 144.1,-54.3Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M142.9,-53.8C215.0,137.9 -70.7,245.5 -142.9,53.8 -215.0,-137.9 70.7,-245.5 142.9,-53.8Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M139.2,-52.4C211.4,139.3 -67.1,244.1 -139.2,52.4 -211.4,-139.3 67.1,-244.1 139.2,-52.4Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M133.2,-50.1C205.3,141.6 -61.0,241.8 -133.2,50.1 -205.3,-141.6 61.0,-241.8 133.2,-50.1Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M124.8,-47.0C197.0,144.7 -52.7,238.7 -124.8,47.0 -197.0,-144.7 52.7,-238.7 124.8,-47.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M114.3,-43.0C186.5,148.7 -42.2,234.7 -114.3,43.0 -186.5,-148.7 42.2,-234.7 114.3,-43.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M101.9,-38.4C174.1,153.3 -29.8,230.1 -101.9,38.4 -174.1,-153.3 29.8,-230.1 101.9,-38.4Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M87.7,-33.0C159.9,158.7 -15.6,224.7 -87.7,33.0 -159.9,-158.7 15.6,-224.7 87.7,-33.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M72.1,-27.1C144.2,164.6 0.1,218.8 -72.1,27.1 -144.2,-164.6 -0.1,-218.8 72.1,-27.1Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M55.2,-20.8C127.3,170.9 17.0,212.5 -55.2,20.8 -127.3,-170.9 -17.0,-212.5 55.2,-20.8Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M37.3,-14.0C109.5,177.6 34.8,205.7 -37.3,14.0 -109.5,-177.6 -34.8,-205.7 37.3,-14.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M18.8,-7.1C91.0,184.6 53.3,198.8 -18.8,7.1 -91.0,-184.6 -53.3,-198.8 18.8,-7.1Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M0.0,-0.0C72.2,191.7 72.2,191.7 -0.0,0.0 -72.2,-191.7 -72.2,-191.7 0.0,-0.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-18.8,7.1C53.3,198.8 91.0,184.6 18.8,-7.1 -53.3,-198.8 -91.0,-184.6 -18.8,7.1Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-37.3,14.0C34.8,205.7 109.5,177.6 37.3,-14.0 -34.8,-205.7 -109.5,-177.6 -37.3,14.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-55.2,20.8C17.0,212.5 127.3,170.9 55.2,-20.8 -17.0,-212.5 -127.3,-170.9 -55.2,20.8Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-72.1,27.1C0.1,218.8 144.2,164.6 72.1,-27.1 -0.1,-218.8 -144.2,-164.6 -72.1,27.1Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-87.7,33.0C-15.6,224.7 159.9,158.7 87.7,-33.0 15.6,-224.7 -159.9,-158.7 -87.7,33.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-101.9,38.4C-29.8,230.1 174.1,153.3 101.9,-38.4 29.8,-230.1 -174.1,-153.3 -101.9,38.4Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-114.3,43.0C-42.2,234.7 186.5,148.7 114.3,-43.0 42.2,-234.7 -186.5,-148.7 -114.3,43.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-124.8,47.0C-52.7,238.7 197.0,144.7 124.8,-47.0 52.7,-238.7 -197.0,-144.7 -124.8,47.0Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-133.2,50.1C-61.0,241.8 205.3,141.6 133.2,-50.1 61.0,-241.8 -205.3,-141.6 -133.2,50.1Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-139.2,52.4C-67.1,244.1 211.4,139.3 139.2,-52.4 67.1,-244.1 -211.4,-139.3 -139.2,52.4Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M-142.9,53.8C-70.7,245.5 215.0,137.9 142.9,-53.8 70.7,-245.5 -215.0,-137.9 -142.9,53.8Z" fill="none" stroke="url(#light)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+</g>
 </svg>
